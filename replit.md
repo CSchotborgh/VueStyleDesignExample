@@ -25,6 +25,9 @@ Preferred communication style: Simple, everyday language.
   - Integrated Enconnex account ID selection dropdown
   - Included pre-configured API key (f4h6sd3t-jsy63ind-hsgdt7rs-jdhf76st)
   - Added Role ARN input field for AWS IAM integration
+  - Created "Hi Admin" credential setup page accessible via "Create user ID" link
+  - Provided default admin credentials (admin@edgerack.local / EdgeRack2025Admin!) for initial sign-in
+  - Added setup instructions and security recommendations for first-time admin setup
 - **January 21, 2025**: Synchronized system uptime functionality across components
   - Created shared useSystemUptime hook for synchronized uptime display
   - Both status banner and dashboard footer now use same live uptime counter

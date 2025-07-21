@@ -13,6 +13,7 @@ interface LoginModalProps {
 
 export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const [showIAMRole, setShowIAMRole] = useState(false);
+  const [showHiAdmin, setShowHiAdmin] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
@@ -31,6 +32,17 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
   const handleCreateIAMRole = () => {
     setShowIAMRole(true);
+    setShowHiAdmin(false);
+  };
+
+  const handleCreateUserID = () => {
+    setShowHiAdmin(true);
+    setShowIAMRole(false);
+  };
+
+  const handleBackToLogin = () => {
+    setShowIAMRole(false);
+    setShowHiAdmin(false);
   };
 
   if (!isOpen) return null;
@@ -56,7 +68,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           </Button>
         </div>
 
-        {!showIAMRole ? (
+        {!showIAMRole && !showHiAdmin ? (
           /* Login Form */
           <div className="space-y-4">
             {/* Username Field */}
@@ -120,7 +132,10 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             {/* Registration Links */}
             <div className="text-center text-sm text-gray-400">
               Not registered?{" "}
-              <button className="text-blue-400 hover:text-blue-300 underline">
+              <button 
+                onClick={handleCreateUserID}
+                className="text-blue-400 hover:text-blue-300 underline"
+              >
                 Create user ID
               </button>{" "}
               OR{" "}
@@ -131,6 +146,61 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 Create IAM Enconnex Role
               </button>
             </div>
+          </div>
+        ) : showHiAdmin ? (
+          /* Hi Admin User Setup Page */
+          <div className="space-y-4">
+            <div className="mb-4">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                Hi Admin - User Credential Setup
+              </h3>
+              <p className="text-sm text-gray-300 mb-4">
+                Welcome Admin! Here are the credentials you need to set up for normal sign-in to the control dashboard.
+              </p>
+            </div>
+
+            {/* Default Admin Credentials */}
+            <div className="bg-navy-700 rounded-lg p-4 space-y-3">
+              <div>
+                <Label className="text-gray-300 text-sm">Default Admin Username</Label>
+                <div className="mt-1 p-2 bg-navy-600 rounded border text-white font-mono text-sm">
+                  admin@edgerack.local
+                </div>
+              </div>
+              
+              <div>
+                <Label className="text-gray-300 text-sm">Default Admin User ID</Label>
+                <div className="mt-1 p-2 bg-navy-600 rounded border text-white font-mono text-sm">
+                  EdgeRack2025Admin!
+                </div>
+              </div>
+              
+              <div>
+                <Label className="text-gray-300 text-sm">System Access Level</Label>
+                <div className="mt-1 p-2 bg-navy-600 rounded border text-white font-mono text-sm">
+                  Full Administrative Access
+                </div>
+              </div>
+            </div>
+
+            {/* Instructions */}
+            <div className="bg-blue-900/30 rounded-lg p-4">
+              <h4 className="text-white font-medium mb-2">Setup Instructions:</h4>
+              <ul className="text-sm text-gray-300 space-y-1 list-disc list-inside">
+                <li>Use the above credentials for initial sign-in</li>
+                <li>Change the default password after first login</li>
+                <li>Configure additional user accounts in System Settings</li>
+                <li>Enable two-factor authentication for enhanced security</li>
+              </ul>
+            </div>
+
+            {/* Back to Login Button */}
+            <Button
+              onClick={handleBackToLogin}
+              className="w-full bg-gray-600 hover:bg-gray-700 text-white"
+            >
+              Back to Sign In
+            </Button>
           </div>
         ) : (
           /* IAM Role Creation Form */
