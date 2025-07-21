@@ -211,42 +211,55 @@ export default function CoolingUnit() {
               
               {sections.states && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Machine:</span>
-                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
-                          {coolingConfig?.powerState ? "ON" : "OFF"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Self-Check:</span>
-                        <span className="text-red-400 font-medium">OFF</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Cooling:</span>
-                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
-                          {coolingConfig?.powerState ? "ON" : "OFF"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Heating:</span>
-                        <span className="text-red-400 font-medium">OFF</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3">
+                    {/* Machine */}
+                    <div className={`flex items-center rounded-full px-4 py-2 ${
+                      coolingConfig?.powerState ? 'bg-green-600' : 'bg-gray-600'
+                    }`}>
+                      <span className="text-white text-sm font-medium mr-2">MACHINE:</span>
+                      <span className="text-white text-sm font-bold">
+                        {coolingConfig?.powerState ? "ON" : "OFF"}
+                      </span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Dehumidifier:</span>
-                        <span className="text-red-400 font-medium">OFF</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Humidifier:</span>
-                        <span className="text-red-400 font-medium">OFF</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Alarm Active:</span>
-                        <span className="text-green-400 font-medium">NO</span>
-                      </div>
+
+                    {/* Self-Check */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">SELF-CHECK:</span>
+                      <span className="text-white text-sm font-bold">OFF</span>
+                    </div>
+
+                    {/* Cooling */}
+                    <div className={`flex items-center rounded-full px-4 py-2 ${
+                      coolingConfig?.powerState ? 'bg-green-600' : 'bg-gray-600'
+                    }`}>
+                      <span className="text-white text-sm font-medium mr-2">COOLING:</span>
+                      <span className="text-white text-sm font-bold">
+                        {coolingConfig?.powerState ? "ON" : "OFF"}
+                      </span>
+                    </div>
+
+                    {/* Heating */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">HEATING:</span>
+                      <span className="text-white text-sm font-bold">OFF</span>
+                    </div>
+
+                    {/* Dehumidifier */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">DEHUMIDIFIER:</span>
+                      <span className="text-white text-sm font-bold">OFF</span>
+                    </div>
+
+                    {/* Humidifier */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">HUMIDIFIER:</span>
+                      <span className="text-white text-sm font-bold">OFF</span>
+                    </div>
+
+                    {/* Alarm Active */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">ALARM ACTIVE:</span>
+                      <span className="text-white text-sm font-bold">NO</span>
                     </div>
                   </div>
                 </div>

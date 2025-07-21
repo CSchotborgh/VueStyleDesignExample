@@ -35,12 +35,13 @@ Preferred communication style: Simple, everyday language.
   - Used 2-4 column responsive grid (2 cols mobile, 4 cols desktop) matching Cabinet layout
   - Implemented consistent card styling with navy-700 background and borders
   - Shows current status values (ON/OFF/DISABLED/SUPPLY AIR) with color coding
-- **January 21, 2025**: Expanded Cooling Unit Readings initial view to show comprehensive states
+- **January 21, 2025**: Redesigned states display with horizontal pill-style buttons
+  - Changed from grid layout to horizontal pill-shaped status indicators
   - Added Machine, Self-Check, Cooling, Heating, Dehumidifier, Humidifier, and Alarm Active states
-  - States section now displays all seven system states in expanded view by default
-  - Machine and Cooling states dynamically reflect power state (ON when powered, OFF when not)
-  - Color-coded status values (green for active/OK, red for inactive/OFF)
-  - Organized in two-column grid layout for easy scanning
+  - Green pills for active states (Machine and Cooling when powered), gray pills for inactive states
+  - Each pill shows label and status value (MACHINE: ON, COOLING: ON, etc.)
+  - Responsive flex-wrap layout that adapts to screen size
+  - Matches reference design with rounded-full styling and proper spacing
 - **January 21, 2025**: Resized States section for more compact display
   - Changed grid from 1-3 columns to 2-7 columns (2 mobile, 3 tablet, 4 desktop, 7 xl screens)
   - Reduced card padding from p-8 to p-4 for smaller footprint
