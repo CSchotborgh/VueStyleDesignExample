@@ -144,17 +144,25 @@ export default function CoolingUnit() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
+            <div className="flex items-center space-x-4">
+              <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
+              <button
+                onClick={toggleExpandAll}
+                className="w-12 h-12 bg-gray-600/40 hover:bg-gray-500/60 rounded-lg flex items-center justify-center transition-all group"
+                title={expandAll ? 'Collapse All' : 'Expand All'}
+              >
+                {expandAll ? (
+                  <Minimize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
+                ) : (
+                  <Maximize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
+                )}
+              </button>
+            </div>
             <button
-              onClick={toggleExpandAll}
-              className="w-12 h-12 bg-gray-600/40 hover:bg-gray-500/60 rounded-lg flex items-center justify-center transition-all group"
-              title={expandAll ? 'Collapse All' : 'Expand All'}
+              onClick={() => setLocation("/")}
+              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg px-4 py-2 text-white transition-all"
             >
-              {expandAll ? (
-                <Minimize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
-              ) : (
-                <Maximize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
-              )}
+              Back to Dashboard
             </button>
           </div>
 
