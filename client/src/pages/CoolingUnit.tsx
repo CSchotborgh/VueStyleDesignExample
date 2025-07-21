@@ -223,10 +223,24 @@ export default function CoolingUnit() {
                         <span className="text-gray-400">Self-Check:</span>
                         <span className="text-red-400 font-medium">OFF</span>
                       </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Cooling:</span>
+                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
+                          {coolingConfig?.powerState ? "ON" : "OFF"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Heating:</span>
+                        <span className="text-red-400 font-medium">OFF</span>
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Cooling:</span>
+                        <span className="text-gray-400">Dehumidifier:</span>
+                        <span className="text-red-400 font-medium">OFF</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Humidifier:</span>
                         <span className="text-red-400 font-medium">OFF</span>
                       </div>
                       <div className="flex justify-between">
