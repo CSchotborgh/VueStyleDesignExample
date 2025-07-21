@@ -1,15 +1,22 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 
 export default function HeaderNavigation() {
-  const [activeRoute, setActiveRoute] = useState("home");
+  const [location, setLocation] = useLocation();
 
   const navigationItems = [
-    { key: "home", label: "Home", href: "#" },
-    { key: "cooling", label: "Cooling Unit", href: "#" },
+    { key: "home", label: "Home", href: "/" },
+    { key: "cooling", label: "Cooling Unit", href: "/cooling-unit" },
     { key: "config", label: "Config", href: "#" },
     { key: "upgrade", label: "Upgrade", href: "#" },
     { key: "logout", label: "Log Out", href: "#" },
   ];
+
+  const handleNavigation = (href: string) => {
+    if (href !== "#") {
+      setLocation(href);
+    }
+  };
 
   return (
     <header className="bg-navy-800 border-b border-navy-600">
@@ -25,18 +32,17 @@ export default function HeaderNavigation() {
           <nav className="flex items-center space-x-6">
             <span className="text-sm text-gray-300">Hi admin!</span>
             {navigationItems.map((item) => (
-              <a
+              <button
                 key={item.key}
-                href={item.href}
                 className={`text-sm transition-colors ${
-                  activeRoute === item.key
+                  location === item.href
                     ? "text-success"
                     : "text-white hover:text-success"
                 }`}
-                onClick={() => setActiveRoute(item.key)}
+                onClick={() => handleNavigation(item.href)}
               >
                 {item.label}
-              </a>
+              </button>
             ))}
           </nav>
         </div>

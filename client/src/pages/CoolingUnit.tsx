@@ -1,0 +1,204 @@
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import HeaderNavigation from "../components/HeaderNavigation";
+import StatusBanner from "../components/StatusBanner";
+import type { CoolingUnitConfig, SensorData } from "@shared/schema";
+
+interface DashboardData {
+  coolingConfig?: CoolingUnitConfig;
+  sensorData?: SensorData;
+}
+
+interface ExpandableSection {
+  title: string;
+  isExpanded: boolean;
+}
+
+export default function CoolingUnit() {
+  const { data: dashboardData, isLoading } = useQuery<DashboardData>({
+    queryKey: ["/api/dashboard"],
+    refetchInterval: 5000,
+  });
+
+  const [sections, setSections] = useState<Record<string, boolean>>({
+    states: false,
+    temperatures: false,
+    fans: false,
+    other: false,
+  });
+
+  const [expandAll, setExpandAll] = useState(false);
+
+  const toggleSection = (sectionKey: string) => {
+    setSections(prev => ({
+      ...prev,
+      [sectionKey]: !prev[sectionKey]
+    }));
+  };
+
+  const toggleExpandAll = () => {
+    const newExpandState = !expandAll;
+    setExpandAll(newExpandState);
+    setSections({
+      states: newExpandState,
+      temperatures: newExpandState,
+      fans: newExpandState,
+      other: newExpandState,
+    });
+  };
+
+  const formatTimestamp = (timestamp: Date | string | undefined) => {
+    if (!timestamp) return "Never";
+    const date = new Date(timestamp);
+    return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  };
+
+  const SectionHeader = ({ title, sectionKey, children }: { title: string; sectionKey: string; children: React.ReactNode }) => (
+    <div className="mb-6">
+      <button
+        onClick={() => toggleSection(sectionKey)}
+        className="flex items-center space-x-2 mb-4 text-lg font-semibold text-white hover:text-success transition-colors"
+      >
+        {sections[sectionKey] ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+        <span>{title}:</span>
+        <span className="text-gray-400">[ - ]</span>
+      </button>
+      {sections[sectionKey] && (
+        <div className="ml-7">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+
+  const MetricCard = ({ label, value, unit = "" }: { label: string; value: string | number; unit?: string }) => (
+    <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+      <div className="text-xs font-medium text-gray-400 mb-1 uppercase">{label}:</div>
+      <div className="text-2xl font-bold text-white">{value}{unit}</div>
+    </div>
+  );
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-navy-900 text-white">
+        <HeaderNavigation />
+        <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="text-center">Loading cooling unit data...</div>
+        </div>
+      </div>
+    );
+  }
+
+  const { coolingConfig, sensorData } = dashboardData || {};
+
+  return (
+    <div className="min-h-screen bg-navy-900 text-white font-lato">
+      <HeaderNavigation />
+      <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
+      
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
+            <button
+              onClick={toggleExpandAll}
+              className="px-4 py-2 bg-info text-white rounded text-sm font-medium hover:bg-blue-600 transition-colors"
+            >
+              [ {expandAll ? 'Collapse All' : 'Expand All'} ]
+            </button>
+          </div>
+
+          <div className="mb-6">
+            <div className="text-sm text-gray-400">
+              <span className="font-medium">Last updated:</span>
+            </div>
+            <div className="text-lg font-semibold text-white">
+              {formatTimestamp(coolingConfig?.lastUpdated)}
+            </div>
+          </div>
+
+          {/* States Section */}
+          <SectionHeader title="States" sectionKey="states">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <MetricCard label="Machine" value={coolingConfig?.powerState ? "ON" : "OFF"} />
+              <MetricCard label="Self-Check" value="OFF" />
+              <MetricCard label="Cooling" value={coolingConfig?.powerState ? "ON" : "OFF"} />
+              <MetricCard label="Heating" value="OFF" />
+              <MetricCard label="Dehumidifier" value="OFF" />
+              <MetricCard label="Humidifier" value="OFF" />
+              <MetricCard label="Dry Contact Alarming" value="OFF" />
+            </div>
+          </SectionHeader>
+
+          {/* Temperatures / Humidity Section */}
+          <SectionHeader title="Temperatures / Humidity" sectionKey="temperatures">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <MetricCard 
+                label="Return Air Temp" 
+                value={sensorData?.returnAirTemp?.toFixed(1) || "0.0"} 
+                unit="°F" 
+              />
+              <MetricCard 
+                label="Return Air Humidity" 
+                value={sensorData?.returnAirHumidity || "0"} 
+                unit="%" 
+              />
+              <MetricCard 
+                label="Supply Air Temp" 
+                value={sensorData?.supplyAirTemp?.toFixed(1) || "0.0"} 
+                unit="°F" 
+              />
+              <MetricCard 
+                label="Supply Air Humidity" 
+                value={sensorData?.supplyAirHumidity || "0"} 
+                unit="%" 
+              />
+              <MetricCard label="Discharge Temp" value="0.0" unit="°F" />
+              <MetricCard label="Suction Temp" value="0.0" unit="°F" />
+              <MetricCard label="Evaporator Temp" value="0.0" unit="°F" />
+              <MetricCard label="Condenser Temp" value="0.0" unit="°F" />
+              <MetricCard label="Outdoor Temp" value="0.0" unit="°F" />
+            </div>
+          </SectionHeader>
+
+          {/* Fans / Motors Section */}
+          <SectionHeader title="Fans / Motors" sectionKey="fans">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <MetricCard 
+                label="Internal Fan (RPM)" 
+                value={sensorData?.internalFanRPM || "0"} 
+              />
+              <MetricCard 
+                label="External Fan (RPM)" 
+                value={sensorData?.externalFanRPM || "0"} 
+              />
+              <MetricCard 
+                label="Condenser Motor (RPM)" 
+                value={sensorData?.condenserMotorRPM || "0"} 
+              />
+            </div>
+          </SectionHeader>
+
+          {/* Other Metrics Section */}
+          <SectionHeader title="Other Metrics" sectionKey="other">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <MetricCard label="AC Voltage (VAC)" value="0.0" />
+              <MetricCard label="Compressor Heater Current (A)" value="0.00" />
+              <MetricCard label="EEV Position" value="0" />
+            </div>
+          </SectionHeader>
+        </div>
+      </div>
+    </div>
+  );
+}
