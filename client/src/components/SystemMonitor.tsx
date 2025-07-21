@@ -22,6 +22,12 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
     return 'text-red-400';
   };
 
+  const getLoadAverageColor = (loadAvg: number) => {
+    if (loadAvg >= 2.5) return 'text-red-400';
+    if (loadAvg >= 1.5) return 'text-yellow-400';
+    return 'text-green-400';
+  };
+
   const formatBytes = (mb: number) => {
     if (mb >= 1024) {
       return `${(mb / 1024).toFixed(1)}GB`;
@@ -74,8 +80,18 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                   <span>Load Averages</span>
                 </h3>
                 <div className="flex items-center space-x-2">
-                  <span className="text-lg font-bold text-white">
-                    {systemStatus.loadAverage1.toFixed(2)} {systemStatus.loadAverage5.toFixed(2)} {systemStatus.loadAverage15.toFixed(2)}
+                  <span className="text-lg font-bold">
+                    <span className={getLoadAverageColor(systemStatus.loadAverage1)}>
+                      {systemStatus.loadAverage1.toFixed(2)}
+                    </span>
+                    {" "}
+                    <span className={getLoadAverageColor(systemStatus.loadAverage5)}>
+                      {systemStatus.loadAverage5.toFixed(2)}
+                    </span>
+                    {" "}
+                    <span className={getLoadAverageColor(systemStatus.loadAverage15)}>
+                      {systemStatus.loadAverage15.toFixed(2)}
+                    </span>
                   </span>
                 </div>
               </div>

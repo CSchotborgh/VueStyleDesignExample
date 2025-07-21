@@ -15,6 +15,12 @@ Preferred communication style: Simple, everyday language.
   - Positioned side-by-side with Flash Wear Level in grid layout
   - Added FileText icon for visual distinction
   - Shows status like "New (<=10%)" based on wear level percentage
+- **January 21, 2025**: Added dynamic color coding to Load Averages based on values
+  - Green (< 1.5): Good system performance
+  - Yellow (1.5-2.4): Moderate load
+  - Red (≥ 2.5): High system load
+  - Each load average (1min, 5min, 15min) displays individual colors
+  - Matches CPU usage color-coding system for consistency
 - **January 21, 2025**: Made Load Averages numbers dynamic with realistic variations
   - Added periodic updates to load average values every 5 seconds
   - Load averages now change realistically within 0.1 to 3.5 range
