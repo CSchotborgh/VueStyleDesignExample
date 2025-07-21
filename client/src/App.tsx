@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "./pages/Dashboard";
 import CoolingUnit from "./pages/CoolingUnit";
 import States from "./pages/States";
+import Control from "./pages/Control";
 import TemperaturesHumidity from "./pages/TemperaturesHumidity";
 import FansMotors from "./pages/FansMotors";
 import OtherMetrics from "./pages/OtherMetrics";
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/cooling-unit" component={CoolingUnit} />
       <Route path="/states" component={States} />
+      <Route path="/control" component={Control} />
       <Route path="/temperatures-humidity" component={TemperaturesHumidity} />
       <Route path="/fans-motors" component={FansMotors} />
       <Route path="/other-metrics" component={OtherMetrics} />
