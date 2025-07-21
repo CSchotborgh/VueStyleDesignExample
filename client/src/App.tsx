@@ -10,6 +10,7 @@ import Control from "./pages/Control";
 import TemperaturesHumidity from "./pages/TemperaturesHumidity";
 import FansMotors from "./pages/FansMotors";
 import OtherMetrics from "./pages/OtherMetrics";
+import AlarmLogs from "./pages/AlarmLogs";
 import NotFound from "./pages/not-found";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/temperatures-humidity" component={TemperaturesHumidity} />
       <Route path="/fans-motors" component={FansMotors} />
       <Route path="/other-metrics" component={OtherMetrics} />
+      <Route path="/alarm-logs" component={AlarmLogs} />
       <Route component={NotFound} />
     </Switch>
   );

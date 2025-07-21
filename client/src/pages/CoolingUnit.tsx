@@ -329,7 +329,7 @@ export default function CoolingUnit() {
 
             {/* Alarm Logs Button */}
             <button
-              onClick={() => setLocation("/dashboard")}
+              onClick={() => setLocation("/alarm-logs")}
               className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
             >
               <div className="flex items-center justify-between mb-4">
