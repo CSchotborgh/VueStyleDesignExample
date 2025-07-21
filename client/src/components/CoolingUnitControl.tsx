@@ -8,7 +8,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
 
-// Spinning Fan Icon Component
+// Spinning Fan Icon Component (traditional blade design)
 const SpinningFan = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg 
     className={`${className} animate-spin text-info`} 
@@ -16,7 +16,17 @@ const SpinningFan = ({ className = "w-6 h-6" }: { className?: string }) => (
     fill="currentColor"
     style={{ animationDuration: '2s' }}
   >
-    <path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" />
+    {/* Center hub */}
+    <circle cx="12" cy="12" r="2" />
+    {/* Fan blades - 6 curved blades */}
+    <path d="M12 2c-1.5 0-2.5 1-2.5 2.5 0 2 1.5 4.5 2.5 4.5s2.5-2.5 2.5-4.5C14.5 3 13.5 2 12 2z" />
+    <path d="M19.5 6.5c-1.06-1.06-2.79-1.06-3.85 0-1.41 1.41-2.12 4.24-1.06 5.3 1.06 1.06 3.89.35 5.3-1.06 1.06-1.06 1.06-2.79 0-3.85z" />
+    <path d="M22 12c0-1.5-1-2.5-2.5-2.5-2 0-4.5 1.5-4.5 2.5s2.5 2.5 4.5 2.5c1.5 0 2.5-1 2.5-2.5z" />
+    <path d="M19.5 17.5c1.06-1.06 1.06-2.79 0-3.85-1.41-1.41-4.24-2.12-5.3-1.06-1.06 1.06-.35 3.89 1.06 5.3 1.06 1.06 2.79 1.06 3.85 0z" />
+    <path d="M12 22c1.5 0 2.5-1 2.5-2.5 0-2-1.5-4.5-2.5-4.5s-2.5 2.5-2.5 4.5c0 1.5 1 2.5 2.5 2.5z" />
+    <path d="M4.5 17.5c1.06 1.06 2.79 1.06 3.85 0 1.41-1.41 2.12-4.24 1.06-5.3-1.06-1.06-3.89-.35-5.3 1.06-1.06 1.06-1.06 2.79 0 3.85z" />
+    <path d="M2 12c0 1.5 1 2.5 2.5 2.5 2 0 4.5-1.5 4.5-2.5s-2.5-2.5-4.5-2.5C3 9.5 2 10.5 2 12z" />
+    <path d="M4.5 6.5c-1.06 1.06-1.06 2.79 0 3.85 1.41 1.41 4.24 2.12 5.3 1.06 1.06-1.06.35-3.89-1.06-5.3-1.06-1.06-2.79-1.06-3.85 0z" />
   </svg>
 );
 
