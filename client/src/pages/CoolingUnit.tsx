@@ -78,10 +78,10 @@ export default function CoolingUnit() {
         </button>
         <button
           onClick={() => setLocation(route)}
-          className="w-16 h-16 bg-info hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors group"
+          className="w-12 h-12 bg-green-500/30 hover:bg-green-500/50 rounded-lg flex items-center justify-center transition-all group"
           title="View Details"
         >
-          <Eye className="w-8 h-8 text-white group-hover:scale-110 transition-transform" />
+          <Eye className="w-6 h-6 text-green-300 group-hover:text-green-200 group-hover:scale-110 transition-all" />
         </button>
       </div>
       {sections[sectionKey] && (
