@@ -210,53 +210,46 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
             <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
               ACTIVELY CONTROLLING
             </h3>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Machine Control */}
-              <div>
-                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+              <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+                <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   MACHINE:
-                </label>
-                <div className="flex items-center space-x-2">
-                  <Switch
-                    checked={machineControlEnabled}
-                    onCheckedChange={setMachineControlEnabled}
-                    className="data-[state=checked]:bg-success"
-                  />
-                  <div className="flex items-center space-x-1">
-                    <Power className={`w-4 h-4 ${machineControlEnabled ? 'text-success' : 'text-gray-400'}`} />
-                    <span className={`text-sm font-medium ${
-                      machineControlEnabled ? 'text-success' : 'text-gray-400'
-                    }`}>
-                      {machineControlEnabled ? 'ON' : 'OFF'}
-                    </span>
-                  </div>
+                </div>
+                <div className={`text-lg font-bold ${machineControlEnabled ? 'text-success' : 'text-gray-400'}`}>
+                  {machineControlEnabled ? 'ON' : 'OFF'}
                 </div>
               </div>
 
               {/* Power Control */}
-              <div>
-                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+              <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+                <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   POWER:
-                </label>
-                <div className="flex items-center space-x-2">
-                  <Switch
-                    checked={powerControlEnabled}
-                    onCheckedChange={setPowerControlEnabled}
-                    className="data-[state=checked]:bg-success"
-                  />
-                  <div className="flex items-center space-x-1">
-                    <Zap className={`w-4 h-4 ${powerControlEnabled ? 'text-success' : 'text-gray-400'}`} />
-                    <span className={`text-sm font-medium ${
-                      powerControlEnabled ? 'text-success' : 'text-gray-400'
-                    }`}>
-                      {powerControlEnabled ? 'ON' : 'OFF'}
-                    </span>
-                  </div>
+                </div>
+                <div className={`text-lg font-bold ${powerControlEnabled ? 'text-success' : 'text-gray-400'}`}>
+                  {powerControlEnabled ? 'ON' : 'OFF'}
                 </div>
               </div>
 
-              {/* Login Control */}
-              <LoginControl />
+              {/* Login Status */}
+              <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+                <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
+                  LOGIN STATUS:
+                </div>
+                <div className="text-lg font-bold text-gray-400">
+                  DISABLED
+                </div>
+              </div>
+
+              {/* Control Mode */}
+              <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+                <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
+                  CONTROL MODE:
+                </div>
+                <div className="text-lg font-bold text-info">
+                  {coolingConfig?.controlMode?.toUpperCase().replace('-', ' ') || 'SUPPLY AIR'}
+                </div>
+              </div>
             </div>
           </div>
 

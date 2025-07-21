@@ -29,13 +29,18 @@ Preferred communication style: Simple, everyday language.
   - Red (≥ 2.5): High system load
   - Each load average (1min, 5min, 15min) displays individual colors
   - Matches CPU usage color-coding system for consistency
-- **January 21, 2025**: Created "ACTIVELY CONTROLLING" toggle controls section
-  - Added Machine control toggle with Power icon and ON/OFF status display
-  - Added Power control toggle with Zap icon and visual feedback
-  - Integrated existing LoginControl component for authentication
-  - Positioned between CONTROLS and REAL TIME DATA sections
-  - Used responsive grid layout for three control categories
-  - Implemented green success color scheme for enabled states
+- **January 21, 2025**: Redesigned "ACTIVELY CONTROLLING" section to match Cabinet signals layout
+  - Changed from toggle switches to status cards matching Cabinet signals format
+  - Added Machine, Power, Login Status, and Control Mode cards
+  - Used 2-4 column responsive grid (2 cols mobile, 4 cols desktop) matching Cabinet layout
+  - Implemented consistent card styling with navy-700 background and borders
+  - Shows current status values (ON/OFF/DISABLED/SUPPLY AIR) with color coding
+- **January 21, 2025**: Resized States section for more compact display
+  - Changed grid from 1-3 columns to 2-7 columns (2 mobile, 3 tablet, 4 desktop, 7 xl screens)
+  - Reduced card padding from p-8 to p-4 for smaller footprint
+  - Decreased text sizes (6xl to lg for values, lg to sm for labels)
+  - Reduced status indicator size from 4x4 to 3x3
+  - Made buttons smaller with xs text size for compact layout
 - **January 21, 2025**: Made Load Averages numbers dynamic with realistic variations
   - Added periodic updates to load average values every 5 seconds
   - Load averages now change realistically within 0.1 to 3.5 range

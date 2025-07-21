@@ -72,29 +72,30 @@ export default function States() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
           {states.map((state, index) => (
             <div 
               key={index}
-              className="bg-navy-800 rounded-lg border-2 border-navy-600 p-8 text-center hover:border-navy-500 transition-colors"
+              className="bg-navy-800 rounded-lg border border-navy-600 p-4 text-center hover:border-navy-500 transition-colors"
             >
-              <div className="mb-4">
-                <h3 className="text-lg font-medium text-gray-300 mb-2">{state.label}</h3>
-                <div className={`text-6xl font-bold mb-4 ${
+              <div className="mb-2">
+                <h3 className="text-sm font-medium text-gray-300 mb-1 uppercase">{state.label}</h3>
+                <div className={`text-lg font-bold mb-2 ${
                   state.isActive ? 'text-success' : 'text-gray-400'
                 }`}>
                   {state.value}
                 </div>
               </div>
               
-              <div className={`w-4 h-4 rounded-full mx-auto mb-4 ${
+              <div className={`w-3 h-3 rounded-full mx-auto mb-2 ${
                 state.isActive ? 'bg-success animate-pulse' : 'bg-gray-600'
               }`}></div>
               
               {state.label === "Machine" && (
-                <div className="mt-6">
+                <div className="mt-3">
                   <Button
-                    className={`px-8 py-3 rounded-full font-medium transition-colors ${
+                    size="sm"
+                    className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
                       state.isActive 
                         ? 'bg-red-600 hover:bg-red-700 text-white' 
                         : 'bg-success hover:bg-green-600 text-white'
@@ -102,7 +103,7 @@ export default function States() {
                   >
                     {state.isActive ? 'Power Off' : 'Power On'}
                   </Button>
-                  <div className="text-sm text-blue-400 mt-2">Login to toggle</div>
+                  <div className="text-xs text-blue-400 mt-1">Login to toggle</div>
                 </div>
               )}
             </div>
