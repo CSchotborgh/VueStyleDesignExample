@@ -15,12 +15,17 @@ interface LoginModalProps {
 export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginModalProps) {
   const [showIAMRole, setShowIAMRole] = useState(false);
   const [showHiAdmin, setShowHiAdmin] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
     rememberMe: false,
     accountId: "",
     roleArn: ""
+  });
+  const [forgotPasswordData, setForgotPasswordData] = useState({
+    username: "",
+    macAddress: ""
   });
 
   const apiKey = "f4h6sd3t-jsy63ind-hsgdt7rs-jdhf76st";
@@ -47,6 +52,20 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
   const handleBackToLogin = () => {
     setShowIAMRole(false);
     setShowHiAdmin(false);
+    setShowForgotPassword(false);
+  };
+
+  const handleForgotPassword = () => {
+    setShowForgotPassword(true);
+    setShowIAMRole(false);
+    setShowHiAdmin(false);
+  };
+
+  const handleVerifyMAC = () => {
+    // Handle MAC verification logic here
+    console.log("Verify MAC:", forgotPasswordData);
+    alert("Password reset instructions would be sent to the registered contact for this account.");
+    handleBackToLogin();
   };
 
   if (!isOpen) return null;
@@ -72,7 +91,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
           </Button>
         </div>
 
-        {!showIAMRole && !showHiAdmin ? (
+        {!showIAMRole && !showHiAdmin && !showForgotPassword ? (
           /* Login Form */
           <div className="space-y-4">
             {/* Username Field */}
@@ -120,7 +139,10 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
 
             {/* Lost User ID Link */}
             <div className="text-right">
-              <button className="text-blue-400 hover:text-blue-300 text-sm underline">
+              <button 
+                onClick={handleForgotPassword}
+                className="text-blue-400 hover:text-blue-300 text-sm underline"
+              >
                 Lost User ID?
               </button>
             </div>
@@ -150,6 +172,69 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Create IAM Enconnex Role
               </button>
             </div>
+          </div>
+        ) : showForgotPassword ? (
+          /* Forgot Password Form */
+          <div className="space-y-4">
+            <div className="mb-4">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                Forgot Password
+              </h3>
+              <p className="text-sm text-gray-300">
+                To reset password for a user, input the username and either of the MAC addresses for the ethernet interfaces.
+              </p>
+              <p className="text-sm text-gray-400 mt-2">
+                Example: if your MAC address is 01:63:42:AD:45:00, type in "016342ad4500"
+              </p>
+            </div>
+
+            {/* Username Field */}
+            <div className="space-y-2">
+              <Label htmlFor="forgotUsername" className="text-gray-300">
+                Username
+              </Label>
+              <Input
+                id="forgotUsername"
+                type="text"
+                placeholder="Username"
+                value={forgotPasswordData.username}
+                onChange={(e) => setForgotPasswordData({ ...forgotPasswordData, username: e.target.value })}
+                className="bg-navy-700 border-navy-600 text-white placeholder-gray-400"
+              />
+            </div>
+
+            {/* MAC Address Field */}
+            <div className="space-y-2">
+              <Label htmlFor="macAddress" className="text-gray-300">
+                MAC Address (ETH1 or ETH2)
+              </Label>
+              <Input
+                id="macAddress"
+                type="text"
+                placeholder="00aabbccddee"
+                value={forgotPasswordData.macAddress}
+                onChange={(e) => setForgotPasswordData({ ...forgotPasswordData, macAddress: e.target.value.toLowerCase().replace(/[^a-f0-9]/g, '') })}
+                className="bg-navy-700 border-navy-600 text-white placeholder-gray-400 font-mono"
+                maxLength={12}
+              />
+            </div>
+
+            {/* Verify MAC Button */}
+            <Button
+              onClick={handleVerifyMAC}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Verify MAC
+            </Button>
+
+            {/* Back to Login Button */}
+            <Button
+              onClick={handleBackToLogin}
+              variant="outline"
+              className="w-full border-navy-600 text-gray-300 hover:bg-navy-700"
+            >
+              Back to Sign In
+            </Button>
           </div>
         ) : showHiAdmin ? (
           /* Hi Admin User Setup Page */

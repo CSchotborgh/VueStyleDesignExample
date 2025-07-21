@@ -15,6 +15,14 @@ Preferred communication style: Simple, everyday language.
   - Positioned side-by-side with Flash Wear Level in grid layout
   - Added FileText icon for visual distinction
   - Shows status like "New (<=10%)" based on wear level percentage
+- **January 21, 2025**: Completed "Forgot Password" form with username and MAC address verification
+  - Created full forgot password interface accessible from "Lost User ID?" link
+  - Added username input field with proper validation
+  - Implemented MAC address input with automatic formatting (removes colons/spaces)
+  - Added example showing MAC format conversion (01:63:42:AD:45:00 → 016342ad4500)
+  - Included "Verify MAC" button for password reset process
+  - Added "Back to Sign In" option to return to main login form
+  - Integrated with existing login modal state management system
 - **January 21, 2025**: Added dynamic color coding to Load Averages based on values
   - Green (< 1.5): Good system performance
   - Yellow (1.5-2.4): Moderate load
