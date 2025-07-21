@@ -293,24 +293,31 @@ export default function CoolingUnit() {
               
               {sections.control && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Machine:</span>
-                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
-                          {coolingConfig?.powerState ? "ON" : "OFF"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Control Mode:</span>
-                        <span className="text-blue-400 font-medium">{coolingConfig?.controlMode || "supply-air"}</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3 mb-4">
+                    {/* Machine */}
+                    <div className={`flex items-center rounded-full px-4 py-2 ${
+                      coolingConfig?.powerState ? 'bg-green-600' : 'bg-gray-600'
+                    }`}>
+                      <span className="text-white text-sm font-medium mr-2">MACHINE:</span>
+                      <span className="text-white text-sm font-bold">
+                        {coolingConfig?.powerState ? "ON" : "OFF"}
+                      </span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Target Temp:</span>
-                        <span className="text-cyan-400 font-medium">{coolingConfig?.targetTemp?.toFixed(1) || "60.1"}°F</span>
-                      </div>
+
+                    {/* Control Mode */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-blue-600">
+                      <span className="text-white text-sm font-medium mr-2">CONTROL MODE:</span>
+                      <span className="text-white text-sm font-bold">
+                        {coolingConfig?.controlMode?.toUpperCase().replace('-', ' ') || "SUPPLY AIR"}
+                      </span>
+                    </div>
+
+                    {/* Target Temperature */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-cyan-600">
+                      <span className="text-white text-sm font-medium mr-2">TARGET TEMP:</span>
+                      <span className="text-white text-sm font-bold">
+                        {coolingConfig?.targetTemp?.toFixed(1) || "60.1"}°F
+                      </span>
                     </div>
                   </div>
                   <div className="text-center">
@@ -347,26 +354,35 @@ export default function CoolingUnit() {
               
               {sections.temperatures && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Return Air Temp:</span>
-                        <span className="text-orange-400 font-medium">{sensorData?.returnAirTemp?.toFixed(1) || "61.6"}°F</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Return Air Humidity:</span>
-                        <span className="text-orange-400 font-medium">{sensorData?.returnAirHumidity || "20"}%</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3">
+                    {/* Return Air Temperature */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
+                      <span className="text-white text-sm font-medium mr-2">RETURN AIR TEMP:</span>
+                      <span className="text-white text-sm font-bold">
+                        {sensorData?.returnAirTemp?.toFixed(1) || "61.6"}°F
+                      </span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Supply Air Temp:</span>
-                        <span className="text-orange-400 font-medium">{sensorData?.supplyAirTemp?.toFixed(1) || "65.1"}°F</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Supply Air Humidity:</span>
-                        <span className="text-gray-500 font-medium">-%</span>
-                      </div>
+
+                    {/* Return Air Humidity */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
+                      <span className="text-white text-sm font-medium mr-2">RETURN AIR HUMIDITY:</span>
+                      <span className="text-white text-sm font-bold">
+                        {sensorData?.returnAirHumidity || "20"}%
+                      </span>
+                    </div>
+
+                    {/* Supply Air Temperature */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
+                      <span className="text-white text-sm font-medium mr-2">SUPPLY AIR TEMP:</span>
+                      <span className="text-white text-sm font-bold">
+                        {sensorData?.supplyAirTemp?.toFixed(1) || "65.1"}°F
+                      </span>
+                    </div>
+
+                    {/* Supply Air Humidity */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">SUPPLY AIR HUMIDITY:</span>
+                      <span className="text-white text-sm font-bold">-%</span>
                     </div>
                   </div>
                 </div>
@@ -400,22 +416,25 @@ export default function CoolingUnit() {
               
               {sections.fans && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Internal Fan:</span>
-                        <span className="text-purple-400 font-medium">{sensorData?.internalFanRPM || "1523"} RPM</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">External Fan:</span>
-                        <span className="text-gray-500 font-medium">0 RPM</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3">
+                    {/* Internal Fan */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
+                      <span className="text-white text-sm font-medium mr-2">INTERNAL FAN:</span>
+                      <span className="text-white text-sm font-bold">
+                        {sensorData?.internalFanRPM || "1523"} RPM
+                      </span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Condenser Motor:</span>
-                        <span className="text-gray-500 font-medium">0 RPM</span>
-                      </div>
+
+                    {/* External Fan */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">EXTERNAL FAN:</span>
+                      <span className="text-white text-sm font-bold">0 RPM</span>
+                    </div>
+
+                    {/* Condenser Motor */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">CONDENSER MOTOR:</span>
+                      <span className="text-white text-sm font-bold">0 RPM</span>
                     </div>
                   </div>
                 </div>
@@ -449,26 +468,29 @@ export default function CoolingUnit() {
               
               {sections.other && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">AC Voltage:</span>
-                        <span className="text-cyan-400 font-medium">207 VAC</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Compressor Heater:</span>
-                        <span className="text-gray-500 font-medium">0 A</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3">
+                    {/* AC Voltage */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-cyan-600">
+                      <span className="text-white text-sm font-medium mr-2">AC VOLTAGE:</span>
+                      <span className="text-white text-sm font-bold">207 VAC</span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">EEV Position:</span>
-                        <span className="text-cyan-400 font-medium">300</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Low Pressure:</span>
-                        <span className="text-cyan-400 font-medium">15.4 Bar</span>
-                      </div>
+
+                    {/* Compressor Heater */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                      <span className="text-white text-sm font-medium mr-2">COMPRESSOR HEATER:</span>
+                      <span className="text-white text-sm font-bold">0 A</span>
+                    </div>
+
+                    {/* EEV Position */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-cyan-600">
+                      <span className="text-white text-sm font-medium mr-2">EEV POSITION:</span>
+                      <span className="text-white text-sm font-bold">300</span>
+                    </div>
+
+                    {/* Low Pressure */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-cyan-600">
+                      <span className="text-white text-sm font-medium mr-2">LOW PRESSURE:</span>
+                      <span className="text-white text-sm font-bold">15.4 Bar</span>
                     </div>
                   </div>
                 </div>
@@ -502,22 +524,23 @@ export default function CoolingUnit() {
               
               {sections.alarms && (
                 <div className="px-6 pb-6">
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Alarm Entries:</span>
-                        <span className="text-yellow-400 font-medium">67 (+1)</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Latest:</span>
-                        <span className="text-yellow-400 font-medium">Door Open</span>
-                      </div>
+                  <div className="flex flex-wrap gap-3 mb-4">
+                    {/* Alarm Entries */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-yellow-600">
+                      <span className="text-white text-sm font-medium mr-2">ALARM ENTRIES:</span>
+                      <span className="text-white text-sm font-bold">67 (+1)</span>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Status:</span>
-                        <span className="text-red-400 font-medium">Ongoing</span>
-                      </div>
+
+                    {/* Latest Alarm */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-yellow-600">
+                      <span className="text-white text-sm font-medium mr-2">LATEST:</span>
+                      <span className="text-white text-sm font-bold">DOOR OPEN</span>
+                    </div>
+
+                    {/* Status */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-red-600">
+                      <span className="text-white text-sm font-medium mr-2">STATUS:</span>
+                      <span className="text-white text-sm font-bold">ONGOING</span>
                     </div>
                   </div>
                   <div className="text-center">
