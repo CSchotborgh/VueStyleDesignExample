@@ -1,4 +1,4 @@
-import { Monitor, Cpu, HardDrive, MemoryStick, Gauge, ChevronDown, ChevronUp } from "lucide-react";
+import { Monitor, Cpu, HardDrive, MemoryStick, Gauge, ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import type { SystemStatus } from "@shared/schema";
@@ -138,24 +138,35 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
             </div>
           </div>
 
-          {/* Flash Wear Level */}
-          <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
-                <Gauge className="w-4 h-4" />
-                <span>Flash Wear Level</span>
-              </h3>
-              <div className="flex items-center space-x-2">
-                <span className={`text-lg font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
-                  {systemStatus.flashWearLevel}
-                </span>
+          {/* Flash Wear Level and Description in a grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Flash Wear Level */}
+            <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
+                  <Gauge className="w-4 h-4" />
+                  <span>Flash Wear Level</span>
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <span className={`text-lg font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
+                    {systemStatus.flashWearLevel}
+                  </span>
+                </div>
               </div>
             </div>
-            
-            <div>
-              <div className="text-xs font-medium text-gray-400 mb-1">WEAR LEVEL DESCRIPTION:</div>
-              <div className={`text-sm font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
-                {systemStatus.wearLevelDescription}
+
+            {/* Wear Level Description */}
+            <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
+                  <FileText className="w-4 h-4" />
+                  <span>Wear Level Description</span>
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <span className={`text-lg font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
+                    {systemStatus.wearLevelDescription}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

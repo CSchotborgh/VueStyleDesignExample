@@ -10,6 +10,11 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Created separate WEAR LEVEL DESCRIPTION display in system section
+  - Split WEAR LEVEL DESCRIPTION from Flash Wear Level into dedicated section
+  - Positioned side-by-side with Flash Wear Level in grid layout
+  - Added FileText icon for visual distinction
+  - Shows status like "New (<=10%)" based on wear level percentage
 - **January 21, 2025**: Created separate LOAD AVERAGES display in system section
   - Split LOAD AVERAGES from CPU Usage into dedicated section
   - Positioned side-by-side with CPU Usage in grid layout
