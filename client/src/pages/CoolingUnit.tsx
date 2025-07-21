@@ -81,14 +81,20 @@ export default function CoolingUnit() {
   const SectionHeader = ({ title, sectionKey, route, children }: { title: string; sectionKey: string; route: string; children: React.ReactNode }) => (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-4">
-        <button
-          onClick={() => toggleSection(sectionKey)}
-          className="flex items-center space-x-2 text-lg font-semibold text-white hover:text-success transition-colors"
-        >
-          {sections[sectionKey] ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
-          <span>{title}:</span>
-          <span className="text-gray-400">[ - ]</span>
-        </button>
+        <div className="flex items-center space-x-3">
+          <button
+            onClick={() => toggleSection(sectionKey)}
+            className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all group"
+            title={sections[sectionKey] ? 'Collapse' : 'Expand'}
+          >
+            {sections[sectionKey] ? (
+              <Minimize2 className="w-4 h-4 text-gray-300 group-hover:text-white transition-all" />
+            ) : (
+              <Maximize2 className="w-4 h-4 text-gray-300 group-hover:text-white transition-all" />
+            )}
+          </button>
+          <span className="text-lg font-semibold text-white">{title}:</span>
+        </div>
         <button
           onClick={() => setLocation(route)}
           className="w-12 h-12 bg-green-500/30 hover:bg-green-500/50 rounded-lg flex items-center justify-center transition-all group"
@@ -98,7 +104,7 @@ export default function CoolingUnit() {
         </button>
       </div>
       {sections[sectionKey] && (
-        <div className="ml-7">
+        <div className="ml-11">
           {children}
         </div>
       )}
