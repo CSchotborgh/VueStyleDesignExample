@@ -75,7 +75,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                 </h3>
                 <div className="flex items-center space-x-2">
                   <span className="text-lg font-bold text-white">
-                    {systemStatus.loadAverage1} {systemStatus.loadAverage5} {systemStatus.loadAverage15}
+                    {systemStatus.loadAverage1.toFixed(2)} {systemStatus.loadAverage5.toFixed(2)} {systemStatus.loadAverage15.toFixed(2)}
                   </span>
                 </div>
               </div>
