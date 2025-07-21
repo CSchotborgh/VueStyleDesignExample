@@ -175,194 +175,324 @@ export default function CoolingUnit() {
             </div>
           </div>
 
-          {/* Category Button Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Expandable Sections */}
+          <div className="space-y-6">
             
-            {/* States Button */}
-            <button
-              onClick={() => setLocation("/states")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* States Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('states')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.states ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <Power className="w-8 h-8 text-green-400" />
                   <h3 className="text-xl font-bold text-white">States</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/states")}
+                  className="w-12 h-12 bg-green-500/30 hover:bg-green-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-green-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Machine:</span>
-                  <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
-                    {coolingConfig?.powerState ? "ON" : "OFF"}
-                  </span>
+              
+              {sections.states && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Machine:</span>
+                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
+                          {coolingConfig?.powerState ? "ON" : "OFF"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Self-Check:</span>
+                        <span className="text-red-400 font-medium">OFF</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Cooling:</span>
+                        <span className="text-red-400 font-medium">OFF</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Alarm Active:</span>
+                        <span className="text-green-400 font-medium">NO</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Self-Check:</span>
-                  <span className="text-red-400 font-medium">OFF</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Cooling:</span>
-                  <span className="text-red-400 font-medium">OFF</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Alarm Active:</span>
-                  <span className="text-green-400 font-medium">NO</span>
-                </div>
-              </div>
-            </button>
+              )}
+            </div>
 
-            {/* Control Button */}
-            <button
-              onClick={() => setLocation("/control")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* Control Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('control')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.control ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <Settings className="w-8 h-8 text-blue-400" />
                   <h3 className="text-xl font-bold text-white">Control</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/control")}
+                  className="w-12 h-12 bg-blue-500/30 hover:bg-blue-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-blue-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Machine:</span>
-                  <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
-                    {coolingConfig?.powerState ? "ON" : "OFF"}
-                  </span>
+              
+              {sections.control && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Machine:</span>
+                        <span className={`font-medium ${coolingConfig?.powerState ? 'text-green-400' : 'text-red-400'}`}>
+                          {coolingConfig?.powerState ? "ON" : "OFF"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Control Mode:</span>
+                        <span className="text-blue-400 font-medium">{coolingConfig?.controlMode || "supply-air"}</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Target Temp:</span>
+                        <span className="text-cyan-400 font-medium">{coolingConfig?.targetTemp?.toFixed(1) || "60.1"}°F</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <span className="text-orange-400 text-sm font-medium">Log in to modify controls</span>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Control Mode:</span>
-                  <span className="text-blue-400 font-medium">{coolingConfig?.controlMode || "Supply Air"}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Target Temp:</span>
-                  <span className="text-blue-400 font-medium">{coolingConfig?.targetTemp?.toFixed(1) || "66.9"}°F</span>
-                </div>
-                <div className="text-orange-400 text-xs">Log in to modify controls</div>
-              </div>
-            </button>
+              )}
+            </div>
 
-            {/* Temperatures / Humidity Button */}
-            <button
-              onClick={() => setLocation("/temperatures-humidity")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* Temperatures / Humidity Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('temperatures')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.temperatures ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <Thermometer className="w-8 h-8 text-orange-400" />
                   <h3 className="text-xl font-bold text-white">Temperatures / Humidity</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/temperatures-humidity")}
+                  className="w-12 h-12 bg-orange-500/30 hover:bg-orange-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-orange-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Return Air Temp:</span>
-                  <span className="text-orange-400 font-medium">{sensorData?.returnAirTemp?.toFixed(1) || "74.5"}°F</span>
+              
+              {sections.temperatures && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Return Air Temp:</span>
+                        <span className="text-orange-400 font-medium">{sensorData?.returnAirTemp?.toFixed(1) || "61.6"}°F</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Return Air Humidity:</span>
+                        <span className="text-orange-400 font-medium">{sensorData?.returnAirHumidity || "20"}%</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Supply Air Temp:</span>
+                        <span className="text-orange-400 font-medium">{sensorData?.supplyAirTemp?.toFixed(1) || "65.1"}°F</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Supply Air Humidity:</span>
+                        <span className="text-gray-500 font-medium">-%</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Return Air Humidity:</span>
-                  <span className="text-orange-400 font-medium">{sensorData?.returnAirHumidity || "23"}%</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Supply Air Temp:</span>
-                  <span className="text-orange-400 font-medium">{sensorData?.supplyAirTemp?.toFixed(1) || "75.4"}°F</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Supply Air Humidity:</span>
-                  <span className="text-gray-500 font-medium">-%</span>
-                </div>
-              </div>
-            </button>
+              )}
+            </div>
 
-            {/* Fans / Motors Button */}
-            <button
-              onClick={() => setLocation("/fans-motors")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* Fans / Motors Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('fans')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.fans ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <Fan className="w-8 h-8 text-purple-400" />
                   <h3 className="text-xl font-bold text-white">Fans / Motors</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/fans-motors")}
+                  className="w-12 h-12 bg-purple-500/30 hover:bg-purple-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-purple-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Internal Fan:</span>
-                  <span className="text-purple-400 font-medium">{sensorData?.internalFanRPM || "1680"} RPM</span>
+              
+              {sections.fans && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Internal Fan:</span>
+                        <span className="text-purple-400 font-medium">{sensorData?.internalFanRPM || "1523"} RPM</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">External Fan:</span>
+                        <span className="text-gray-500 font-medium">0 RPM</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Condenser Motor:</span>
+                        <span className="text-gray-500 font-medium">0 RPM</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">External Fan:</span>
-                  <span className="text-gray-500 font-medium">0 RPM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Condenser Motor:</span>
-                  <span className="text-gray-500 font-medium">0 RPM</span>
-                </div>
-              </div>
-            </button>
+              )}
+            </div>
 
-            {/* Other Metrics Button */}
-            <button
-              onClick={() => setLocation("/other-metrics")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* Other Metrics Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('other')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.other ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <Activity className="w-8 h-8 text-cyan-400" />
                   <h3 className="text-xl font-bold text-white">Other Metrics</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/other-metrics")}
+                  className="w-12 h-12 bg-cyan-500/30 hover:bg-cyan-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-cyan-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">AC Voltage:</span>
-                  <span className="text-cyan-400 font-medium">207 VAC</span>
+              
+              {sections.other && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">AC Voltage:</span>
+                        <span className="text-cyan-400 font-medium">207 VAC</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Compressor Heater:</span>
+                        <span className="text-gray-500 font-medium">0 A</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">EEV Position:</span>
+                        <span className="text-cyan-400 font-medium">300</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Low Pressure:</span>
+                        <span className="text-cyan-400 font-medium">15.4 Bar</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Compressor Heater:</span>
-                  <span className="text-gray-500 font-medium">0 A</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">EEV Position:</span>
-                  <span className="text-cyan-400 font-medium">300</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Low Pressure:</span>
-                  <span className="text-cyan-400 font-medium">15.4 Bar</span>
-                </div>
-              </div>
-            </button>
+              )}
+            </div>
 
-            {/* Alarm Logs Button */}
-            <button
-              onClick={() => setLocation("/alarm-logs")}
-              className="bg-navy-700 hover:bg-navy-600 border border-navy-600 hover:border-navy-500 rounded-lg p-6 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between mb-4">
+            {/* Alarm Logs Section */}
+            <div className="bg-navy-700 rounded-lg border border-navy-600">
+              <div className="flex items-center justify-between p-6">
                 <div className="flex items-center space-x-3">
+                  <button
+                    onClick={() => toggleSection('alarms')}
+                    className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded flex items-center justify-center transition-all"
+                  >
+                    {sections.alarms ? (
+                      <Minimize2 className="w-4 h-4 text-gray-300" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 text-gray-300" />
+                    )}
+                  </button>
                   <AlertTriangle className="w-8 h-8 text-yellow-400" />
                   <h3 className="text-xl font-bold text-white">Alarm Logs</h3>
                 </div>
-                <Eye className="w-6 h-6 text-gray-400 group-hover:text-green-300 transition-colors" />
+                <button
+                  onClick={() => setLocation("/alarm-logs")}
+                  className="w-12 h-12 bg-yellow-500/30 hover:bg-yellow-500/50 rounded-lg flex items-center justify-center transition-all"
+                >
+                  <Eye className="w-6 h-6 text-yellow-300" />
+                </button>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Alarm Entries:</span>
-                  <span className="text-yellow-400 font-medium">67 (+1)</span>
+              
+              {sections.alarms && (
+                <div className="px-6 pb-6">
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Alarm Entries:</span>
+                        <span className="text-yellow-400 font-medium">67 (+1)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Latest:</span>
+                        <span className="text-yellow-400 font-medium">Door Open</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Status:</span>
+                        <span className="text-red-400 font-medium">Ongoing</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <span className="text-yellow-400 text-sm font-medium">2025-07-21 10:57:02</span>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Latest:</span>
-                  <span className="text-yellow-400 font-medium">Door Open</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Status:</span>
-                  <span className="text-red-400 font-medium">Ongoing</span>
-                </div>
-                <div className="text-yellow-400 text-xs">2025-07-21 10:57:02</div>
-              </div>
-            </button>
+              )}
+            </div>
 
           </div>
         </div>
