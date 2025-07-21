@@ -25,15 +25,15 @@ export default function CoolingUnit() {
   });
 
   const [sections, setSections] = useState<Record<string, boolean>>({
-    states: false,
-    control: false,
-    temperatures: false,
-    fans: false,
-    other: false,
-    alarms: false,
+    states: true,
+    control: true,
+    temperatures: true,
+    fans: true,
+    other: true,
+    alarms: true,
   });
 
-  const [expandAll, setExpandAll] = useState(false);
+  const [expandAll, setExpandAll] = useState(true);
 
   const toggleSection = (sectionKey: string) => {
     setSections(prev => ({
