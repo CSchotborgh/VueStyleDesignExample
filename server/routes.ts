@@ -6,6 +6,8 @@ import { insertEventSchema, insertCoolingUnitConfigSchema, insertSensorDataSchem
 
 // External API configuration
 const COOLING_API_BASE_URL = 'https://10.36.9.235/cooling';
+const PRIMARY_API_BASE_URL = 'https://192.168.222.184';
+const SECONDARY_API_BASE_URL = 'https://10.36.9.235';
 
 // Function to fetch data from external cooling unit API
 async function fetchCoolingUnitData(endpoint: string) {
@@ -29,6 +31,48 @@ async function fetchCoolingUnitData(endpoint: string) {
     console.error(`Error fetching from cooling unit API (${endpoint}):`, error);
     throw error;
   }
+}
+
+// Function to fetch system status from external APIs with fallback
+async function fetchSystemStatus() {
+  // Try primary API first (192.168.222.184)
+  try {
+    const response = await fetch(`${PRIMARY_API_BASE_URL}/system/status`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(3000) // 3 second timeout
+    });
+    
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (error) {
+    console.log(`Primary API unavailable, trying secondary...`);
+  }
+
+  // Try secondary API (10.36.9.235)
+  try {
+    const response = await fetch(`${SECONDARY_API_BASE_URL}/system/status`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(3000) // 3 second timeout
+    });
+    
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (error) {
+    console.error(`Error fetching system status from external APIs:`, error);
+    throw error;
+  }
+
+  throw new Error('Both external APIs unavailable for system status');
 }
 
 // Function to send commands to external cooling unit API
@@ -260,11 +304,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ]);
       }
 
-      // Get network config and system status
-      const [networkConfig, systemStatus] = await Promise.all([
-        storage.getNetworkConfig(),
-        storage.getSystemStatus()
-      ]);
+      // Get network config and system status (with external API integration)
+      let systemStatus;
+      try {
+        // Try to fetch system status from external APIs
+        systemStatus = await fetchSystemStatus();
+      } catch (error) {
+        console.log('External system status APIs unavailable, using local data');
+        systemStatus = await storage.getSystemStatus();
+      }
+      
+      const networkConfig = await storage.getNetworkConfig();
 
       res.json({
         events,
@@ -314,6 +364,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Error updating sensor data:', error);
     }
   }, 3000);
+
+  // Fetch system status periodically from external APIs
+  setInterval(async () => {
+    try {
+      const systemStatusData = await fetchSystemStatus();
+      if (systemStatusData) {
+        // Update local storage with fresh system status data
+        await storage.updateSystemStatus(systemStatusData);
+      }
+    } catch (error) {
+      // If external APIs fail, simulate some changes for demo purposes
+      try {
+        const currentStatus = await storage.getSystemStatus();
+        if (currentStatus) {
+          const newStatus = {
+            cpuUsage: Math.max(30, Math.min(95, currentStatus.cpuUsage + Math.floor((Math.random() - 0.5) * 10))),
+            memoryUsedMB: Math.max(100, Math.min(900, currentStatus.memoryUsedMB + Math.floor((Math.random() - 0.5) * 20))),
+            storageUsedMB: Math.max(20, Math.min(100, currentStatus.storageUsedMB + Math.floor((Math.random() - 0.5) * 5))),
+          };
+          await storage.updateSystemStatus(newStatus);
+        }
+      } catch (localError) {
+        console.error('Error updating system status:', localError);
+      }
+    }
+  }, 5000); // Check every 5 seconds for system status
 
   return httpServer;
 }
