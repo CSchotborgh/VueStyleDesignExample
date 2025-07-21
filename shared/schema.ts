@@ -1,0 +1,70 @@
+import { pgTable, text, serial, integer, boolean, timestamp, real } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const events = pgTable("events", {
+  id: serial("id").primaryKey(),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+  requester: text("requester").notNull(),
+  target: text("target").notNull(),
+  type: text("type").notNull(),
+  description: text("description").notNull(),
+});
+
+export const sensorData = pgTable("sensor_data", {
+  id: serial("id").primaryKey(),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+  returnAirTemp: real("return_air_temp").notNull(),
+  returnAirHumidity: integer("return_air_humidity").notNull(),
+  supplyAirTemp: real("supply_air_temp").notNull(),
+  supplyAirHumidity: integer("supply_air_humidity"),
+  internalFanRPM: integer("internal_fan_rpm").notNull(),
+  externalFanRPM: integer("external_fan_rpm").notNull(),
+  condenserMotorRPM: integer("condenser_motor_rpm").notNull(),
+});
+
+export const coolingUnitConfig = pgTable("cooling_unit_config", {
+  id: serial("id").primaryKey(),
+  powerState: boolean("power_state").default(true).notNull(),
+  controlMode: text("control_mode").default("supply-air").notNull(),
+  targetTemp: real("target_temp").default(60.1).notNull(),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
+export const sensorSignals = pgTable("sensor_signals", {
+  id: serial("id").primaryKey(),
+  alarmActivated: boolean("alarm_activated").default(false).notNull(),
+  doorSensor: text("door_sensor").default("CLOSED").notNull(),
+  waterSensor: text("water_sensor").default("OK").notNull(),
+  smokeSensor: text("smoke_sensor").default("OK").notNull(),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
+export const insertEventSchema = createInsertSchema(events).omit({
+  id: true,
+  timestamp: true,
+});
+
+export const insertSensorDataSchema = createInsertSchema(sensorData).omit({
+  id: true,
+  timestamp: true,
+});
+
+export const insertCoolingUnitConfigSchema = createInsertSchema(coolingUnitConfig).omit({
+  id: true,
+  lastUpdated: true,
+});
+
+export const insertSensorSignalsSchema = createInsertSchema(sensorSignals).omit({
+  id: true,
+  lastUpdated: true,
+});
+
+export type Event = typeof events.$inferSelect;
+export type InsertEvent = z.infer<typeof insertEventSchema>;
+export type SensorData = typeof sensorData.$inferSelect;
+export type InsertSensorData = z.infer<typeof insertSensorDataSchema>;
+export type CoolingUnitConfig = typeof coolingUnitConfig.$inferSelect;
+export type InsertCoolingUnitConfig = z.infer<typeof insertCoolingUnitConfigSchema>;
+export type SensorSignals = typeof sensorSignals.$inferSelect;
+export type InsertSensorSignals = z.infer<typeof insertSensorSignalsSchema>;
