@@ -10,6 +10,11 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Created separate LOAD AVERAGES display in system section
+  - Split LOAD AVERAGES from CPU Usage into dedicated section
+  - Positioned side-by-side with CPU Usage in grid layout
+  - Added Gauge icon for visual distinction
+  - Displays format: "2.06 1.81 1.88" for 1min, 5min, 15min averages
 - **January 21, 2025**: Created login control system for modifying controls across dashboard
   - Built reusable LoginControl component with switch toggle and lock/unlock icons
   - Added "LOG IN TO MODIFY CONTROLS" functionality matching POWER control styling

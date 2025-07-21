@@ -49,24 +49,35 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
       
       {isExpanded && systemStatus && (
         <div className="space-y-6">
-          {/* CPU Usage */}
-          <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
-                <Cpu className="w-4 h-4" />
-                <span>CPU Usage</span>
-              </h3>
-              <div className="flex items-center space-x-2">
-                <span className={`text-lg font-bold ${getUsageColor(systemStatus.cpuUsage)}`}>
-                  {systemStatus.cpuUsage}%
-                </span>
+          {/* CPU and Load Averages in a grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* CPU Usage */}
+            <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
+                  <Cpu className="w-4 h-4" />
+                  <span>CPU Usage</span>
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <span className={`text-lg font-bold ${getUsageColor(systemStatus.cpuUsage)}`}>
+                    {systemStatus.cpuUsage}%
+                  </span>
+                </div>
               </div>
             </div>
-            
-            <div>
-              <div className="text-xs font-medium text-gray-400 mb-1">LOAD AVERAGES:</div>
-              <div className="text-sm font-bold text-white">
-                {systemStatus.loadAverage1} {systemStatus.loadAverage5} {systemStatus.loadAverage15}
+
+            {/* Load Averages */}
+            <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide flex items-center space-x-2">
+                  <Gauge className="w-4 h-4" />
+                  <span>Load Averages</span>
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <span className="text-lg font-bold text-white">
+                    {systemStatus.loadAverage1} {systemStatus.loadAverage5} {systemStatus.loadAverage15}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
