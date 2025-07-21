@@ -40,7 +40,8 @@ Preferred communication style: Simple, everyday language.
   - Reduced card padding from p-8 to p-4 for smaller footprint
   - Decreased text sizes (6xl to lg for values, lg to sm for labels)
   - Reduced status indicator size from 4x4 to 3x3
-  - Made buttons smaller with xs text size for compact layout
+  - Made Machine button smaller with reduced padding (px-2 py-1) and full width
+  - Standardized button sizes across all state cards for consistent layout
 - **January 21, 2025**: Made Load Averages numbers dynamic with realistic variations
   - Added periodic updates to load average values every 5 seconds
   - Load averages now change realistically within 0.1 to 3.5 range

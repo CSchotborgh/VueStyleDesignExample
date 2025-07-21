@@ -92,10 +92,10 @@ export default function States() {
               }`}></div>
               
               {state.label === "Machine" && (
-                <div className="mt-3">
+                <div className="mt-2">
                   <Button
                     size="sm"
-                    className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
+                    className={`px-2 py-1 rounded text-xs font-medium transition-colors w-full ${
                       state.isActive 
                         ? 'bg-red-600 hover:bg-red-700 text-white' 
                         : 'bg-success hover:bg-green-600 text-white'
