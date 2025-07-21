@@ -3,6 +3,7 @@ import {
   sensorData, 
   coolingUnitConfig, 
   sensorSignals,
+  networkConfig,
   type Event,
   type InsertEvent,
   type SensorData,
@@ -10,7 +11,9 @@ import {
   type CoolingUnitConfig,
   type InsertCoolingUnitConfig,
   type SensorSignals,
-  type InsertSensorSignals
+  type InsertSensorSignals,
+  type NetworkConfig,
+  type InsertNetworkConfig
 } from "@shared/schema";
 
 export interface IStorage {
@@ -30,6 +33,10 @@ export interface IStorage {
   // Sensor Signals
   getSensorSignals(): Promise<SensorSignals | undefined>;
   updateSensorSignals(signals: Partial<InsertSensorSignals>): Promise<SensorSignals>;
+
+  // Network Config
+  getNetworkConfig(): Promise<NetworkConfig | undefined>;
+  updateNetworkConfig(config: Partial<InsertNetworkConfig>): Promise<NetworkConfig>;
 }
 
 export class MemStorage implements IStorage {
@@ -37,20 +44,24 @@ export class MemStorage implements IStorage {
   private sensorDataMap: Map<number, SensorData>;
   private coolingUnitConfigMap: Map<number, CoolingUnitConfig>;
   private sensorSignalsMap: Map<number, SensorSignals>;
+  private networkConfigMap: Map<number, NetworkConfig>;
   private currentEventId: number;
   private currentSensorDataId: number;
   private currentCoolingUnitConfigId: number;
   private currentSensorSignalsId: number;
+  private currentNetworkConfigId: number;
 
   constructor() {
     this.events = new Map();
     this.sensorDataMap = new Map();
     this.coolingUnitConfigMap = new Map();
     this.sensorSignalsMap = new Map();
+    this.networkConfigMap = new Map();
     this.currentEventId = 1;
     this.currentSensorDataId = 1;
     this.currentCoolingUnitConfigId = 1;
     this.currentSensorSignalsId = 1;
+    this.currentNetworkConfigId = 1;
 
     // Initialize with default data
     this.initializeDefaultData();
@@ -77,6 +88,23 @@ export class MemStorage implements IStorage {
       lastUpdated: new Date(),
     };
     this.sensorSignalsMap.set(defaultSignals.id, defaultSignals);
+
+    // Initialize network configuration
+    const defaultNetworkConfig: NetworkConfig = {
+      id: this.currentNetworkConfigId++,
+      primaryLinkStatus: "up",
+      primaryIpv4Address: "192.168.222.184",
+      primaryGateway: "",
+      primaryNetmask: "255.255.255.0",
+      secondaryLinkStatus: "up",
+      secondaryIpv4Address: "10.36.9.235",
+      secondaryGateway: "10.36.0.1",
+      secondaryNetmask: "255.255.224.0",
+      ntpSynchronized: true,
+      ntpServer: "83.147.242.172",
+      lastUpdated: new Date(),
+    };
+    this.networkConfigMap.set(defaultNetworkConfig.id, defaultNetworkConfig);
 
     // Initialize events from cabinet log data (1302 entries)
     const cabinetEvents: InsertEvent[] = [
@@ -245,6 +273,21 @@ export class MemStorage implements IStorage {
     };
     this.sensorSignalsMap.set(updatedSignals.id, updatedSignals);
     return updatedSignals;
+  }
+
+  async getNetworkConfig(): Promise<NetworkConfig | undefined> {
+    return Array.from(this.networkConfigMap.values())[0];
+  }
+
+  async updateNetworkConfig(config: Partial<InsertNetworkConfig>): Promise<NetworkConfig> {
+    const existingConfig = await this.getNetworkConfig();
+    const updatedConfig: NetworkConfig = {
+      ...existingConfig!,
+      ...config,
+      lastUpdated: new Date(),
+    };
+    this.networkConfigMap.set(updatedConfig.id, updatedConfig);
+    return updatedConfig;
   }
 }
 

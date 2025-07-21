@@ -260,12 +260,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ]);
       }
 
+      // Get network config
+      const networkConfig = await storage.getNetworkConfig();
+
       res.json({
         events,
         sensorData,
         coolingConfig,
         sensorSignals,
         eventsCount,
+        networkConfig,
         isExternalApiConnected: true // You can modify this based on actual connection status
       });
     } catch (error) {

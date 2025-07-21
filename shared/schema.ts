@@ -40,6 +40,21 @@ export const sensorSignals = pgTable("sensor_signals", {
   lastUpdated: timestamp("last_updated").defaultNow().notNull(),
 });
 
+export const networkConfig = pgTable("network_config", {
+  id: serial("id").primaryKey(),
+  primaryLinkStatus: text("primary_link_status").default("up").notNull(),
+  primaryIpv4Address: text("primary_ipv4_address").default("192.168.222.184").notNull(),
+  primaryGateway: text("primary_gateway").default("").notNull(),
+  primaryNetmask: text("primary_netmask").default("255.255.255.0").notNull(),
+  secondaryLinkStatus: text("secondary_link_status").default("up").notNull(),
+  secondaryIpv4Address: text("secondary_ipv4_address").default("10.36.9.235").notNull(),
+  secondaryGateway: text("secondary_gateway").default("10.36.0.1").notNull(),
+  secondaryNetmask: text("secondary_netmask").default("255.255.224.0").notNull(),
+  ntpSynchronized: boolean("ntp_synchronized").default(true).notNull(),
+  ntpServer: text("ntp_server").default("83.147.242.172").notNull(),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
 export const insertEventSchema = createInsertSchema(events).omit({
   id: true,
   timestamp: true,
@@ -60,6 +75,11 @@ export const insertSensorSignalsSchema = createInsertSchema(sensorSignals).omit(
   lastUpdated: true,
 });
 
+export const insertNetworkConfigSchema = createInsertSchema(networkConfig).omit({
+  id: true,
+  lastUpdated: true,
+});
+
 export type Event = typeof events.$inferSelect;
 export type InsertEvent = z.infer<typeof insertEventSchema>;
 export type SensorData = typeof sensorData.$inferSelect;
@@ -68,3 +88,5 @@ export type CoolingUnitConfig = typeof coolingUnitConfig.$inferSelect;
 export type InsertCoolingUnitConfig = z.infer<typeof insertCoolingUnitConfigSchema>;
 export type SensorSignals = typeof sensorSignals.$inferSelect;
 export type InsertSensorSignals = z.infer<typeof insertSensorSignalsSchema>;
+export type NetworkConfig = typeof networkConfig.$inferSelect;
+export type InsertNetworkConfig = z.infer<typeof insertNetworkConfigSchema>;
