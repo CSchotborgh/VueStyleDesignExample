@@ -1,4 +1,6 @@
-import { Network, CheckCircle, XCircle, Wifi } from "lucide-react";
+import { Network, CheckCircle, XCircle, Wifi, ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import type { NetworkConfig } from "@shared/schema";
 
 interface NetworkMonitorProps {
@@ -6,6 +8,8 @@ interface NetworkMonitorProps {
 }
 
 export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
+  const [isExpanded, setIsExpanded] = useState(true);
+
   const getStatusIcon = (status: string) => {
     return status === "up" ? (
       <CheckCircle className="w-5 h-5 text-green-400" />
@@ -23,12 +27,23 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
 
   return (
     <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
-      <div className="flex items-center space-x-3 mb-6">
-        <Network className="w-6 h-6 text-blue-400" />
-        <h2 className="text-xl font-bold text-white">Networking</h2>
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center space-x-3">
+          <Network className="w-6 h-6 text-blue-400" />
+          <h2 className="text-xl font-bold text-white">Networking</h2>
+        </div>
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="text-gray-400 hover:text-white p-1"
+          onClick={() => setIsExpanded(!isExpanded)}
+          title={isExpanded ? "Collapse section" : "Expand section"}
+        >
+          {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+        </Button>
       </div>
       
-      {networkConfig && (
+      {isExpanded && networkConfig && (
         <div className="space-y-6">
           {/* Primary Network */}
           <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">

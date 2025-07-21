@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { ChevronRight, Settings } from "lucide-react";
+import { ChevronRight, Settings, ChevronDown, ChevronUp } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
@@ -18,6 +18,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   const queryClient = useQueryClient();
   const [isModifyingTarget, setIsModifyingTarget] = useState(false);
   const [newTarget, setNewTarget] = useState(coolingConfig?.targetTemp || 60.1);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   const updateConfigMutation = useMutation({
     mutationFn: async (updates: Partial<CoolingUnitConfig>) => {
@@ -84,152 +85,162 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
           <span className="px-2 py-1 bg-info text-white text-xs font-bold rounded capitalize">
             {coolingConfig?.controlMode?.replace('-', ' ') || 'Supply Air'}
           </span>
-          <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white p-1">
-            <ChevronRight className="w-5 h-5" />
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="text-gray-400 hover:text-white p-1"
+            onClick={() => setIsExpanded(!isExpanded)}
+            title={isExpanded ? "Collapse section" : "Expand section"}
+          >
+            {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
           </Button>
         </div>
       </div>
 
-      <div className="text-center mb-6">
-        <div className="text-sm text-gray-400 mb-1">
-          LAST UPDATED: <span>{coolingConfig?.lastUpdated ? formatTimestamp(coolingConfig.lastUpdated) : 'Never'}</span>
-        </div>
-        <div className="text-sm text-success font-medium">MODULE CONNECTED</div>
-      </div>
-
-      {/* Controls */}
-      <div className="mb-8">
-        <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
-          CONTROLS
-        </h3>
-        <div className="grid grid-cols-3 gap-6">
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
-              POWER:
-            </label>
-            <div className="flex items-center space-x-2">
-              <Switch
-                checked={coolingConfig?.powerState || false}
-                onCheckedChange={handlePowerToggle}
-                disabled={updateConfigMutation.isPending}
-                className="data-[state=checked]:bg-success"
-              />
-              <span className={`text-sm font-medium ${
-                coolingConfig?.powerState ? 'text-success' : 'text-gray-400'
-              }`}>
-                {coolingConfig?.powerState ? 'ON' : 'OFF'}
-              </span>
+      {isExpanded && (
+        <>
+          <div className="text-center mb-6">
+            <div className="text-sm text-gray-400 mb-1">
+              LAST UPDATED: <span>{coolingConfig?.lastUpdated ? formatTimestamp(coolingConfig.lastUpdated) : 'Never'}</span>
             </div>
-          </div>
-          
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
-              CONTROL MODE:
-            </label>
-            <Select
-              value={coolingConfig?.controlMode || "supply-air"}
-              onValueChange={handleControlModeChange}
-              disabled={updateConfigMutation.isPending}
-            >
-              <SelectTrigger className="bg-navy-700 border-navy-600 text-white">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-navy-700 border-navy-600">
-                <SelectItem value="supply-air">Supply Air</SelectItem>
-                <SelectItem value="return-air">Return Air</SelectItem>
-                <SelectItem value="mixed-air">Mixed Air</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="text-sm text-success font-medium">MODULE CONNECTED</div>
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
-              SUPPLY AIR TARGET (°F):
-            </label>
-            <div className="flex items-center space-x-2">
-              {isModifyingTarget ? (
+          {/* Controls */}
+          <div className="mb-8">
+            <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
+              CONTROLS
+            </h3>
+            <div className="grid grid-cols-3 gap-6">
+              <div>
+                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+                  POWER:
+                </label>
                 <div className="flex items-center space-x-2">
-                  <input
-                    type="number"
-                    value={newTarget}
-                    onChange={(e) => setNewTarget(parseFloat(e.target.value))}
-                    className="w-16 bg-navy-700 border border-navy-600 text-white rounded px-2 py-1 text-sm"
-                    step="0.1"
-                  />
-                  <Button
-                    size="sm"
-                    onClick={handleTargetModify}
+                  <Switch
+                    checked={coolingConfig?.powerState || false}
+                    onCheckedChange={handlePowerToggle}
                     disabled={updateConfigMutation.isPending}
-                    className="bg-success hover:bg-green-600 text-white text-xs"
-                  >
-                    Set
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => setIsModifyingTarget(false)}
-                    className="text-gray-400 text-xs"
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              ) : (
-                <>
-                  <span className="text-2xl font-bold text-white">
-                    {coolingConfig?.targetTemp?.toFixed(1) || '60.1'}
+                    className="data-[state=checked]:bg-success"
+                  />
+                  <span className={`text-sm font-medium ${
+                    coolingConfig?.powerState ? 'text-success' : 'text-gray-400'
+                  }`}>
+                    {coolingConfig?.powerState ? 'ON' : 'OFF'}
                   </span>
-                  <Button
-                    size="sm"
-                    onClick={() => setIsModifyingTarget(true)}
-                    className="bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
-                  >
-                    <Settings className="w-3 h-3 mr-1" />
-                    Modify
-                  </Button>
-                </>
-              )}
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+                  CONTROL MODE:
+                </label>
+                <Select
+                  value={coolingConfig?.controlMode || "supply-air"}
+                  onValueChange={handleControlModeChange}
+                  disabled={updateConfigMutation.isPending}
+                >
+                  <SelectTrigger className="bg-navy-700 border-navy-600 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-navy-700 border-navy-600">
+                    <SelectItem value="supply-air">Supply Air</SelectItem>
+                    <SelectItem value="return-air">Return Air</SelectItem>
+                    <SelectItem value="mixed-air">Mixed Air</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+                  SUPPLY AIR TARGET (°F):
+                </label>
+                <div className="flex items-center space-x-2">
+                  {isModifyingTarget ? (
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="number"
+                        value={newTarget}
+                        onChange={(e) => setNewTarget(parseFloat(e.target.value))}
+                        className="w-16 bg-navy-700 border border-navy-600 text-white rounded px-2 py-1 text-sm"
+                        step="0.1"
+                      />
+                      <Button
+                        size="sm"
+                        onClick={handleTargetModify}
+                        disabled={updateConfigMutation.isPending}
+                        className="bg-success hover:bg-green-600 text-white text-xs"
+                      >
+                        Set
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setIsModifyingTarget(false)}
+                        className="text-gray-400 text-xs"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  ) : (
+                    <>
+                      <span className="text-2xl font-bold text-white">
+                        {coolingConfig?.targetTemp?.toFixed(1) || '60.1'}
+                      </span>
+                      <Button
+                        size="sm"
+                        onClick={() => setIsModifyingTarget(true)}
+                        className="bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
+                      >
+                        <Settings className="w-3 h-3 mr-1" />
+                        Modify
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Real Time Data */}
-      <div>
-        <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
-          REAL TIME DATA
-        </h3>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {realTimeMetrics.map((metric) => (
-            <div 
-              key={metric.label} 
-              className="bg-navy-700 rounded-lg p-4 border border-navy-600 text-center"
-            >
-              <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
-                {metric.label}
-              </div>
-              <div className="text-3xl font-bold text-white">
-                {metric.value}
-              </div>
+          {/* Real Time Data */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
+              REAL TIME DATA
+            </h3>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+              {realTimeMetrics.map((metric) => (
+                <div 
+                  key={metric.label} 
+                  className="bg-navy-700 rounded-lg p-4 border border-navy-600 text-center"
+                >
+                  <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
+                    {metric.label}
+                  </div>
+                  <div className="text-3xl font-bold text-white">
+                    {metric.value}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        
-        <div className="grid grid-cols-2 gap-4">
-          {additionalMetrics.map((metric) => (
-            <div 
-              key={metric.label} 
-              className="bg-navy-700 rounded-lg p-4 border border-navy-600 text-center"
-            >
-              <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
-                {metric.label}
-              </div>
-              <div className="text-3xl font-bold text-white">
-                {metric.value}
-              </div>
+            
+            <div className="grid grid-cols-2 gap-4">
+              {additionalMetrics.map((metric) => (
+                <div 
+                  key={metric.label} 
+                  className="bg-navy-700 rounded-lg p-4 border border-navy-600 text-center"
+                >
+                  <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
+                    {metric.label}
+                  </div>
+                  <div className="text-3xl font-bold text-white">
+                    {metric.value}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

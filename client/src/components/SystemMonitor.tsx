@@ -1,4 +1,6 @@
-import { Monitor, Cpu, HardDrive, MemoryStick, Gauge } from "lucide-react";
+import { Monitor, Cpu, HardDrive, MemoryStick, Gauge, ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import type { SystemStatus } from "@shared/schema";
 
 interface SystemMonitorProps {
@@ -6,6 +8,8 @@ interface SystemMonitorProps {
 }
 
 export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
+  const [isExpanded, setIsExpanded] = useState(true);
+
   const getUsageColor = (percentage: number) => {
     if (percentage >= 80) return 'text-red-400';
     if (percentage >= 60) return 'text-yellow-400';
@@ -27,12 +31,23 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
 
   return (
     <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
-      <div className="flex items-center space-x-3 mb-6">
-        <Monitor className="w-6 h-6 text-blue-400" />
-        <h2 className="text-xl font-bold text-white">System</h2>
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center space-x-3">
+          <Monitor className="w-6 h-6 text-blue-400" />
+          <h2 className="text-xl font-bold text-white">System</h2>
+        </div>
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="text-gray-400 hover:text-white p-1"
+          onClick={() => setIsExpanded(!isExpanded)}
+          title={isExpanded ? "Collapse section" : "Expand section"}
+        >
+          {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+        </Button>
       </div>
       
-      {systemStatus && (
+      {isExpanded && systemStatus && (
         <div className="space-y-6">
           {/* CPU Usage */}
           <div className="bg-navy-700 rounded-lg p-5 border border-navy-600">
