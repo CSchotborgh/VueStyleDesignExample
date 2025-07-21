@@ -56,7 +56,7 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
               {isExternalApiConnected ? (
                 <>
                   <Server className="w-4 h-4 text-success" />
-                  <span className="text-xs text-success font-medium">COOLING UNIT CONNECTED</span>
+                  <span className="text-xs text-success font-medium">MODBUS: Connected</span>
                 </>
               ) : (
                 <>

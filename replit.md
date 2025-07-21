@@ -10,6 +10,11 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Updated status banner with real-time timestamp and industrial terminology
+  - Changed device ID display to show real date/time format: "2025-01-21 21:31:23"
+  - Added "NTP SYNC" status indicator with green pulsing dot for time synchronization
+  - Updated "MODULE CONNECTED" to "MODBUS: Connected" for accurate industrial terminology
+  - Maintained live time updates every second with proper formatting
 - **January 21, 2025**: Created EdgeRack™ Access login modal with IAM role management
   - Built professional sign-in modal with username/password authentication
   - Added "Remember me" checkbox and "Lost User ID?" recovery option
