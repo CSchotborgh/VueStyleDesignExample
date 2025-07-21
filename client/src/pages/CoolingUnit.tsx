@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Eye } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import HeaderNavigation from "../components/HeaderNavigation";
@@ -76,12 +76,13 @@ export default function CoolingUnit() {
           <span>{title}:</span>
           <span className="text-gray-400">[ - ]</span>
         </button>
-        <Button
+        <button
           onClick={() => setLocation(route)}
-          className="bg-info text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-600 transition-colors"
+          className="w-16 h-16 bg-info hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors group"
+          title="View Details"
         >
-          View Details
-        </Button>
+          <Eye className="w-8 h-8 text-white group-hover:scale-110 transition-transform" />
+        </button>
       </div>
       {sections[sectionKey] && (
         <div className="ml-7">
