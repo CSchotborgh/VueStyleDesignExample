@@ -10,13 +10,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 21, 2025**: Enhanced status banner layout with time format toggle and industrial terminology
+- **January 21, 2025**: Enhanced status banner layout with interactive time display and industrial terminology
+  - Added small clock icon to indicate clickable time format toggle functionality
   - Repositioned date/time display to right side matching live uptime styling
-  - Added clickable time format toggle between 24-hour (21:53:47) and 12-hour (9:53:47 PM) formats
+  - Implemented clickable time format toggle between 24-hour (21:56:42) and 12-hour (9:56:42 PM) formats
   - Moved timestamp behind LOCAL MODE status for better visual balance
   - Added "NTP SYNC" status indicator with green pulsing dot for time synchronization
   - Updated "MODULE CONNECTED" to "MODBUS: Connected" throughout all components
-  - Maintained consistent styling with gray text and hover effects for time toggle
+  - Maintained consistent styling with gray text and hover effects for interactive elements
 - **January 21, 2025**: Created EdgeRack™ Access login modal with IAM role management
   - Built professional sign-in modal with username/password authentication
   - Added "Remember me" checkbox and "Lost User ID?" recovery option

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Server, ServerOff } from "lucide-react";
+import { Server, ServerOff, Clock } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useSystemUptime } from "../hooks/useSystemUptime";
 
@@ -77,10 +77,11 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
           <div className="flex items-center space-x-4">
             <button 
               onClick={() => setIs24HourFormat(!is24HourFormat)}
-              className="text-sm text-gray-300 font-mono hover:text-white transition-colors cursor-pointer"
+              className="flex items-center space-x-1 text-sm text-gray-300 font-mono hover:text-white transition-colors cursor-pointer"
               title={`Click to switch to ${is24HourFormat ? '12' : '24'}-hour format`}
             >
-              {formatDateTime(currentTime)}
+              <Clock className="w-3 h-3" />
+              <span>{formatDateTime(currentTime)}</span>
             </button>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
