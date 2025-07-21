@@ -35,10 +35,15 @@ Preferred communication style: Simple, everyday language.
   - Used 2-4 column responsive grid (2 cols mobile, 4 cols desktop) matching Cabinet layout
   - Implemented consistent card styling with navy-700 background and borders
   - Shows current status values (ON/OFF/DISABLED/SUPPLY AIR) with color coding
+- **January 21, 2025**: Updated Fans/Motors section with real-time RPM values
+  - Internal Fan updated to show 1646 RPM for real-time monitoring
+  - External Fan and Condenser Motor remain at 0 RPM (inactive)
+  - All sections expand by default showing immediate live data visibility
+  - Pill-style display with purple highlighting for active fans, gray for inactive motors
+  - Dynamic sensor data integration updates RPM values in real-time
 - **January 21, 2025**: Set all Cooling Unit sections to expanded by default with updated dynamic values
   - All sections (States, Control, Temperatures/Humidity, Fans/Motors, Other Metrics, Alarm Logs) now expand by default
   - Updated temperature readings: Return Air Temp 62.4°F, Supply Air Temp 63.0°F, Humidity 20%
-  - Updated fan speeds: Internal Fan 1602 RPM, External Fan 0 RPM, Condenser Motor 0 RPM
   - Updated metrics: AC Voltage 207 VAC, EEV Position 300, Low Pressure 15.4 Bar, Compressor Heater 0 A
   - Pill-style format with color-coded sections and responsive flex-wrap layout
   - Real-time data integration allows dynamic updates of sensor readings

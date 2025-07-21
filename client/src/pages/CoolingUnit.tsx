@@ -421,7 +421,7 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
                       <span className="text-white text-sm font-medium mr-2">INTERNAL FAN:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.internalFanRPM || "1602"} RPM
+                        {sensorData?.internalFanRPM || "1646"} RPM
                       </span>
                     </div>
 
