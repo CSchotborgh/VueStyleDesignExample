@@ -5,6 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "./pages/Dashboard";
 import CoolingUnit from "./pages/CoolingUnit";
+import States from "./pages/States";
+import TemperaturesHumidity from "./pages/TemperaturesHumidity";
+import FansMotors from "./pages/FansMotors";
+import OtherMetrics from "./pages/OtherMetrics";
 import NotFound from "./pages/not-found";
 
 function Router() {
@@ -12,6 +16,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/cooling-unit" component={CoolingUnit} />
+      <Route path="/states" component={States} />
+      <Route path="/temperatures-humidity" component={TemperaturesHumidity} />
+      <Route path="/fans-motors" component={FansMotors} />
+      <Route path="/other-metrics" component={OtherMetrics} />
       <Route component={NotFound} />
     </Switch>
   );

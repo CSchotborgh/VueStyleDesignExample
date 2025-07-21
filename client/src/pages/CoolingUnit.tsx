@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
 import HeaderNavigation from "../components/HeaderNavigation";
 import StatusBanner from "../components/StatusBanner";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
@@ -16,6 +18,7 @@ interface ExpandableSection {
 }
 
 export default function CoolingUnit() {
+  const [, setLocation] = useLocation();
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
     refetchInterval: 5000,
@@ -62,16 +65,24 @@ export default function CoolingUnit() {
     });
   };
 
-  const SectionHeader = ({ title, sectionKey, children }: { title: string; sectionKey: string; children: React.ReactNode }) => (
+  const SectionHeader = ({ title, sectionKey, route, children }: { title: string; sectionKey: string; route: string; children: React.ReactNode }) => (
     <div className="mb-6">
-      <button
-        onClick={() => toggleSection(sectionKey)}
-        className="flex items-center space-x-2 mb-4 text-lg font-semibold text-white hover:text-success transition-colors"
-      >
-        {sections[sectionKey] ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
-        <span>{title}:</span>
-        <span className="text-gray-400">[ - ]</span>
-      </button>
+      <div className="flex items-center justify-between mb-4">
+        <button
+          onClick={() => toggleSection(sectionKey)}
+          className="flex items-center space-x-2 text-lg font-semibold text-white hover:text-success transition-colors"
+        >
+          {sections[sectionKey] ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+          <span>{title}:</span>
+          <span className="text-gray-400">[ - ]</span>
+        </button>
+        <Button
+          onClick={() => setLocation(route)}
+          className="bg-info text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-600 transition-colors"
+        >
+          View Details
+        </Button>
+      </div>
       {sections[sectionKey] && (
         <div className="ml-7">
           {children}
@@ -128,7 +139,7 @@ export default function CoolingUnit() {
           </div>
 
           {/* States Section */}
-          <SectionHeader title="States" sectionKey="states">
+          <SectionHeader title="States" sectionKey="states" route="/states">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <MetricCard label="Machine" value={coolingConfig?.powerState ? "ON" : "OFF"} />
               <MetricCard label="Self-Check" value="OFF" />
@@ -141,7 +152,7 @@ export default function CoolingUnit() {
           </SectionHeader>
 
           {/* Temperatures / Humidity Section */}
-          <SectionHeader title="Temperatures / Humidity" sectionKey="temperatures">
+          <SectionHeader title="Temperatures / Humidity" sectionKey="temperatures" route="/temperatures-humidity">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               <MetricCard 
                 label="Return Air Temp" 
@@ -172,7 +183,7 @@ export default function CoolingUnit() {
           </SectionHeader>
 
           {/* Fans / Motors Section */}
-          <SectionHeader title="Fans / Motors" sectionKey="fans">
+          <SectionHeader title="Fans / Motors" sectionKey="fans" route="/fans-motors">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               <MetricCard 
                 label="Internal Fan (RPM)" 
@@ -190,7 +201,7 @@ export default function CoolingUnit() {
           </SectionHeader>
 
           {/* Other Metrics Section */}
-          <SectionHeader title="Other Metrics" sectionKey="other">
+          <SectionHeader title="Other Metrics" sectionKey="other" route="/other-metrics">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               <MetricCard label="AC Voltage (VAC)" value="0.0" />
               <MetricCard label="Compressor Heater Current (A)" value="0.00" />
