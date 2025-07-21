@@ -14,6 +14,57 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
     return date.toISOString().slice(0, 19).replace('T', ' ');
   };
 
+  const downloadAsText = () => {
+    const header = "ENCONNEX EDGERACK - Events Log Export\n";
+    const exportTime = `Export Time: ${formatTimestamp(new Date())}\n`;
+    const separator = "=".repeat(80) + "\n";
+    
+    const content = events.map(event => 
+      `Timestamp: ${formatTimestamp(event.timestamp)}\n` +
+      `Requester: ${event.requester}\n` +
+      `Target: ${event.target}\n` +
+      `Type: ${event.type}\n` +
+      `Event: ${event.description}\n` +
+      "-".repeat(40)
+    ).join("\n");
+
+    const fullContent = header + exportTime + separator + content;
+    
+    const blob = new Blob([fullContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `events-log-${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadAsCSV = () => {
+    const headers = ['Timestamp', 'Requester', 'Target', 'Type', 'Event'];
+    const csvContent = [
+      headers.join(','),
+      ...events.map(event => [
+        `"${formatTimestamp(event.timestamp)}"`,
+        `"${event.requester}"`,
+        `"${event.target}"`,
+        `"${event.type}"`,
+        `"${event.description}"`
+      ].join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `events-log-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   const getSensorStatus = (value: string | boolean) => {
     if (typeof value === 'boolean') {
       return value ? 'text-warning' : 'text-success';
@@ -74,15 +125,26 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
           <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">
             EVENTS LOG
           </h3>
-          <div className="text-sm text-gray-400">
+          <div className="flex items-center space-x-4 text-sm text-gray-400">
             <span>Log Entries: {eventsCount}</span>
-            <Button 
-              size="sm" 
-              className="ml-4 bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
-            >
-              <Download className="w-3 h-3 mr-1" />
-              DOWNLOAD
-            </Button>
+            <div className="flex space-x-2">
+              <Button 
+                size="sm" 
+                onClick={downloadAsText}
+                className="bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
+              >
+                <Download className="w-3 h-3 mr-1" />
+                TXT
+              </Button>
+              <Button 
+                size="sm" 
+                onClick={downloadAsCSV}
+                className="bg-success text-white px-3 py-1 rounded text-xs font-medium hover:bg-green-600 transition-colors"
+              >
+                <Download className="w-3 h-3 mr-1" />
+                CSV
+              </Button>
+            </div>
           </div>
         </div>
         

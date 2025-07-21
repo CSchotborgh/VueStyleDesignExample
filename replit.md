@@ -14,6 +14,14 @@ Preferred communication style: Simple, everyday language.
   - Added real-time clock showing current time (updates every second)
   - Added live uptime counter starting from system initialization
   - Enhanced status banner with both current time and system uptime display
+- **January 21, 2025**: Developed dedicated Cooling Unit page with detailed readings
+  - Created expandable sections for States, Temperatures/Humidity, Fans/Motors, and Other Metrics
+  - Added expand/collapse all functionality with visual indicators
+  - Integrated real sensor data display with professional metric cards
+- **January 21, 2025**: Added export functionality for events log
+  - Implemented download buttons for both .txt and .csv file formats
+  - Created professional formatting with system branding and timestamps
+  - Added automatic file naming with date stamps
 
 ## System Architecture
 
