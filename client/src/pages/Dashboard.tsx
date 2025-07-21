@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
 import HeaderNavigation from "../components/HeaderNavigation";
 import StatusBanner from "../components/StatusBanner";
 import CabinetMonitor from "../components/CabinetMonitor";
@@ -7,6 +6,7 @@ import CoolingUnitControl from "../components/CoolingUnitControl";
 import NetworkMonitor from "../components/NetworkMonitor";
 import SystemMonitor from "../components/SystemMonitor";
 import { useWebSocket } from "../hooks/useWebSocket";
+import { useSystemUptime } from "../hooks/useSystemUptime";
 
 interface DashboardData {
   sensorSignals?: any;
@@ -25,26 +25,7 @@ export default function Dashboard() {
   });
 
   // System uptime tracking
-  const [systemStartTime] = useState(new Date());
-  const [uptime, setUptime] = useState("");
-
-  // Calculate uptime
-  useEffect(() => {
-    const updateUptime = () => {
-      const now = new Date();
-      const diff = now.getTime() - systemStartTime.getTime();
-      
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-      
-      setUptime(`${hours} hours, ${minutes} minutes, ${seconds} seconds`);
-    };
-
-    updateUptime();
-    const interval = setInterval(updateUptime, 1000);
-    return () => clearInterval(interval);
-  }, [systemStartTime]);
+  const { uptime } = useSystemUptime();
 
   const sensorSignals = dashboardData?.sensorSignals;
   const events = dashboardData?.events || [];

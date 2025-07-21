@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Server, ServerOff } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useSystemUptime } from "../hooks/useSystemUptime";
 
 interface StatusBannerProps {
   deviceId: string;
@@ -8,6 +9,7 @@ interface StatusBannerProps {
 
 export default function StatusBanner({ deviceId }: StatusBannerProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const { formattedUptime } = useSystemUptime();
 
   // Check dashboard data to get API connection status
   const { data: dashboardData } = useQuery({
@@ -30,20 +32,6 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
       hour12: true
     });
   };
-
-  const formatUptime = (date: Date) => {
-    const now = new Date();
-    const diff = Math.floor((now.getTime() - date.getTime()) / 1000 / 60); // minutes
-    if (diff < 60) {
-      return `LIVE ${diff}:${(diff % 60).toString().padStart(2, '0')}M`;
-    }
-    const hours = Math.floor(diff / 60);
-    const minutes = diff % 60;
-    return `LIVE ${hours}:${minutes.toString().padStart(2, '0')}H`;
-  };
-
-  // Simulate system start time (you can make this dynamic based on actual system uptime)
-  const systemStartTime = new Date(Date.now() - (9 * 60 + 47) * 60 * 1000); // Started 9:47 ago
 
   // Determine if external API is connected (in real environment, this would be true when connected)
   const isExternalApiConnected = false; // Will be true when actual cooling unit API is accessible
@@ -71,7 +59,7 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
-              <span className="text-sm text-success font-medium">{formatUptime(systemStartTime)}</span>
+              <span className="text-sm text-success font-medium">{formattedUptime}</span>
             </div>
             <span className="text-sm text-gray-300">{formatTime(currentTime)}</span>
           </div>
