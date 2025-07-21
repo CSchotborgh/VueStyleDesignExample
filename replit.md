@@ -8,6 +8,13 @@ This is an industrial control dashboard application for monitoring and controlli
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+- **January 21, 2025**: Implemented live time functionality in status banner
+  - Added real-time clock showing current time (updates every second)
+  - Added live uptime counter starting from system initialization
+  - Enhanced status banner with both current time and system uptime display
+
 ## System Architecture
 
 The application follows a full-stack architecture with a clear separation between frontend, backend, and data layers:

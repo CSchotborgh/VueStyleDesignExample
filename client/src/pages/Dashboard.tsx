@@ -32,7 +32,7 @@ export default function Dashboard() {
     return (
       <div className="min-h-screen bg-navy-900 text-white">
         <HeaderNavigation />
-        <StatusBanner deviceId="WES2-92-3#14#2-FMT" liveStatus="CONNECTING..." />
+        <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="text-center">Loading dashboard...</div>
         </div>
@@ -45,7 +45,6 @@ export default function Dashboard() {
       <HeaderNavigation />
       <StatusBanner 
         deviceId="WES2-92-3#14#2-FMT" 
-        liveStatus="LIVE 9:47M" 
       />
       
       <div className="max-w-7xl mx-auto px-6 py-8">
