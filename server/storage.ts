@@ -4,6 +4,7 @@ import {
   coolingUnitConfig, 
   sensorSignals,
   networkConfig,
+  systemStatus,
   type Event,
   type InsertEvent,
   type SensorData,
@@ -13,7 +14,9 @@ import {
   type SensorSignals,
   type InsertSensorSignals,
   type NetworkConfig,
-  type InsertNetworkConfig
+  type InsertNetworkConfig,
+  type SystemStatus,
+  type InsertSystemStatus
 } from "@shared/schema";
 
 export interface IStorage {
@@ -37,6 +40,10 @@ export interface IStorage {
   // Network Config
   getNetworkConfig(): Promise<NetworkConfig | undefined>;
   updateNetworkConfig(config: Partial<InsertNetworkConfig>): Promise<NetworkConfig>;
+
+  // System Status
+  getSystemStatus(): Promise<SystemStatus | undefined>;
+  updateSystemStatus(status: Partial<InsertSystemStatus>): Promise<SystemStatus>;
 }
 
 export class MemStorage implements IStorage {
@@ -45,11 +52,13 @@ export class MemStorage implements IStorage {
   private coolingUnitConfigMap: Map<number, CoolingUnitConfig>;
   private sensorSignalsMap: Map<number, SensorSignals>;
   private networkConfigMap: Map<number, NetworkConfig>;
+  private systemStatusMap: Map<number, SystemStatus>;
   private currentEventId: number;
   private currentSensorDataId: number;
   private currentCoolingUnitConfigId: number;
   private currentSensorSignalsId: number;
   private currentNetworkConfigId: number;
+  private currentSystemStatusId: number;
 
   constructor() {
     this.events = new Map();
@@ -57,11 +66,13 @@ export class MemStorage implements IStorage {
     this.coolingUnitConfigMap = new Map();
     this.sensorSignalsMap = new Map();
     this.networkConfigMap = new Map();
+    this.systemStatusMap = new Map();
     this.currentEventId = 1;
     this.currentSensorDataId = 1;
     this.currentCoolingUnitConfigId = 1;
     this.currentSensorSignalsId = 1;
     this.currentNetworkConfigId = 1;
+    this.currentSystemStatusId = 1;
 
     // Initialize with default data
     this.initializeDefaultData();
@@ -105,6 +116,23 @@ export class MemStorage implements IStorage {
       lastUpdated: new Date(),
     };
     this.networkConfigMap.set(defaultNetworkConfig.id, defaultNetworkConfig);
+
+    // Initialize system status
+    const defaultSystemStatus: SystemStatus = {
+      id: this.currentSystemStatusId++,
+      cpuUsage: 71,
+      loadAverage1: 2.06,
+      loadAverage5: 1.81,
+      loadAverage15: 1.88,
+      memoryUsedMB: 166,
+      memoryTotalMB: 998,
+      storageUsedMB: 23,
+      storageTotalMB: 4975,
+      flashWearLevel: 10,
+      wearLevelDescription: "New (<=10%)",
+      lastUpdated: new Date(),
+    };
+    this.systemStatusMap.set(defaultSystemStatus.id, defaultSystemStatus);
 
     // Initialize events from cabinet log data (1302 entries)
     const cabinetEvents: InsertEvent[] = [
@@ -288,6 +316,21 @@ export class MemStorage implements IStorage {
     };
     this.networkConfigMap.set(updatedConfig.id, updatedConfig);
     return updatedConfig;
+  }
+
+  async getSystemStatus(): Promise<SystemStatus | undefined> {
+    return Array.from(this.systemStatusMap.values())[0];
+  }
+
+  async updateSystemStatus(status: Partial<InsertSystemStatus>): Promise<SystemStatus> {
+    const existingStatus = await this.getSystemStatus();
+    const updatedStatus: SystemStatus = {
+      ...existingStatus!,
+      ...status,
+      lastUpdated: new Date(),
+    };
+    this.systemStatusMap.set(updatedStatus.id, updatedStatus);
+    return updatedStatus;
   }
 }
 

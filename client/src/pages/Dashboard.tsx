@@ -4,6 +4,7 @@ import StatusBanner from "../components/StatusBanner";
 import CabinetMonitor from "../components/CabinetMonitor";
 import CoolingUnitControl from "../components/CoolingUnitControl";
 import NetworkMonitor from "../components/NetworkMonitor";
+import SystemMonitor from "../components/SystemMonitor";
 import { useWebSocket } from "../hooks/useWebSocket";
 
 interface DashboardData {
@@ -13,6 +14,7 @@ interface DashboardData {
   coolingConfig?: any;
   sensorData?: any;
   networkConfig?: any;
+  systemStatus?: any;
 }
 
 export default function Dashboard() {
@@ -27,6 +29,7 @@ export default function Dashboard() {
   const coolingConfig = dashboardData?.coolingConfig;
   const sensorData = dashboardData?.sensorData;
   const networkConfig = dashboardData?.networkConfig;
+  const systemStatus = dashboardData?.systemStatus;
 
   // WebSocket for real-time updates (temporarily disabled)
   // useWebSocket();
@@ -66,6 +69,11 @@ export default function Dashboard() {
         {/* Networking Section */}
         <div className="mt-8">
           <NetworkMonitor networkConfig={networkConfig} />
+        </div>
+        
+        {/* System Section */}
+        <div className="mt-8">
+          <SystemMonitor systemStatus={systemStatus} />
         </div>
       </div>
     </div>

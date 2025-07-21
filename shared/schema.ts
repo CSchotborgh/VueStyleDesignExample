@@ -55,6 +55,21 @@ export const networkConfig = pgTable("network_config", {
   lastUpdated: timestamp("last_updated").defaultNow().notNull(),
 });
 
+export const systemStatus = pgTable("system_status", {
+  id: serial("id").primaryKey(),
+  cpuUsage: integer("cpu_usage").default(71).notNull(),
+  loadAverage1: real("load_average_1").default(2.06).notNull(),
+  loadAverage5: real("load_average_5").default(1.81).notNull(),
+  loadAverage15: real("load_average_15").default(1.88).notNull(),
+  memoryUsedMB: integer("memory_used_mb").default(166).notNull(),
+  memoryTotalMB: integer("memory_total_mb").default(998).notNull(),
+  storageUsedMB: integer("storage_used_mb").default(23).notNull(),
+  storageTotalMB: integer("storage_total_mb").default(4975).notNull(),
+  flashWearLevel: integer("flash_wear_level").default(10).notNull(),
+  wearLevelDescription: text("wear_level_description").default("New (<=10%)").notNull(),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
 export const insertEventSchema = createInsertSchema(events).omit({
   id: true,
   timestamp: true,
@@ -80,6 +95,11 @@ export const insertNetworkConfigSchema = createInsertSchema(networkConfig).omit(
   lastUpdated: true,
 });
 
+export const insertSystemStatusSchema = createInsertSchema(systemStatus).omit({
+  id: true,
+  lastUpdated: true,
+});
+
 export type Event = typeof events.$inferSelect;
 export type InsertEvent = z.infer<typeof insertEventSchema>;
 export type SensorData = typeof sensorData.$inferSelect;
@@ -90,3 +110,5 @@ export type SensorSignals = typeof sensorSignals.$inferSelect;
 export type InsertSensorSignals = z.infer<typeof insertSensorSignalsSchema>;
 export type NetworkConfig = typeof networkConfig.$inferSelect;
 export type InsertNetworkConfig = z.infer<typeof insertNetworkConfigSchema>;
+export type SystemStatus = typeof systemStatus.$inferSelect;
+export type InsertSystemStatus = z.infer<typeof insertSystemStatusSchema>;

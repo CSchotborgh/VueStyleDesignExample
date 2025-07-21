@@ -260,8 +260,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ]);
       }
 
-      // Get network config
-      const networkConfig = await storage.getNetworkConfig();
+      // Get network config and system status
+      const [networkConfig, systemStatus] = await Promise.all([
+        storage.getNetworkConfig(),
+        storage.getSystemStatus()
+      ]);
 
       res.json({
         events,
@@ -270,6 +273,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sensorSignals,
         eventsCount,
         networkConfig,
+        systemStatus,
         isExternalApiConnected: true // You can modify this based on actual connection status
       });
     } catch (error) {
