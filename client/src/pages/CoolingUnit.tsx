@@ -421,20 +421,38 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
                       <span className="text-white text-sm font-medium mr-2">INTERNAL FAN:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.internalFanRPM || "1646"} RPM
+                        {sensorData?.internalFanRPM || "1,683"} RPM
                       </span>
                     </div>
 
                     {/* External Fan */}
-                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                    <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
                       <span className="text-white text-sm font-medium mr-2">EXTERNAL FAN:</span>
-                      <span className="text-white text-sm font-bold">0 RPM</span>
+                      <span className="text-white text-sm font-bold">1,451 RPM</span>
                     </div>
 
                     {/* Condenser Motor */}
-                    <div className="flex items-center rounded-full px-4 py-2 bg-gray-600">
+                    <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
                       <span className="text-white text-sm font-medium mr-2">CONDENSER MOTOR:</span>
-                      <span className="text-white text-sm font-bold">0 RPM</span>
+                      <span className="text-white text-sm font-bold">2,868 RPM</span>
+                    </div>
+
+                    {/* Internal Fan Status */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-green-600">
+                      <span className="text-white text-sm font-medium mr-2">INTERNAL STATUS:</span>
+                      <span className="text-white text-sm font-bold">RUNNING</span>
+                    </div>
+
+                    {/* External Fan Status */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-green-600">
+                      <span className="text-white text-sm font-medium mr-2">EXTERNAL STATUS:</span>
+                      <span className="text-white text-sm font-bold">RUNNING</span>
+                    </div>
+
+                    {/* Condenser Motor Status */}
+                    <div className="flex items-center rounded-full px-4 py-2 bg-green-600">
+                      <span className="text-white text-sm font-medium mr-2">CONDENSER STATUS:</span>
+                      <span className="text-white text-sm font-bold">RUNNING</span>
                     </div>
                   </div>
                 </div>
