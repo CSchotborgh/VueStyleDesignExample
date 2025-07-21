@@ -1,8 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, User } from "lucide-react";
+import { ArrowLeft, Minimize2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import HeaderNavigation from "../components/HeaderNavigation";
+import StatusBanner from "../components/StatusBanner";
 import type { SensorData } from "@shared/schema";
+import { useState } from "react";
 
 interface DashboardData {
   sensorData?: SensorData;
@@ -10,144 +13,155 @@ interface DashboardData {
 
 export default function TemperaturesHumidity() {
   const [, setLocation] = useLocation();
+  const [isExpanded, setIsExpanded] = useState(true);
+
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
     refetchInterval: 5000,
   });
+
+  const formatTimestamp = () => {
+    return new Date().toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  };
+
+  const TempHumidityCard = ({ 
+    title, 
+    tempValue, 
+    humidityValue, 
+    showHumidity = true,
+    colorClass = "text-orange-400"
+  }: { 
+    title: string; 
+    tempValue: string; 
+    humidityValue?: string; 
+    showHumidity?: boolean;
+    colorClass?: string;
+  }) => (
+    <div className="bg-navy-700 rounded-lg p-6 border border-navy-600">
+      <h3 className={`text-lg font-semibold mb-4 ${colorClass}`}>{title}</h3>
+      <div className="space-y-3">
+        <div>
+          <div className="text-xs font-medium text-gray-400 mb-1 uppercase">Temp (°F):</div>
+          <div className="text-3xl font-bold text-white">{tempValue}</div>
+        </div>
+        {showHumidity && (
+          <div>
+            <div className="text-xs font-medium text-gray-400 mb-1 uppercase">Humidity:</div>
+            <div className="text-3xl font-bold text-white">{humidityValue}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const SingleTempCard = ({ title, value, colorClass = "text-cyan-400" }: { title: string; value: string; colorClass?: string }) => (
+    <div className="bg-navy-700 rounded-lg p-4 border border-navy-600">
+      <h4 className={`text-sm font-semibold mb-2 ${colorClass}`}>{title}</h4>
+      <div>
+        <div className="text-xs font-medium text-gray-400 mb-1 uppercase">Temp (°F):</div>
+        <div className="text-2xl font-bold text-white">{value}</div>
+      </div>
+    </div>
+  );
 
   const { sensorData } = dashboardData || {};
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-navy-900 text-white">
-        <div className="text-center pt-20">Loading temperature data...</div>
+        <HeaderNavigation />
+        <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="text-center">Loading sensor data...</div>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-navy-900 text-white font-lato">
-      {/* Header */}
-      <header className="bg-navy-800 border-b border-navy-600">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => setLocation("/cooling-unit")}
-                className="text-white hover:text-success transition-colors"
-              >
-                <ArrowLeft className="w-6 h-6" />
-              </button>
-              <div className="text-xl font-bold text-white">
-                <span className="text-white">EDGERACK</span>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold">Cooling</h1>
-              <div className="flex items-center space-x-2">
-                <User className="w-5 h-5 text-white" />
-                <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Status Banner */}
-      <div className="bg-navy-700 border-b border-navy-600 py-3">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <span className="text-lg font-semibold text-white">ACTIVELY CONTROLLING</span>
-        </div>
-      </div>
-
-      {/* Main Temperature Display */}
+      <HeaderNavigation />
+      <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
+      
       <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {/* Return Air */}
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-8">
-            <div className="text-center">
-              <h3 className="text-xl font-medium text-gray-300 mb-4">Return Air</h3>
-              <div className="text-8xl font-bold text-white mb-6">
-                {sensorData?.returnAirTemp?.toFixed(1) || "73.8"}°F
-              </div>
-              <div className="flex justify-between items-center">
-                <div className="text-left">
-                  <div className="text-gray-300 text-sm">Humidity</div>
-                  <div className="text-3xl font-bold text-white">
-                    {sensorData?.returnAirHumidity || "20"}%
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-gray-300 text-sm">Target:</div>
-                  <div className="text-3xl font-bold text-white">65.8°F</div>
-                  <div className="text-blue-400 text-sm">Login to modify</div>
-                </div>
-              </div>
+        <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
+          
+          {/* Header Section */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
+              <Button
+                onClick={() => setLocation("/cooling-unit")}
+                variant="outline"
+                size="sm"
+                className="flex items-center space-x-2"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
+              </Button>
             </div>
           </div>
 
-          {/* Supply Air */}
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-8">
-            <div className="text-center">
-              <h3 className="text-xl font-medium text-gray-300 mb-4">Supply Air</h3>
-              <div className="text-8xl font-bold text-white mb-6">
-                {sensorData?.supplyAirTemp?.toFixed(1) || "69.6"}°F
-              </div>
-              <div className="flex justify-center">
-                <div className="text-center">
-                  <div className="text-gray-300 text-sm">Humidity</div>
-                  <div className="text-3xl font-bold text-white">
-                    {sensorData?.supplyAirHumidity || "34"}%
+          {/* Temperatures / Humidity Section */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold">Temperatures / Humidity</h2>
+              <button
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="w-8 h-8 bg-gray-600/40 hover:bg-gray-500/60 rounded-lg flex items-center justify-center transition-all group"
+                title={isExpanded ? 'Collapse' : 'Expand'}
+              >
+                <Minimize2 className="w-4 h-4 text-gray-300 group-hover:text-white transition-all" />
+              </button>
+            </div>
+
+            {isExpanded && (
+              <div className="space-y-6">
+                {/* Last Updated */}
+                <div className="mb-4">
+                  <div className="text-sm text-gray-400">
+                    <span className="font-medium">Last updated:</span>
+                  </div>
+                  <div className="text-lg font-semibold text-white">
+                    {formatTimestamp()}
                   </div>
                 </div>
+
+                {/* Main Air Readings */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <TempHumidityCard
+                    title="Return Air"
+                    tempValue={sensorData?.returnAirTemp?.toFixed(1) || "70.3"}
+                    humidityValue={sensorData?.returnAirHumidity?.toString() + "%" || "25%"}
+                    colorClass="text-orange-400"
+                  />
+                  <TempHumidityCard
+                    title="Supply Air"
+                    tempValue={sensorData?.supplyAirTemp?.toFixed(1) || "67.5"}
+                    humidityValue="-%"
+                    colorClass="text-green-400"
+                  />
+                </div>
+
+                {/* Other Temperature Sensors */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                  <SingleTempCard title="Discharge" value="-" colorClass="text-blue-400" />
+                  <SingleTempCard title="Suction" value="66.2" colorClass="text-purple-400" />
+                  <SingleTempCard title="Evaporator" value="34.9" colorClass="text-cyan-400" />
+                  <SingleTempCard title="Condenser" value="98.6" colorClass="text-red-400" />
+                  <SingleTempCard title="Outdoor" value="-" colorClass="text-gray-400" />
+                </div>
               </div>
-            </div>
+            )}
           </div>
-        </div>
-
-        {/* Additional Temperature Readings */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-6 text-center">
-            <h4 className="text-sm font-medium text-gray-300 mb-2">Discharge Temp</h4>
-            <div className="text-4xl font-bold text-white">0.0°F</div>
-          </div>
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-6 text-center">
-            <h4 className="text-sm font-medium text-gray-300 mb-2">Suction Temp</h4>
-            <div className="text-4xl font-bold text-white">0.0°F</div>
-          </div>
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-6 text-center">
-            <h4 className="text-sm font-medium text-gray-300 mb-2">Evaporator Temp</h4>
-            <div className="text-4xl font-bold text-white">0.0°F</div>
-          </div>
-          <div className="bg-navy-800 rounded-lg border-2 border-navy-600 p-6 text-center">
-            <h4 className="text-sm font-medium text-gray-300 mb-2">Condenser Temp</h4>
-            <div className="text-4xl font-bold text-white">0.0°F</div>
-          </div>
-        </div>
-
-        {/* Status Message */}
-        <div className="text-center mb-8">
-          <p className="text-gray-300 text-lg">Startup in Progress...</p>
-        </div>
-
-        {/* Navigation Buttons */}
-        <div className="flex justify-center space-x-4">
-          <Button
-            onClick={() => setLocation("/cooling-unit")}
-            className="bg-navy-700 border-2 border-navy-600 text-white px-8 py-3 rounded-full hover:border-navy-500 transition-colors"
-          >
-            Back to Overview
-          </Button>
-          <Button className="bg-navy-700 border-2 border-navy-600 text-white px-8 py-3 rounded-full hover:border-navy-500 transition-colors">
-            Real Time Data
-          </Button>
-          <Button className="bg-navy-700 border-2 border-navy-600 text-white px-8 py-3 rounded-full hover:border-navy-500 transition-colors">
-            Alarms
-          </Button>
-          <Button className="bg-success hover:bg-green-600 text-white px-8 py-3 rounded-full transition-colors">
-            Power
-            <div className="text-xs">Login to toggle</div>
-          </Button>
         </div>
       </div>
     </div>
