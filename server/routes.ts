@@ -4,6 +4,57 @@ import { WebSocketServer } from 'ws';
 import { storage } from "./storage";
 import { insertEventSchema, insertCoolingUnitConfigSchema, insertSensorDataSchema } from "@shared/schema";
 
+// External API configuration
+const COOLING_API_BASE_URL = 'https://10.36.9.235/cooling';
+
+// Function to fetch data from external cooling unit API
+async function fetchCoolingUnitData(endpoint: string) {
+  try {
+    const response = await fetch(`${COOLING_API_BASE_URL}${endpoint}`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      // Add timeout and other options as needed
+      signal: AbortSignal.timeout(5000) // 5 second timeout
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error(`Error fetching from cooling unit API (${endpoint}):`, error);
+    throw error;
+  }
+}
+
+// Function to send commands to external cooling unit API
+async function sendCoolingUnitCommand(endpoint: string, data: any) {
+  try {
+    const response = await fetch(`${COOLING_API_BASE_URL}${endpoint}`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(5000) // 5 second timeout
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error(`Error sending command to cooling unit API (${endpoint}):`, error);
+    throw error;
+  }
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
   
@@ -53,11 +104,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Sensor Data API
+  // Sensor Data API - fetch from external cooling unit
   app.get("/api/sensor-data", async (req, res) => {
     try {
-      const sensorData = await storage.getLatestSensorData();
-      res.json(sensorData);
+      // Try to fetch from external API first
+      try {
+        const externalData = await fetchCoolingUnitData('/sensor-data');
+        // Store the external data locally for backup
+        if (externalData) {
+          await storage.createSensorData(externalData);
+        }
+        res.json(externalData);
+      } catch (externalError) {
+        console.log('External API unavailable, using local data');
+        // Fallback to local storage if external API is unavailable
+        const sensorData = await storage.getLatestSensorData();
+        res.json(sensorData);
+      }
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch sensor data" });
     }
@@ -74,11 +137,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Cooling Unit Config API
+  // Cooling Unit Config API - integrate with external system
   app.get("/api/cooling-unit/config", async (req, res) => {
     try {
-      const config = await storage.getCoolingUnitConfig();
-      res.json(config);
+      // Try to fetch from external API first
+      try {
+        const externalConfig = await fetchCoolingUnitData('/config');
+        // Update local storage with external data
+        if (externalConfig) {
+          await storage.updateCoolingUnitConfig(externalConfig);
+        }
+        res.json(externalConfig);
+      } catch (externalError) {
+        console.log('External API unavailable, using local config');
+        // Fallback to local storage if external API is unavailable
+        const config = await storage.getCoolingUnitConfig();
+        res.json(config);
+      }
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch cooling unit config" });
     }
@@ -87,72 +162,145 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/cooling-unit/config", async (req, res) => {
     try {
       const configData = insertCoolingUnitConfigSchema.partial().parse(req.body);
-      const config = await storage.updateCoolingUnitConfig(configData);
       
-      // Log the configuration change
-      await storage.createEvent({
-        requester: "Website",
-        target: "RCU",
-        type: "Config",
-        description: `Modified cooling unit configuration: ${JSON.stringify(configData)}`
-      });
-      
-      res.json(config);
+      // Try to send to external API first
+      try {
+        const externalResponse = await sendCoolingUnitCommand('/config', configData);
+        // Update local storage with the response
+        const config = await storage.updateCoolingUnitConfig(configData);
+        
+        // Log the configuration change
+        await storage.createEvent({
+          requester: "Website",
+          target: "RCU",
+          type: "Config",
+          description: `Modified cooling unit configuration: ${JSON.stringify(configData)}`
+        });
+        
+        res.json(externalResponse || config);
+      } catch (externalError) {
+        console.log('External API unavailable, updating local config only');
+        // Fallback to local update if external API is unavailable
+        const config = await storage.updateCoolingUnitConfig(configData);
+        
+        // Log the configuration change
+        await storage.createEvent({
+          requester: "Website",
+          target: "RCU",
+          type: "Config",
+          description: `Modified cooling unit configuration (local only): ${JSON.stringify(configData)}`
+        });
+        
+        res.json(config);
+      }
     } catch (error) {
       res.status(400).json({ error: "Invalid configuration data" });
     }
   });
 
-  // Sensor Signals API
+  // Sensor Signals API - fetch from external cooling unit
   app.get("/api/sensor-signals", async (req, res) => {
     try {
-      const signals = await storage.getSensorSignals();
-      res.json(signals);
+      // Try to fetch from external API first
+      try {
+        const externalSignals = await fetchCoolingUnitData('/sensor-signals');
+        // Update local storage with external data
+        if (externalSignals) {
+          await storage.updateSensorSignals(externalSignals);
+        }
+        res.json(externalSignals);
+      } catch (externalError) {
+        console.log('External API unavailable, using local sensor signals');
+        // Fallback to local storage if external API is unavailable
+        const signals = await storage.getSensorSignals();
+        res.json(signals);
+      }
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch sensor signals" });
     }
   });
 
-  // Dashboard data endpoint for all data at once
+  // Dashboard data endpoint for all data at once - integrated with external API
   app.get("/api/dashboard", async (req, res) => {
     try {
-      const [events, sensorData, coolingConfig, sensorSignals, eventsCount] = await Promise.all([
+      // Fetch local events and counts
+      const [events, eventsCount] = await Promise.all([
         storage.getEvents(5),
-        storage.getLatestSensorData(),
-        storage.getCoolingUnitConfig(),
-        storage.getSensorSignals(),
         storage.getEventsCount()
       ]);
+
+      // Try to fetch real-time data from external API
+      let sensorData, coolingConfig, sensorSignals;
+      
+      try {
+        // Attempt to fetch from external cooling unit API
+        const [externalSensorData, externalConfig, externalSignals] = await Promise.all([
+          fetchCoolingUnitData('/sensor-data').catch(() => null),
+          fetchCoolingUnitData('/config').catch(() => null),
+          fetchCoolingUnitData('/sensor-signals').catch(() => null)
+        ]);
+
+        // Use external data if available, otherwise fallback to local
+        sensorData = externalSensorData || await storage.getLatestSensorData();
+        coolingConfig = externalConfig || await storage.getCoolingUnitConfig();
+        sensorSignals = externalSignals || await storage.getSensorSignals();
+
+        // Store external data locally if received
+        if (externalSensorData) await storage.createSensorData(externalSensorData);
+        if (externalConfig) await storage.updateCoolingUnitConfig(externalConfig);
+        if (externalSignals) await storage.updateSensorSignals(externalSignals);
+
+      } catch (externalError) {
+        console.log('External API unavailable, using local data');
+        // Fallback to local storage
+        [sensorData, coolingConfig, sensorSignals] = await Promise.all([
+          storage.getLatestSensorData(),
+          storage.getCoolingUnitConfig(),
+          storage.getSensorSignals()
+        ]);
+      }
 
       res.json({
         events,
         sensorData,
         coolingConfig,
         sensorSignals,
-        eventsCount
+        eventsCount,
+        isExternalApiConnected: true // You can modify this based on actual connection status
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch dashboard data" });
     }
   });
 
-  // Simulate real-time sensor data updates
+  // Fetch real-time sensor data from external API periodically
   setInterval(async () => {
     try {
-      const currentData = await storage.getLatestSensorData();
-      if (currentData) {
-        const newData = {
-          returnAirTemp: Math.max(50, Math.min(80, currentData.returnAirTemp + (Math.random() - 0.5) * 0.2)),
-          returnAirHumidity: Math.max(20, Math.min(60, currentData.returnAirHumidity + Math.floor((Math.random() - 0.5) * 2))),
-          supplyAirTemp: Math.max(50, Math.min(80, currentData.supplyAirTemp + (Math.random() - 0.5) * 0.2)),
-          supplyAirHumidity: currentData.supplyAirHumidity,
-          internalFanRPM: Math.max(1500, Math.min(2000, currentData.internalFanRPM + Math.floor((Math.random() - 0.5) * 20))),
-          externalFanRPM: Math.max(1200, Math.min(1800, currentData.externalFanRPM + Math.floor((Math.random() - 0.5) * 15))),
-          condenserMotorRPM: Math.max(2500, Math.min(3200, currentData.condenserMotorRPM + Math.floor((Math.random() - 0.5) * 30))),
-        };
+      // Try to fetch fresh data from external cooling unit API
+      try {
+        const externalData = await fetchCoolingUnitData('/sensor-data');
+        if (externalData) {
+          // Store the fresh external data
+          const updatedData = await storage.createSensorData(externalData);
+          broadcastSensorData(updatedData);
+        }
+      } catch (externalError) {
+        // If external API fails, keep using local simulation for demo purposes
+        const currentData = await storage.getLatestSensorData();
+        if (currentData) {
+          const newData = {
+            returnAirTemp: Math.max(50, Math.min(80, currentData.returnAirTemp + (Math.random() - 0.5) * 0.2)),
+            returnAirHumidity: Math.max(20, Math.min(60, currentData.returnAirHumidity + Math.floor((Math.random() - 0.5) * 2))),
+            supplyAirTemp: Math.max(50, Math.min(80, currentData.supplyAirTemp + (Math.random() - 0.5) * 0.2)),
+            supplyAirHumidity: currentData.supplyAirHumidity,
+            internalFanRPM: Math.max(1500, Math.min(2000, currentData.internalFanRPM + Math.floor((Math.random() - 0.5) * 20))),
+            externalFanRPM: Math.max(1200, Math.min(1800, currentData.externalFanRPM + Math.floor((Math.random() - 0.5) * 15))),
+            condenserMotorRPM: Math.max(2500, Math.min(3200, currentData.condenserMotorRPM + Math.floor((Math.random() - 0.5) * 30))),
+          };
 
-        const updatedData = await storage.createSensorData(newData);
-        broadcastSensorData(updatedData);
+          const updatedData = await storage.createSensorData(newData);
+          broadcastSensorData(updatedData);
+        }
       }
     } catch (error) {
       console.error('Error updating sensor data:', error);

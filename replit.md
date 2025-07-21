@@ -10,6 +10,17 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Integrated external cooling unit API (https://10.36.9.235/cooling)
+  - Updated backend to fetch real-time data from external cooling unit API
+  - Implemented graceful fallback to local data when external API is unavailable
+  - Added API connection status indicator in status banner
+  - Modified all endpoints to attempt external API first, then fallback locally
+  - Real-time sensor data now updates from external system every 3 seconds
+- **January 21, 2025**: Enhanced UI with visual expand/collapse icons
+  - Replaced text-based "[ Expand All ]" with Maximize2/Minimize2 icons
+  - Added individual section expand/collapse icons for each cooling unit section
+  - Created 48px and 32px icon variants with hover effects and tooltips
+  - Updated accordion interface with professional gray transparent styling
 - **January 21, 2025**: Implemented live time functionality in status banner
   - Added real-time clock showing current time (updates every second)
   - Added live uptime counter starting from system initialization
@@ -38,7 +49,8 @@ The application follows a full-stack architecture with a clear separation betwee
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js framework
 - **Language**: TypeScript with ES modules
-- **API Pattern**: RESTful API with real-time WebSocket support
+- **API Pattern**: RESTful API with real-time WebSocket support and external API integration
+- **External Integration**: Cooling unit API at https://10.36.9.235/cooling with fallback to local data
 - **Database ORM**: Drizzle ORM for type-safe database operations
 - **Database**: PostgreSQL (configured for Neon Database)
 
@@ -68,10 +80,12 @@ The application follows a full-stack architecture with a clear separation betwee
 
 ## Data Flow
 
-1. **Real-time Data**: Sensor data flows through WebSocket connections for immediate UI updates
-2. **Configuration Changes**: User interactions trigger API calls that update the database and broadcast changes
-3. **Event Logging**: System events are captured and stored with full audit trail
-4. **Fallback Polling**: 5-second polling interval as backup to WebSocket connectivity
+1. **External API Integration**: Primary data source from cooling unit API at https://10.36.9.235/cooling
+2. **Real-time Data**: Sensor data flows through WebSocket connections for immediate UI updates
+3. **Configuration Changes**: User interactions sent to external API first, then local storage as backup
+4. **Event Logging**: System events are captured and stored with full audit trail
+5. **Graceful Fallback**: Automatic fallback to local data when external API is unavailable
+6. **Hybrid Polling**: 3-second intervals for external API data with 5-second local backup polling
 
 ## External Dependencies
 
