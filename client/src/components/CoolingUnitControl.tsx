@@ -8,6 +8,18 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
 
+// Spinning Fan Icon Component
+const SpinningFan = ({ className = "w-6 h-6" }: { className?: string }) => (
+  <svg 
+    className={`${className} animate-spin text-info`} 
+    viewBox="0 0 24 24" 
+    fill="currentColor"
+    style={{ animationDuration: '2s' }}
+  >
+    <path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" />
+  </svg>
+);
+
 interface CoolingUnitControlProps {
   coolingConfig?: CoolingUnitConfig;
   sensorData?: SensorData;
@@ -75,7 +87,10 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   return (
     <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold">Cooling Unit</h2>
+        <div className="flex items-center space-x-3">
+          <SpinningFan className="w-6 h-6" />
+          <h2 className="text-xl font-bold">Cooling Unit</h2>
+        </div>
         <div className="flex items-center space-x-2">
           <span className={`px-2 py-1 text-white text-xs font-bold rounded ${
             coolingConfig?.powerState ? 'bg-success' : 'bg-gray-600'
