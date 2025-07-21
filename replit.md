@@ -10,11 +10,12 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 21, 2025**: Updated status banner with real-time timestamp and industrial terminology
+- **January 21, 2025**: Enhanced status banner with time format toggle and industrial terminology
+  - Added clickable time format toggle between 24-hour (21:50:54) and 12-hour (9:50:54 PM) formats
   - Changed device ID display to show real date/time format: "2025-01-21 21:31:23"
   - Added "NTP SYNC" status indicator with green pulsing dot for time synchronization
-  - Updated "MODULE CONNECTED" to "MODBUS: Connected" for accurate industrial terminology
-  - Maintained live time updates every second with proper formatting
+  - Updated "MODULE CONNECTED" to "MODBUS: Connected" throughout all components
+  - Maintained live time updates every second with hover tooltip showing format switch
 - **January 21, 2025**: Created EdgeRack™ Access login modal with IAM role management
   - Built professional sign-in modal with username/password authentication
   - Added "Remember me" checkbox and "Lost User ID?" recovery option
