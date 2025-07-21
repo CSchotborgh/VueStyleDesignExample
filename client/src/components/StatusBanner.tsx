@@ -55,13 +55,6 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
           <div className="flex items-center space-x-4">
             <div className="flex flex-col">
               <span className="text-lg font-semibold">{deviceId}</span>
-              <button 
-                onClick={() => setIs24HourFormat(!is24HourFormat)}
-                className="text-xs text-gray-400 font-mono hover:text-white transition-colors cursor-pointer text-left"
-                title={`Click to switch to ${is24HourFormat ? '12' : '24'}-hour format`}
-              >
-                {formatDateTime(currentTime)}
-              </button>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
@@ -81,9 +74,18 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
               )}
             </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
-            <span className="text-sm text-success font-medium">{formattedUptime}</span>
+          <div className="flex items-center space-x-4">
+            <button 
+              onClick={() => setIs24HourFormat(!is24HourFormat)}
+              className="text-sm text-gray-300 font-mono hover:text-white transition-colors cursor-pointer"
+              title={`Click to switch to ${is24HourFormat ? '12' : '24'}-hour format`}
+            >
+              {formatDateTime(currentTime)}
+            </button>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+              <span className="text-sm text-success font-medium">{formattedUptime}</span>
+            </div>
           </div>
         </div>
       </div>
