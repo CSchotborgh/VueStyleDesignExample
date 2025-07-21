@@ -359,7 +359,7 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
                       <span className="text-white text-sm font-medium mr-2">RETURN AIR TEMP:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.returnAirTemp?.toFixed(1) || "61.6"}°F
+                        {sensorData?.returnAirTemp?.toFixed(1) || "62.4"}°F
                       </span>
                     </div>
 
@@ -375,7 +375,7 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
                       <span className="text-white text-sm font-medium mr-2">SUPPLY AIR TEMP:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.supplyAirTemp?.toFixed(1) || "65.1"}°F
+                        {sensorData?.supplyAirTemp?.toFixed(1) || "63.0"}°F
                       </span>
                     </div>
 
@@ -421,7 +421,7 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-purple-600">
                       <span className="text-white text-sm font-medium mr-2">INTERNAL FAN:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.internalFanRPM || "1523"} RPM
+                        {sensorData?.internalFanRPM || "1602"} RPM
                       </span>
                     </div>
 

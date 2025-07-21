@@ -35,13 +35,13 @@ Preferred communication style: Simple, everyday language.
   - Used 2-4 column responsive grid (2 cols mobile, 4 cols desktop) matching Cabinet layout
   - Implemented consistent card styling with navy-700 background and borders
   - Shows current status values (ON/OFF/DISABLED/SUPPLY AIR) with color coding
-- **January 21, 2025**: Converted all Cooling Unit sections to horizontal pill-style display
-  - Applied pill-style format to States, Control, Temperatures/Humidity, Fans/Motors, Other Metrics, and Alarm Logs
-  - Color-coded pills by section: green/gray for states, blue/cyan for control, orange for temps, purple for fans, cyan for metrics, yellow/red for alarms
-  - Each pill displays label and value (MACHINE: ON, RETURN AIR TEMP: 61.6°F, INTERNAL FAN: 1523 RPM, etc.)
-  - Consistent rounded-full styling with white text across all sections
-  - Responsive flex-wrap layout ensures proper display on all screen sizes
-  - Active/inactive states use appropriate colors (green for active, gray for inactive)
+- **January 21, 2025**: Set all Cooling Unit sections to expanded by default with updated dynamic values
+  - All sections (States, Control, Temperatures/Humidity, Fans/Motors, Other Metrics, Alarm Logs) now expand by default
+  - Updated temperature readings: Return Air Temp 62.4°F, Supply Air Temp 63.0°F, Humidity 20%
+  - Updated fan speeds: Internal Fan 1602 RPM, External Fan 0 RPM, Condenser Motor 0 RPM
+  - Updated metrics: AC Voltage 207 VAC, EEV Position 300, Low Pressure 15.4 Bar, Compressor Heater 0 A
+  - Pill-style format with color-coded sections and responsive flex-wrap layout
+  - Real-time data integration allows dynamic updates of sensor readings
 - **January 21, 2025**: Resized States section for more compact display
   - Changed grid from 1-3 columns to 2-7 columns (2 mobile, 3 tablet, 4 desktop, 7 xl screens)
   - Reduced card padding from p-8 to p-4 for smaller footprint
