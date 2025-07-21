@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Eye } from "lucide-react";
+import { ChevronDown, ChevronRight, Eye, Maximize2, Minimize2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import HeaderNavigation from "../components/HeaderNavigation";
@@ -55,6 +55,19 @@ export default function CoolingUnit() {
     if (!timestamp) return "Never";
     const date = new Date(timestamp);
     return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  };
+
+  const getCurrentTimestamp = () => {
+    const now = new Date();
+    return now.toLocaleString('en-US', {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -124,9 +137,14 @@ export default function CoolingUnit() {
             <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
             <button
               onClick={toggleExpandAll}
-              className="px-4 py-2 bg-info text-white rounded text-sm font-medium hover:bg-blue-600 transition-colors"
+              className="w-12 h-12 bg-gray-600/40 hover:bg-gray-500/60 rounded-lg flex items-center justify-center transition-all group"
+              title={expandAll ? 'Collapse All' : 'Expand All'}
             >
-              [ {expandAll ? 'Collapse All' : 'Expand All'} ]
+              {expandAll ? (
+                <Minimize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
+              ) : (
+                <Maximize2 className="w-6 h-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all" />
+              )}
             </button>
           </div>
 
@@ -135,7 +153,7 @@ export default function CoolingUnit() {
               <span className="font-medium">Last updated:</span>
             </div>
             <div className="text-lg font-semibold text-white">
-              {formatTimestamp(coolingConfig?.lastUpdated)}
+              {getCurrentTimestamp()}
             </div>
           </div>
 
