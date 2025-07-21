@@ -29,6 +29,13 @@ Preferred communication style: Simple, everyday language.
   - Red (≥ 2.5): High system load
   - Each load average (1min, 5min, 15min) displays individual colors
   - Matches CPU usage color-coding system for consistency
+- **January 21, 2025**: Created "ACTIVELY CONTROLLING" toggle controls section
+  - Added Machine control toggle with Power icon and ON/OFF status display
+  - Added Power control toggle with Zap icon and visual feedback
+  - Integrated existing LoginControl component for authentication
+  - Positioned between CONTROLS and REAL TIME DATA sections
+  - Used responsive grid layout for three control categories
+  - Implemented green success color scheme for enabled states
 - **January 21, 2025**: Made Load Averages numbers dynamic with realistic variations
   - Added periodic updates to load average values every 5 seconds
   - Load averages now change realistically within 0.1 to 3.5 range

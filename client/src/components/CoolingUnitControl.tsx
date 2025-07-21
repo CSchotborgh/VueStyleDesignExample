@@ -3,9 +3,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { ChevronRight, Settings, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronRight, Settings, ChevronDown, ChevronUp, Power, Zap } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import LoginControl from "./LoginControl";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
 
 interface CoolingUnitControlProps {
@@ -19,6 +20,8 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   const [isModifyingTarget, setIsModifyingTarget] = useState(false);
   const [newTarget, setNewTarget] = useState(coolingConfig?.targetTemp || 60.1);
   const [isExpanded, setIsExpanded] = useState(true);
+  const [machineControlEnabled, setMachineControlEnabled] = useState(false);
+  const [powerControlEnabled, setPowerControlEnabled] = useState(false);
 
   const updateConfigMutation = useMutation({
     mutationFn: async (updates: Partial<CoolingUnitConfig>) => {
@@ -199,6 +202,61 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Actively Controlling */}
+          <div className="mb-8">
+            <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
+              ACTIVELY CONTROLLING
+            </h3>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Machine Control */}
+              <div>
+                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+                  MACHINE:
+                </label>
+                <div className="flex items-center space-x-2">
+                  <Switch
+                    checked={machineControlEnabled}
+                    onCheckedChange={setMachineControlEnabled}
+                    className="data-[state=checked]:bg-success"
+                  />
+                  <div className="flex items-center space-x-1">
+                    <Power className={`w-4 h-4 ${machineControlEnabled ? 'text-success' : 'text-gray-400'}`} />
+                    <span className={`text-sm font-medium ${
+                      machineControlEnabled ? 'text-success' : 'text-gray-400'
+                    }`}>
+                      {machineControlEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Power Control */}
+              <div>
+                <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
+                  POWER:
+                </label>
+                <div className="flex items-center space-x-2">
+                  <Switch
+                    checked={powerControlEnabled}
+                    onCheckedChange={setPowerControlEnabled}
+                    className="data-[state=checked]:bg-success"
+                  />
+                  <div className="flex items-center space-x-1">
+                    <Zap className={`w-4 h-4 ${powerControlEnabled ? 'text-success' : 'text-gray-400'}`} />
+                    <span className={`text-sm font-medium ${
+                      powerControlEnabled ? 'text-success' : 'text-gray-400'
+                    }`}>
+                      {powerControlEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Login Control */}
+              <LoginControl />
             </div>
           </div>
 
