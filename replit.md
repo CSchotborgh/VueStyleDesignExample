@@ -10,6 +10,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Created login control system for modifying controls across dashboard
+  - Built reusable LoginControl component with switch toggle and lock/unlock icons
+  - Added "LOG IN TO MODIFY CONTROLS" functionality matching POWER control styling
+  - Integrated login control on both Dashboard and CoolingUnit pages
+  - Login control triggers EdgeRack™ Access modal for authentication
+  - Visual indicators show ENABLED/DISABLED status with success/gray colors
+  - Lock icon changes to unlock icon when authenticated
 - **January 21, 2025**: Enhanced status banner layout with interactive time display and industrial terminology
   - Added small clock icon to indicate clickable time format toggle functionality
   - Repositioned date/time display to right side matching live uptime styling

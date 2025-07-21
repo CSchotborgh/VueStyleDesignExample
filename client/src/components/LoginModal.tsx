@@ -9,9 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onLoginSuccess?: () => void;
 }
 
-export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
+export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginModalProps) {
   const [showIAMRole, setShowIAMRole] = useState(false);
   const [showHiAdmin, setShowHiAdmin] = useState(false);
   const [formData, setFormData] = useState({
@@ -27,6 +28,9 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const handleLogin = () => {
     // Handle login logic here
     console.log("Login attempt:", formData);
+    if (onLoginSuccess) {
+      onLoginSuccess();
+    }
     onClose();
   };
 

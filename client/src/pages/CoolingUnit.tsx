@@ -5,6 +5,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import HeaderNavigation from "../components/HeaderNavigation";
 import StatusBanner from "../components/StatusBanner";
+import LoginControl from "../components/LoginControl";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
 
 interface DashboardData {
@@ -142,6 +143,11 @@ export default function CoolingUnit() {
       <StatusBanner deviceId="WES2-92-3#14#2-FMT" />
       
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Login Control */}
+        <div className="mb-6">
+          <LoginControl />
+        </div>
+        
         <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4">

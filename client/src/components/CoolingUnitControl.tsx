@@ -111,7 +111,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
             <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
               CONTROLS
             </h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-6">
               <div>
                 <label className="block text-xs font-medium text-gray-400 mb-2 uppercase">
                   POWER:

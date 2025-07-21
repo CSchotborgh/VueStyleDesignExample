@@ -5,6 +5,7 @@ import CabinetMonitor from "../components/CabinetMonitor";
 import CoolingUnitControl from "../components/CoolingUnitControl";
 import NetworkMonitor from "../components/NetworkMonitor";
 import SystemMonitor from "../components/SystemMonitor";
+import LoginControl from "../components/LoginControl";
 import { useWebSocket } from "../hooks/useWebSocket";
 import { useSystemUptime } from "../hooks/useSystemUptime";
 
@@ -58,6 +59,11 @@ export default function Dashboard() {
       />
       
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Login Control */}
+        <div className="mb-6">
+          <LoginControl />
+        </div>
+        
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
           <CabinetMonitor 
             sensorSignals={sensorSignals}
