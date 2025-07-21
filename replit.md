@@ -10,21 +10,6 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 21, 2025**: Made networking status dynamic with real-time API integration
-  - Added dynamic network status fetching from https://192.168.222.184/ping and https://10.36.9.235/ping
-  - Primary/Secondary link status now updates based on actual API connectivity (UP/DOWN)
-  - Network configuration automatically refreshes every 8 seconds
-  - Gateway, netmask, and NTP server info updates from external network APIs
-  - Graceful fallback marks links as DOWN when APIs are unreachable
-- **January 21, 2025**: Made Memory Usage dynamic with external API integration
-  - Added system status fetching from https://192.168.222.184/system/status as primary source
-  - Added fallback to https://10.36.9.235/system/status as secondary source
-  - Memory Usage, CPU usage, and storage metrics now update every 5 seconds from external APIs
-  - Real-time system monitoring with graceful fallback to local simulation
-- **January 21, 2025**: Added collapsible functionality to all main sections
-  - All three main sections (Cooling Unit, Networking, System) now have expand/collapse with chevron icons
-  - Consistent styling with hover effects and tooltips across all sections
-  - Sections start expanded by default with professional gray transparent styling
 - **January 21, 2025**: Integrated external cooling unit API (https://10.36.9.235/cooling)
   - Updated backend to fetch real-time data from external cooling unit API
   - Implemented graceful fallback to local data when external API is unavailable

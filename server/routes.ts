@@ -75,92 +75,6 @@ async function fetchSystemStatus() {
   throw new Error('Both external APIs unavailable for system status');
 }
 
-// Function to fetch network status from external APIs with fallback
-async function fetchNetworkStatus() {
-  let primaryStatus = null;
-  let secondaryStatus = null;
-  let primaryLinkUp = false;
-  let secondaryLinkUp = false;
-
-  // Check primary network status (192.168.222.184) - ping any endpoint to test connectivity
-  try {
-    const response = await fetch(`${PRIMARY_API_BASE_URL}/ping`, {
-      method: 'GET',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      signal: AbortSignal.timeout(2000) // 2 second timeout
-    });
-    
-    if (response.ok) {
-      primaryLinkUp = true;
-      // Try to get detailed network info
-      try {
-        const netResponse = await fetch(`${PRIMARY_API_BASE_URL}/network/status`, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(2000)
-        });
-        if (netResponse.ok) {
-          primaryStatus = await netResponse.json();
-        }
-      } catch (e) {
-        // Still consider link up even if detailed info unavailable
-      }
-    }
-  } catch (error) {
-    // Primary link is down
-    primaryLinkUp = false;
-  }
-
-  // Check secondary network status (10.36.9.235)
-  try {
-    const response = await fetch(`${SECONDARY_API_BASE_URL}/ping`, {
-      method: 'GET', 
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      signal: AbortSignal.timeout(2000) // 2 second timeout
-    });
-    
-    if (response.ok) {
-      secondaryLinkUp = true;
-      // Try to get detailed network info
-      try {
-        const netResponse = await fetch(`${SECONDARY_API_BASE_URL}/network/status`, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(2000)
-        });
-        if (netResponse.ok) {
-          secondaryStatus = await netResponse.json();
-        }
-      } catch (e) {
-        // Still consider link up even if detailed info unavailable
-      }
-    }
-  } catch (error) {
-    // Secondary link is down
-    secondaryLinkUp = false;
-  }
-
-  // Return combined network status
-  return {
-    primaryLinkStatus: primaryLinkUp ? 'up' : 'down',
-    primaryIpv4Address: primaryStatus?.ipv4Address || '192.168.222.184',
-    primaryGateway: primaryStatus?.gateway || '',
-    primaryNetmask: primaryStatus?.netmask || '255.255.255.0',
-    secondaryLinkStatus: secondaryLinkUp ? 'up' : 'down', 
-    secondaryIpv4Address: secondaryStatus?.ipv4Address || '10.36.9.235',
-    secondaryGateway: secondaryStatus?.gateway || '10.36.0.1',
-    secondaryNetmask: secondaryStatus?.netmask || '255.255.224.0',
-    ntpSynchronized: primaryLinkUp || secondaryLinkUp ? true : false,
-    ntpServer: primaryStatus?.ntpServer || secondaryStatus?.ntpServer || '83.147.242.172'
-  };
-}
-
 // Function to send commands to external cooling unit API
 async function sendCoolingUnitCommand(endpoint: string, data: any) {
   try {
@@ -400,17 +314,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         systemStatus = await storage.getSystemStatus();
       }
       
-      // Get network config (with external API integration)
-      let networkConfig;
-      try {
-        // Try to fetch network status from external APIs
-        const externalNetworkData = await fetchNetworkStatus();
-        // Update local storage with external data
-        networkConfig = await storage.updateNetworkConfig(externalNetworkData);
-      } catch (error) {
-        console.log('External network APIs unavailable, using local data');
-        networkConfig = await storage.getNetworkConfig();
-      }
+      const networkConfig = await storage.getNetworkConfig();
 
       res.json({
         events,
@@ -486,27 +390,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     }
   }, 5000); // Check every 5 seconds for system status
-
-  // Fetch network status periodically from external APIs
-  setInterval(async () => {
-    try {
-      const networkStatusData = await fetchNetworkStatus();
-      if (networkStatusData) {
-        // Update local storage with fresh network status data
-        await storage.updateNetworkConfig(networkStatusData);
-      }
-    } catch (error) {
-      // If external APIs fail, mark links as down
-      try {
-        await storage.updateNetworkConfig({
-          primaryLinkStatus: 'down',
-          secondaryLinkStatus: 'down'
-        });
-      } catch (localError) {
-        console.error('Error updating network status:', localError);
-      }
-    }
-  }, 8000); // Check every 8 seconds for network status
 
   return httpServer;
 }
