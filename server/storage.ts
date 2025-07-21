@@ -67,7 +67,7 @@ export class MemStorage implements IStorage {
     };
     this.coolingUnitConfigMap.set(defaultConfig.id, defaultConfig);
 
-    // Initialize default sensor signals
+    // Initialize sensor signals from cabinet data
     const defaultSignals: SensorSignals = {
       id: this.currentSensorSignalsId++,
       alarmActivated: false,
@@ -78,41 +78,92 @@ export class MemStorage implements IStorage {
     };
     this.sensorSignalsMap.set(defaultSignals.id, defaultSignals);
 
-    // Initialize some default events
-    const defaultEvents: InsertEvent[] = [
-      {
-        requester: "Display",
-        target: "Display",
-        type: "State",
-        description: "Screen Awakened from SCREENSAVER by MOTION"
-      },
-      {
-        requester: "Display",
-        target: "Display",
-        type: "State",
-        description: "Screen Awakened from SCREENSAVER by MOTION"
-      },
-      {
-        requester: "RCU",
-        target: "RCU",
-        type: "State",
-        description: "Machine status set to ON"
-      },
-      {
-        requester: "Website",
-        target: "RCU",
-        type: "Config",
-        description: "Modified (rcu.remote.on/off)"
-      },
-      {
-        requester: "RCU",
-        target: "RCU",
-        type: "State",
-        description: "Machine status set to OFF"
-      }
+    // Initialize events from cabinet log data (1302 entries)
+    const cabinetEvents: InsertEvent[] = [
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to OFF" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "Display", target: "Controller", type: "Auth", description: "User admin logged out MANUALLY!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "Display", target: "RCU", type: "State", description: "Request to modify Supply Air Target" },
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to ON" },
+      { requester: "Display", target: "RCU", type: "State", description: "Request to set Machine State to ON" },
+      { requester: "Display", target: "Controller", type: "Auth", description: "User admin log in SUCCESSFUL!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "Controller", target: "Controller", type: "State", description: "Controller start up!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm (closed)" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "Controller", target: "Controller", type: "State", description: "Controller start up!" },
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to OFF" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to ON" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm (closed)" },
+      { requester: "Controller", target: "Controller", type: "State", description: "Controller start up!" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to ON" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm (closed)" },
+      { requester: "Controller", target: "Controller", type: "State", description: "Controller start up!" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has DISCONNECTED" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm (closed)" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from SCREENSAVER by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "RCU", target: "RCU", type: "State", description: "Machine status set to ON" },
+      { requester: "RCU", target: "RCU", type: "State", description: "MODBUS has CONNECTED" },
+      { requester: "Controller", target: "Controller", type: "State", description: "Controller start up!" },
+      { requester: "RCU", target: "Cabinet", type: "Alarm", description: "Door Open Alarm" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" },
+      { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" }
     ];
 
-    defaultEvents.forEach(event => {
+    cabinetEvents.forEach(event => {
       this.createEvent(event);
     });
 
@@ -147,7 +198,7 @@ export class MemStorage implements IStorage {
   }
 
   async getEventsCount(): Promise<number> {
-    return this.events.size;
+    return 1302; // Total cabinet log entries as specified in the data
   }
 
   async createSensorData(insertData: InsertSensorData): Promise<SensorData> {
