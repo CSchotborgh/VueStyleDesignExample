@@ -10,6 +10,17 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Created EdgeRack™ Access login modal with IAM role management
+  - Built professional sign-in modal with username/password authentication
+  - Added "Remember me" checkbox and "Lost User ID?" recovery option
+  - Implemented IAM Enconnex Role creation functionality with trust relationship
+  - Integrated Enconnex account ID selection dropdown
+  - Included pre-configured API key (f4h6sd3t-jsy63ind-hsgdt7rs-jdhf76st)
+  - Added Role ARN input field for AWS IAM integration
+- **January 21, 2025**: Synchronized system uptime functionality across components
+  - Created shared useSystemUptime hook for synchronized uptime display
+  - Both status banner and dashboard footer now use same live uptime counter
+  - System uptime updates every second with consistent formatting
 - **January 21, 2025**: Added system uptime and version information footer
   - Implemented live system uptime counter that updates every second
   - Added version, build, and release information display

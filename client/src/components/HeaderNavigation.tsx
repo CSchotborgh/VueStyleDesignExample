@@ -1,52 +1,66 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { Lock } from "lucide-react";
+import LoginModal from "./LoginModal";
 
 export default function HeaderNavigation() {
   const [location, setLocation] = useLocation();
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   const navigationItems = [
     { key: "home", label: "Home", href: "/" },
     { key: "cooling", label: "Cooling Unit", href: "/cooling-unit" },
     { key: "config", label: "Config", href: "#" },
     { key: "upgrade", label: "Upgrade", href: "#" },
+    { key: "login", label: "Sign In", href: "#login" },
     { key: "logout", label: "Log Out", href: "#" },
   ];
 
   const handleNavigation = (href: string) => {
-    if (href !== "#") {
+    if (href === "#login") {
+      setIsLoginModalOpen(true);
+    } else if (href !== "#") {
       setLocation(href);
     }
   };
 
   return (
-    <header className="bg-navy-800 border-b border-navy-600">
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="text-xl font-bold text-white">
-              <span className="text-white">∞ ENCONNEX</span>
-              <span className="text-gray-400 mx-2">|</span>
-              <span className="text-white">EDGERACK</span>
+    <>
+      <header className="bg-navy-800 border-b border-navy-600">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="text-xl font-bold text-white">
+                <span className="text-white">∞ ENCONNEX</span>
+                <span className="text-gray-400 mx-2">|</span>
+                <span className="text-white">EDGERACK</span>
+              </div>
             </div>
+            <nav className="flex items-center space-x-6">
+              <span className="text-sm text-gray-300">Hi admin!</span>
+              {navigationItems.map((item) => (
+                <button
+                  key={item.key}
+                  className={`text-sm transition-colors flex items-center space-x-1 ${
+                    location === item.href
+                      ? "text-success"
+                      : "text-white hover:text-success"
+                  }`}
+                  onClick={() => handleNavigation(item.href)}
+                >
+                  {item.key === "login" && <Lock className="w-4 h-4" />}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
           </div>
-          <nav className="flex items-center space-x-6">
-            <span className="text-sm text-gray-300">Hi admin!</span>
-            {navigationItems.map((item) => (
-              <button
-                key={item.key}
-                className={`text-sm transition-colors ${
-                  location === item.href
-                    ? "text-success"
-                    : "text-white hover:text-success"
-                }`}
-                onClick={() => handleNavigation(item.href)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
         </div>
-      </div>
-    </header>
+      </header>
+      
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setIsLoginModalOpen(false)} 
+      />
+    </>
   );
 }
