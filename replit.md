@@ -10,11 +10,6 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 21, 2025**: Added spinning fan icon to Cooling Unit section
-  - Created custom SpinningFan component using provided SVG path
-  - Positioned spinning fan icon next to "Cooling Unit" title in header
-  - Added smooth 2-second rotation animation with blue accent color
-  - Icon spins continuously to indicate active cooling system operation
 - **January 21, 2025**: Updated status banner with real-time timestamp and industrial terminology
   - Changed device ID display to show real date/time format: "2025-01-21 21:31:23"
   - Added "NTP SYNC" status indicator with green pulsing dot for time synchronization

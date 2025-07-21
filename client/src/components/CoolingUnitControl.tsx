@@ -8,28 +8,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { CoolingUnitConfig, SensorData } from "@shared/schema";
 
-// Spinning Fan Icon Component (traditional blade design)
-const SpinningFan = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg 
-    className={`${className} animate-spin text-info`} 
-    viewBox="0 0 24 24" 
-    fill="currentColor"
-    style={{ animationDuration: '2s' }}
-  >
-    {/* Center hub */}
-    <circle cx="12" cy="12" r="2" />
-    {/* Fan blades - 6 curved blades */}
-    <path d="M12 2c-1.5 0-2.5 1-2.5 2.5 0 2 1.5 4.5 2.5 4.5s2.5-2.5 2.5-4.5C14.5 3 13.5 2 12 2z" />
-    <path d="M19.5 6.5c-1.06-1.06-2.79-1.06-3.85 0-1.41 1.41-2.12 4.24-1.06 5.3 1.06 1.06 3.89.35 5.3-1.06 1.06-1.06 1.06-2.79 0-3.85z" />
-    <path d="M22 12c0-1.5-1-2.5-2.5-2.5-2 0-4.5 1.5-4.5 2.5s2.5 2.5 4.5 2.5c1.5 0 2.5-1 2.5-2.5z" />
-    <path d="M19.5 17.5c1.06-1.06 1.06-2.79 0-3.85-1.41-1.41-4.24-2.12-5.3-1.06-1.06 1.06-.35 3.89 1.06 5.3 1.06 1.06 2.79 1.06 3.85 0z" />
-    <path d="M12 22c1.5 0 2.5-1 2.5-2.5 0-2-1.5-4.5-2.5-4.5s-2.5 2.5-2.5 4.5c0 1.5 1 2.5 2.5 2.5z" />
-    <path d="M4.5 17.5c1.06 1.06 2.79 1.06 3.85 0 1.41-1.41 2.12-4.24 1.06-5.3-1.06-1.06-3.89-.35-5.3 1.06-1.06 1.06-1.06 2.79 0 3.85z" />
-    <path d="M2 12c0 1.5 1 2.5 2.5 2.5 2 0 4.5-1.5 4.5-2.5s-2.5-2.5-4.5-2.5C3 9.5 2 10.5 2 12z" />
-    <path d="M4.5 6.5c-1.06 1.06-1.06 2.79 0 3.85 1.41 1.41 4.24 2.12 5.3 1.06 1.06-1.06.35-3.89-1.06-5.3-1.06-1.06-2.79-1.06-3.85 0z" />
-  </svg>
-);
-
 interface CoolingUnitControlProps {
   coolingConfig?: CoolingUnitConfig;
   sensorData?: SensorData;
@@ -97,10 +75,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   return (
     <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center space-x-3">
-          <SpinningFan className="w-6 h-6" />
-          <h2 className="text-xl font-bold">Cooling Unit</h2>
-        </div>
+        <h2 className="text-xl font-bold">Cooling Unit</h2>
         <div className="flex items-center space-x-2">
           <span className={`px-2 py-1 text-white text-xs font-bold rounded ${
             coolingConfig?.powerState ? 'bg-success' : 'bg-gray-600'
