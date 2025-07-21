@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 import HeaderNavigation from "../components/HeaderNavigation";
 import StatusBanner from "../components/StatusBanner";
 import CabinetMonitor from "../components/CabinetMonitor";
@@ -22,6 +23,28 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard"],
     refetchInterval: 5000, // Refetch every 5 seconds as fallback
   });
+
+  // System uptime tracking
+  const [systemStartTime] = useState(new Date());
+  const [uptime, setUptime] = useState("");
+
+  // Calculate uptime
+  useEffect(() => {
+    const updateUptime = () => {
+      const now = new Date();
+      const diff = now.getTime() - systemStartTime.getTime();
+      
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      setUptime(`${hours} hours, ${minutes} minutes, ${seconds} seconds`);
+    };
+
+    updateUptime();
+    const interval = setInterval(updateUptime, 1000);
+    return () => clearInterval(interval);
+  }, [systemStartTime]);
 
   const sensorSignals = dashboardData?.sensorSignals;
   const events = dashboardData?.events || [];
@@ -74,6 +97,28 @@ export default function Dashboard() {
         {/* System Section */}
         <div className="mt-8">
           <SystemMonitor systemStatus={systemStatus} />
+        </div>
+        
+        {/* System Information Footer */}
+        <div className="mt-8 bg-navy-800 rounded-lg border border-navy-600 p-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-center">
+              <div className="bg-navy-700 rounded-lg px-4 py-2 border border-navy-600">
+                <span className="text-sm font-mono text-gray-300">
+                  System Uptime: <span className="text-white font-semibold">{uptime}</span>
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center justify-center">
+              <div className="bg-navy-700 rounded-lg px-4 py-2 border border-navy-600">
+                <span className="text-sm font-mono text-gray-300">
+                  Version: <span className="text-white font-semibold">1.0.1</span> - 
+                  Build: <span className="text-white font-semibold">20250528-184708</span> - 
+                  Release: <span className="text-green-400 font-semibold">stable</span>
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

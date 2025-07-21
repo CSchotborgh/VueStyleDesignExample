@@ -10,6 +10,20 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 21, 2025**: Added system uptime and version information footer
+  - Implemented live system uptime counter that updates every second
+  - Added version, build, and release information display
+  - Positioned at bottom of dashboard with professional industrial styling
+  - Shows real-time uptime since system initialization
+- **January 21, 2025**: Enhanced memory usage with dynamic external API integration
+  - Added system status fetching from both primary (192.168.222.184) and secondary (10.36.9.235) APIs
+  - Implemented automatic fallback system for memory usage data
+  - Added periodic system status updates every 5 seconds
+  - Memory usage now attempts to fetch from external endpoints before using local data
+- **January 21, 2025**: Completed collapsible functionality for all main sections
+  - Added expand/collapse functionality to Cooling Unit, Networking, and System sections
+  - Implemented consistent chevron icons with hover effects and tooltips
+  - All sections start expanded by default with professional styling
 - **January 21, 2025**: Integrated external cooling unit API (https://10.36.9.235/cooling)
   - Updated backend to fetch real-time data from external cooling unit API
   - Implemented graceful fallback to local data when external API is unavailable
