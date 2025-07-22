@@ -135,10 +135,10 @@
   --info: hsl(217, 91%, 60%);
   
   /* Active text color */
-  --active-text: #31a14d;
+  --active-text: #3399ff;
   
   /* Live data color */
-  --live-data-text: #31a14d;
+  --live-data-text: #3399ff;
   
   /* Diagonal gradient variables for super dark mode */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
