@@ -569,16 +569,16 @@
   }
 
   .light th:hover {
-    background-color: hsl(210, 40%, 88%);
-    color: hsl(222, 84%, 5%);
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
   }
 
   .light tr:hover {
-    background-color: hsl(210, 40%, 96%);
+    background-color: hsl(222, 84%, 5%);
   }
 
   .light tr:hover td {
-    color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
   }
 
   /* Light theme table text visibility fixes */
