@@ -132,44 +132,408 @@
   --success: hsl(142, 76%, 50%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 70%);
+  
+  /* Diagonal gradient variables for super dark mode */
+  --super-dark-gradient-1: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 2%) 100%);
+  --super-dark-gradient-2: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 3%) 100%);
+  --super-dark-gradient-3: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 4%) 100%);
+  --super-dark-gradient-4: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 5%) 100%);
+  --super-dark-gradient-5: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 6%) 100%);
 }
 
-/* Super dark theme gradient background */
+/* Super dark theme diagonal gradients for all UI elements */
 .super-dark body {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 2%) 100%);
+  background: var(--super-dark-gradient-1);
   min-height: 100vh;
 }
 
 .super-dark .min-h-screen {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 2%) 100%);
+  background: var(--super-dark-gradient-1);
 }
 
-.super-dark .bg-navy-900 {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 2%) 100%);
+/* Background elements */
+.super-dark .bg-navy-900,
+.super-dark .bg-background {
+  background: var(--super-dark-gradient-1);
 }
 
-.super-dark .bg-navy-800 {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 3%) 100%);
+.super-dark .bg-navy-800,
+.super-dark .bg-card {
+  background: var(--super-dark-gradient-2);
 }
 
-.super-dark header {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 2%) 100%);
+.super-dark .bg-navy-700,
+.super-dark .bg-muted {
+  background: var(--super-dark-gradient-3);
 }
 
-.super-dark button {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 3%) 100%);
+.super-dark .bg-navy-600 {
+  background: var(--super-dark-gradient-4);
 }
 
-.super-dark .btn {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 3%) 100%);
-}
-
+/* Primary UI elements */
 .super-dark .bg-primary {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 4%) 100%);
+  background: var(--super-dark-gradient-4);
 }
 
 .super-dark .bg-secondary {
-  background: linear-gradient(135deg, #001027 0%, hsl(240, 100%, 3%) 100%);
+  background: var(--super-dark-gradient-3);
+}
+
+.super-dark .bg-accent {
+  background: var(--super-dark-gradient-2);
+}
+
+/* Interactive elements */
+.super-dark button,
+.super-dark .btn {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark input,
+.super-dark .bg-input {
+  background: var(--super-dark-gradient-5);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Headers and navigation */
+.super-dark header,
+.super-dark nav {
+  background: var(--super-dark-gradient-1);
+}
+
+/* Containers and cards */
+.super-dark .rounded-lg,
+.super-dark .rounded-md,
+.super-dark .rounded {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Dialogs and modals */
+.super-dark .fixed.z-50 {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Sidebars */
+.super-dark .sidebar,
+.super-dark [data-sidebar] {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Tables */
+.super-dark table,
+.super-dark thead,
+.super-dark tbody,
+.super-dark tr {
+  background: var(--super-dark-gradient-2);
+}
+
+.super-dark th,
+.super-dark td {
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Form elements */
+.super-dark select,
+.super-dark textarea {
+  background: var(--super-dark-gradient-5);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Status indicators and badges */
+.super-dark .bg-success {
+  background: linear-gradient(135deg, #001027 0%, hsl(142, 76%, 50%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-warning {
+  background: linear-gradient(135deg, #001027 0%, hsl(43, 96%, 56%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-info {
+  background: linear-gradient(135deg, #001027 0%, hsl(217, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-destructive {
+  background: linear-gradient(135deg, #001027 0%, hsl(0, 84%, 60%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Color variants */
+.super-dark .bg-green-500,
+.super-dark .bg-green-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(142, 76%, 50%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-red-500,
+.super-dark .bg-red-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(0, 84%, 60%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-yellow-500,
+.super-dark .bg-yellow-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(43, 96%, 56%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-blue-500,
+.super-dark .bg-blue-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(217, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-purple-500,
+.super-dark .bg-purple-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(280, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-orange-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(25, 96%, 56%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-indigo-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(240, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-pink-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(320, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-teal-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(170, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-cyan-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(190, 91%, 70%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-rose-500 {
+  background: linear-gradient(135deg, #001027 0%, hsl(350, 84%, 60%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-emerald-500,
+.super-dark .bg-emerald-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(160, 76%, 50%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-amber-500,
+.super-dark .bg-amber-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(45, 96%, 56%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-slate-500,
+.super-dark .bg-slate-100 {
+  background: linear-gradient(135deg, #001027 0%, hsl(215, 16%, 47%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-gray-100,
+.super-dark .bg-gray-600 {
+  background: linear-gradient(135deg, #001027 0%, hsl(220, 9%, 46%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Additional utility backgrounds */
+.super-dark .bg-blue-600 {
+  background: linear-gradient(135deg, #001027 0%, hsl(217, 91%, 60%) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-blue-500\/20 {
+  background: linear-gradient(135deg, #001027 0%, hsla(217, 91%, 70%, 0.2) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .bg-navy-800\/50 {
+  background: linear-gradient(135deg, #001027 0%, hsla(240, 100%, 3%, 0.5) 30%, hsl(240, 100%, 4%) 100%);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Override default borders to be thinner white pinstripes */
+.super-dark .border,
+.super-dark .border-l,
+.super-dark .border-r,
+.super-dark .border-t,
+.super-dark .border-b,
+.super-dark .border-x,
+.super-dark .border-y {
+  border-width: 1px;
+  border-color: hsl(0, 0%, 100%);
+}
+
+/* Make sure all rounded elements get gradient backgrounds */
+.super-dark [class*="rounded"] {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Specific overrides for dashboard elements */
+.super-dark .bg-black {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Apply gradients to any element with background classes */
+.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]) {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Container and layout elements */
+.super-dark .container,
+.super-dark .grid,
+.super-dark .flex,
+.super-dark .space-y-4 > *,
+.super-dark .space-x-4 > * {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Override for specific elements that shouldn't have backgrounds */
+.super-dark .space-y-4,
+.super-dark .space-x-4,
+.super-dark .grid,
+.super-dark .flex:not([class*="bg-"]),
+.super-dark .container:not([class*="bg-"]) {
+  background: none !important;
+  border: none !important;
+}
+
+/* Specific dashboard component styling */
+.super-dark .cabinet-monitor,
+.super-dark .cooling-unit,
+.super-dark .network-monitor,
+.super-dark .system-monitor {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Hover states for interactive elements */
+.super-dark button:hover,
+.super-dark .btn:hover {
+  background: var(--super-dark-gradient-3);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark input:focus,
+.super-dark select:focus,
+.super-dark textarea:focus {
+  background: var(--super-dark-gradient-4);
+  border: 1px solid hsl(0, 0%, 100%);
+  outline: none;
+  box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.3);
+}
+
+/* Table row hover states */
+.super-dark tr:hover {
+  background: var(--super-dark-gradient-3) !important;
+}
+
+/* Status pill and badge hover states */
+.super-dark .bg-success:hover {
+  background: linear-gradient(135deg, #001027 0%, hsl(142, 76%, 60%) 30%, hsl(240, 100%, 5%) 100%);
+}
+
+.super-dark .bg-warning:hover {
+  background: linear-gradient(135deg, #001027 0%, hsl(43, 96%, 66%) 30%, hsl(240, 100%, 5%) 100%);
+}
+
+.super-dark .bg-info:hover {
+  background: linear-gradient(135deg, #001027 0%, hsl(217, 91%, 80%) 30%, hsl(240, 100%, 5%) 100%);
+}
+
+/* Card variants */
+.super-dark .card-header {
+  background: var(--super-dark-gradient-1);
+  border-bottom: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .card-content {
+  background: var(--super-dark-gradient-2);
+}
+
+.super-dark .card-footer {
+  background: var(--super-dark-gradient-3);
+  border-top: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Progress and loading elements */
+.super-dark .progress {
+  background: var(--super-dark-gradient-3);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .progress-bar {
+  background: linear-gradient(135deg, #001027 0%, hsl(142, 76%, 50%) 50%, hsl(240, 100%, 4%) 100%);
+}
+
+/* Tooltip and dropdown styling */
+.super-dark .tooltip,
+.super-dark .dropdown-menu {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* Alert and notification styling */
+.super-dark .alert {
+  background: var(--super-dark-gradient-2);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .notification {
+  background: var(--super-dark-gradient-3);
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Navigation specific styling */
+.super-dark .navbar,
+.super-dark .nav {
+  background: var(--super-dark-gradient-1);
+  border-bottom: 1px solid hsl(0, 0%, 100%);
+}
+
+.super-dark .nav-item {
+  border: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Footer styling */
+.super-dark footer {
+  background: var(--super-dark-gradient-1);
+  border-top: 1px solid hsl(0, 0%, 100%);
+}
+
+/* Ensure text remains visible on all gradient backgrounds */
+.super-dark * {
+  color: hsl(0, 0%, 100%);
+}
+
+.super-dark .text-muted,
+.super-dark .text-gray-300,
+.super-dark .text-gray-400 {
+  color: hsl(0, 0%, 85%);
+}
+
+.super-dark .text-xs,
+.super-dark .text-sm {
+  color: hsl(0, 0%, 90%);
 }
 
 @layer base {
