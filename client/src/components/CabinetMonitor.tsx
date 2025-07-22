@@ -160,7 +160,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
           {events.map((event) => (
             <div 
               key={event.id} 
-              className="grid grid-cols-6 gap-4 p-3 border-b border-navy-600 last:border-b-0 text-sm hover:bg-navy-600 transition-colors"
+              className="grid grid-cols-6 gap-4 p-3 border-b border-navy-600 last:border-b-0 text-sm transition-colors"
             >
               <div className="text-gray-300">{formatTimestamp(event.timestamp)}</div>
               <div className="text-white">{event.requester}</div>
