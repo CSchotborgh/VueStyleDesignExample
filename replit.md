@@ -18,6 +18,9 @@ Preferred communication style: Simple, everyday language.
   - Hybrid approach uses dark mode's proven text styling (hsl values) with super dark gradient backgrounds
   - Uses CSS variables --active-text: #339966 and --live-data-text: #ffffff for consistent theming
   - Maintains white 1px pinstripe borders throughout all UI elements
+  - Implemented comprehensive hover states for all UI elements using authentic super dark mode gradients #060511 and #0c0826
+  - All interactive elements (cards, buttons, inputs, status pills) provide smooth visual feedback with proper gradient consistency
+  - Events log table headers updated to maintain gradient theme coherence with super dark mode color palette
 - **January 22, 2025**: Implemented three-theme system with day/night/super-dark modes
   - Created ThemeProvider context with localStorage persistence for Light/Dark/Super Dark themes
   - Added ThemeToggle component with sun/moon/circle icons cycling through all three themes
