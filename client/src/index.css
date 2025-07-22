@@ -566,6 +566,16 @@
     color: hsl(222, 84%, 5%);
   }
 
+  /* Light theme bg-info override to maintain white text */
+  .light .bg-info {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-info.text-white {
+    color: hsl(0, 0%, 100%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);
