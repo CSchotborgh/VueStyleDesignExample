@@ -126,7 +126,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
             EVENTS LOG
           </h3>
           <div className="flex items-center space-x-4 text-sm text-gray-400">
-            <span>Log Entries: {eventsCount}</span>
+            <span className="outline-none">Log Entries: {eventsCount}</span>
             <div className="flex space-x-2">
               <Button 
                 size="sm" 
