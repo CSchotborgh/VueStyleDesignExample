@@ -774,14 +774,16 @@
 .super-dark tr:hover {
   background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
   border-left: 2px solid #339966;
-  transition: background 0.2s ease-in-out;
+  padding-left: calc(0.75rem - 2px); /* Compensate for border width */
+  transition: all 0.2s ease-in-out;
 }
 
 /* Events log table body rows hover - subtle lightening effect */
 .super-dark tbody tr:hover {
   background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
   border-left: 2px solid #339966;
-  transition: background 0.2s ease-in-out;
+  padding-left: calc(0.75rem - 2px); /* Compensate for border width */
+  transition: all 0.2s ease-in-out;
 }
 
 /* Events log table data cells hover brightening */
@@ -794,13 +796,15 @@
 html.light .grid.grid-cols-6:hover {
   background: rgba(0, 0, 0, 0.03) !important;
   border-left: 2px solid #333333;
-  transition: background 0.2s ease-in-out;
+  padding-left: calc(0.75rem - 2px); /* Compensate for border width */
+  transition: all 0.2s ease-in-out;
 }
 
 html.light tbody tr:hover {
   background: rgba(0, 0, 0, 0.03) !important;
   border-left: 2px solid #333333;
-  transition: background 0.2s ease-in-out;
+  padding-left: calc(0.75rem - 2px); /* Compensate for border width */
+  transition: all 0.2s ease-in-out;
 }
 
 html.light td:hover {
