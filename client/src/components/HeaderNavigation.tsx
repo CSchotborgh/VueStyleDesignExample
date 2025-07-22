@@ -3,10 +3,12 @@ import { useLocation } from "wouter";
 import { Lock } from "lucide-react";
 import LoginModal from "./LoginModal";
 import { ThemeToggle } from "./ThemeToggle";
+import { useTheme } from "./ThemeProvider";
 
 export default function HeaderNavigation() {
   const [location, setLocation] = useLocation();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const { theme } = useTheme();
 
   const navigationItems = [
     { key: "home", label: "Home", href: "/" },
@@ -27,7 +29,7 @@ export default function HeaderNavigation() {
 
   return (
     <>
-      <header className="bg-navy-800 border-b border-navy-600 light:border-b-0 super-dark:border-b-0">
+      <header className={`bg-navy-800 ${theme === 'dark' ? 'border-b border-navy-600' : ''}`}>
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">

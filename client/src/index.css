@@ -822,8 +822,8 @@
 }
 
 /* Remove header borders in light and super-dark themes */
-.light header,
-.super-dark header {
+html.light header,
+html.super-dark header {
   border-bottom: none !important;
 }
 
