@@ -25,6 +25,7 @@ Preferred communication style: Simple, everyday language.
   - Fixed table header hover states and text visibility for better readability in light theme
   - Enhanced super dark mode with pure white text, buttons, and border lines on deep black background
   - Added diagonal gradient background to super dark mode from #001027 (top-right) to deep black (bottom-left)
+  - Extended gradient styling to header and card backgrounds in super dark mode
   - Theme cycling: Light → Dark → Super Dark → Light for easy access to all options
   - Configured Tailwind CSS with full dark mode class support for all theme variants
   - All themes maintain consistent UI functionality while providing distinct visual experiences
