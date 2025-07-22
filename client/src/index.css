@@ -685,7 +685,7 @@
 /* Events log table header styling in super dark mode */
 .super-dark .bg-navy-600,
 .super-dark [class*="bg-navy-600"] {
-  background: #333366 !important;
+  background: linear-gradient(135deg, #000000 0%, #333366 50%, #000033 100%) !important;
   border: 1px solid #ffffff !important;
 }
 
