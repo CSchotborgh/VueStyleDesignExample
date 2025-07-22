@@ -8,13 +8,13 @@ export function ThemeToggle() {
   const getIcon = () => {
     switch (theme) {
       case "light":
-        return <Sun className="h-5 w-5 text-yellow-500 hover:text-yellow-400 transition-colors" />;
+        return <Sun className="h-4 w-4 text-yellow-500 hover:text-yellow-400 transition-colors stroke-1" />;
       case "dark":
-        return <Moon className="h-5 w-5 text-blue-400 hover:text-blue-300 transition-colors" />;
+        return <Moon className="h-4 w-4 text-blue-400 hover:text-blue-300 transition-colors stroke-1" />;
       case "super-dark":
-        return <Circle className="h-5 w-5 text-gray-900 hover:text-gray-800 transition-colors fill-current" />;
+        return <Circle className="h-4 w-4 text-purple-400 hover:text-purple-300 transition-colors stroke-1" />;
       default:
-        return <Moon className="h-5 w-5 text-blue-400 hover:text-blue-300 transition-colors" />;
+        return <Moon className="h-4 w-4 text-blue-400 hover:text-blue-300 transition-colors stroke-1" />;
     }
   };
 
@@ -36,7 +36,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleTheme}
-      className="w-10 h-10 rounded-full bg-gray-600/40 hover:bg-gray-500/60 transition-all"
+      className="w-8 h-8 rounded-full bg-gray-600/40 hover:bg-gray-500/60 transition-all"
       title={getTitle()}
     >
       {getIcon()}
