@@ -863,6 +863,28 @@ html.super-dark nav button:hover {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
 }
 
+/* Status banner date/time button hover states */
+.bg-navy-700 button:hover,
+header button:hover {
+  border: 1px solid #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+/* Light theme status banner button hover */
+html.light .bg-navy-700 button:hover,
+html.light header button:hover {
+  border: 1px solid #000000 !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Super dark theme status banner button hover */
+html.super-dark .bg-navy-700 button:hover,
+html.super-dark header button:hover {
+  border: 1px solid #ffffff !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
