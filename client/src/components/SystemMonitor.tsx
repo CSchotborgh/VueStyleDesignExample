@@ -120,7 +120,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 rounded-full h-2">
+            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${getProgressBarColor(Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100))}`}
                 style={{ 
@@ -144,7 +144,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 rounded-full h-2">
+            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${getProgressBarColor(Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100))}`}
                 style={{ width: `${Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100)}%` }}
