@@ -125,23 +125,26 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
           <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">
             EVENTS LOG
           </h3>
-          <div className="flex space-x-2">
-            <Button 
-              size="sm" 
-              onClick={downloadAsText}
-              className="bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
-            >
-              <Download className="w-3 h-3 mr-1" />
-              TXT
-            </Button>
-            <Button 
-              size="sm" 
-              onClick={downloadAsCSV}
-              className="bg-success text-white px-3 py-1 rounded text-xs font-medium hover:bg-green-600 transition-colors"
-            >
-              <Download className="w-3 h-3 mr-1" />
-              CSV
-            </Button>
+          <div className="flex items-center space-x-4 text-sm text-gray-400">
+            <span>Log Entries: {eventsCount}</span>
+            <div className="flex space-x-2">
+              <Button 
+                size="sm" 
+                onClick={downloadAsText}
+                className="bg-info text-white px-3 py-1 rounded text-xs font-medium hover:bg-blue-600 transition-colors"
+              >
+                <Download className="w-3 h-3 mr-1" />
+                TXT
+              </Button>
+              <Button 
+                size="sm" 
+                onClick={downloadAsCSV}
+                className="bg-success text-white px-3 py-1 rounded text-xs font-medium hover:bg-green-600 transition-colors"
+              >
+                <Download className="w-3 h-3 mr-1" />
+                CSV
+              </Button>
+            </div>
           </div>
         </div>
         
