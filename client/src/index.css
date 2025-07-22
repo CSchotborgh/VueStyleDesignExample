@@ -879,32 +879,20 @@ button:focus {
   transform: none !important;
 }
 
-/* Specific override for time toggle button - all themes */
+/* Specific override for time toggle button - prevent movement in dark themes */
 .time-toggle-button,
 button[title*="hour format"] {
   transform: none !important;
   transition: color 0.2s ease-in-out !important;
-  border: none !important;
-  background: transparent !important;
 }
 
-/* Time toggle button theme-specific hover states */
-html.light button[title*="hour format"]:hover {
-  background: transparent !important;
-  border: none !important;
-  transform: none !important;
-}
-
-html.dark button[title*="hour format"]:hover {
-  background: transparent !important;
-  border: none !important;
-  transform: none !important;
-}
-
+/* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
+html.dark button[title*="hour format"]:hover,
 html.super-dark button[title*="hour format"]:hover {
   background: transparent !important;
   border: none !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 
 nav button:focus,
