@@ -10,23 +10,6 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 22, 2025**: Fixed progress bar visibility issues across all themes with solid color implementation
-  - Resolved light mode progress bar invisibility by updating background containers with theme-aware styling
-  - Fixed super dark mode gradient overlays covering progress bars by excluding h-2 class elements from CSS gradient rules
-  - Implemented inline styling approach with theme-aware hex colors for maximum compatibility
-  - Progress bars now display as solid colors: green (#16a34a light, #4ade80 dark/super-dark) for healthy usage
-  - Added comprehensive CSS exclusions (:not(.h-2)) to prevent gradient interference at all rule levels
-  - All three themes now show properly contrasted, visible progress bars for memory and storage usage
-- **January 22, 2025**: Eliminated ALL transitional movement in super dark mode hover states by removing transforms, transitions, and dimensional changes
-  - Added comprehensive CSS overrides to ensure static box elements with no hover animations or movements
-  - Applied transform: none, transition: none, translate: none, scale: none, animation: none to all elements
-  - Covers normal, hover, active, and focus states with !important declarations for forced override
-  - Complete elimination of any dimensional changes or movements in super dark mode interface
-- **January 22, 2025**: Enhanced super dark mode with 2px thick white pinstripe borders for all box elements
-  - Updated all UI components to use 2px border thickness instead of 1px for more prominent visual definition
-  - Applied to buttons, inputs, cards, modals, tables, status indicators, navigation, and all container elements
-  - Maintains diagonal gradient backgrounds while providing stronger structural definition
-  - Creates more industrial, defined appearance with enhanced visual hierarchy
 - **January 22, 2025**: Enhanced super dark mode with dual-color system and hybrid theming
   - Combined dark mode text colors with super dark mode gradient backgrounds for optimal readability
   - Dual color system: Green #339966 for active states, White #ffffff for live data elements
