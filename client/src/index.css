@@ -827,6 +827,21 @@ html.super-dark header {
   border-bottom: none !important;
 }
 
+/* Remove all borders and outlines from navigation buttons */
+nav button {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+nav button:focus,
+nav button:active,
+nav button:hover {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
