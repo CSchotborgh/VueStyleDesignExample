@@ -76,12 +76,12 @@
   --background: hsl(210, 40%, 98%);
   --foreground: hsl(222, 84%, 5%);
   --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215, 16%, 47%);
+  --muted-foreground: hsl(215, 16%, 30%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(222, 84%, 5%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(222, 84%, 5%);
-  --border: hsl(214, 32%, 91%);
+  --border: hsl(214, 32%, 75%);
   --input: hsl(214, 32%, 91%);
   --primary: hsl(217, 91%, 60%);
   --primary-foreground: hsl(0, 0%, 98%);
@@ -97,7 +97,7 @@
   --navy-900: hsl(210, 40%, 98%);
   --navy-800: hsl(0, 0%, 100%);
   --navy-700: hsl(210, 40%, 96%);
-  --navy-600: hsl(214, 32%, 91%);
+  --navy-600: hsl(214, 32%, 75%);
   --success: hsl(142, 76%, 36%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
@@ -188,6 +188,28 @@
 
   .border-theme {
     border-color: var(--border);
+  }
+
+  /* Light theme specific overrides */
+  .light .text-white {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-gray-300 {
+    color: hsl(215, 16%, 30%);
+  }
+
+  .light .text-gray-400 {
+    color: hsl(215, 16%, 47%);
+  }
+
+  .light .bg-navy-800 {
+    background-color: hsl(0, 0%, 100%);
+    border-color: hsl(214, 32%, 75%);
+  }
+
+  .light .bg-navy-700 {
+    background-color: hsl(210, 40%, 96%);
   }
 
   /* Super dark theme specific overrides */

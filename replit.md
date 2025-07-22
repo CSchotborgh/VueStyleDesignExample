@@ -13,9 +13,10 @@ Preferred communication style: Simple, everyday language.
 - **January 22, 2025**: Implemented three-theme system with day/night/super-dark modes
   - Created ThemeProvider context with localStorage persistence for Light/Dark/Super Dark themes
   - Added ThemeToggle component with sun/moon/circle icons cycling through all three themes
-  - Light theme: Clean simplified interface with white/light gray backgrounds and dark text
+  - Light theme: Clean simplified interface with white/light gray backgrounds and contrasting black text
   - Dark theme: Existing navy industrial color scheme for professional monitoring
   - Super Dark theme: Deep black interface with white buttons and borders for maximum contrast
+  - Enhanced light theme with proper black text contrast and visible gray borders/pinstripes
   - Enhanced super dark mode with pure white text, buttons, and border lines on deep black background
   - Theme cycling: Light → Dark → Super Dark → Light for easy access to all options
   - Configured Tailwind CSS with full dark mode class support for all theme variants
