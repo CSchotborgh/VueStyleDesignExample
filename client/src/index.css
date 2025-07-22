@@ -439,11 +439,15 @@
   border: 2px solid hsl(0, 0%, 100%);
 }
 
-/* Hover states for interactive elements */
+/* Hover states for interactive elements - no transitions or movement */
 .super-dark button:hover,
 .super-dark .btn:hover {
   background: var(--super-dark-gradient-3);
   border: 2px solid hsl(0, 0%, 100%);
+  transform: none;
+  transition: none;
+  translate: none;
+  scale: none;
 }
 
 .super-dark input:focus,
@@ -455,22 +459,38 @@
   box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.3);
 }
 
-/* Table row hover states */
+/* Table row hover states - no transitions or movement */
 .super-dark tr:hover {
   background: var(--super-dark-gradient-3) !important;
+  transform: none;
+  transition: none;
+  translate: none;
+  scale: none;
 }
 
-/* Status pill and badge hover states */
+/* Status pill and badge hover states - no transitions or movement */
 .super-dark .bg-success:hover {
   background: linear-gradient(135deg, #000000 0%, hsl(142, 76%, 60%) 30%, #000033 100%);
+  transform: none;
+  transition: none;
+  translate: none;
+  scale: none;
 }
 
 .super-dark .bg-warning:hover {
   background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 66%) 30%, #000033 100%);
+  transform: none;
+  transition: none;
+  translate: none;
+  scale: none;
 }
 
 .super-dark .bg-info:hover {
   background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 80%) 30%, #000033 100%);
+  transform: none;
+  transition: none;
+  translate: none;
+  scale: none;
 }
 
 /* Card variants */
@@ -532,6 +552,39 @@
 .super-dark footer {
   background: var(--super-dark-gradient-1);
   border-top: 2px solid hsl(0, 0%, 100%);
+}
+
+/* Global override: Disable ALL transitions and movements for box elements in super dark mode */
+.super-dark * {
+  transform: none !important;
+  transition: none !important;
+  translate: none !important;
+  scale: none !important;
+  animation: none !important;
+}
+
+.super-dark *:hover {
+  transform: none !important;
+  transition: none !important;
+  translate: none !important;
+  scale: none !important;
+  animation: none !important;
+}
+
+.super-dark *:active {
+  transform: none !important;
+  transition: none !important;
+  translate: none !important;
+  scale: none !important;
+  animation: none !important;
+}
+
+.super-dark *:focus {
+  transform: none !important;
+  transition: none !important;
+  translate: none !important;
+  scale: none !important;
+  animation: none !important;
 }
 
 /* Use theme-aware text colors for better readability */
