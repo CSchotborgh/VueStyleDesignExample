@@ -687,6 +687,13 @@
 .super-dark [class*="bg-navy-600"] {
   background: linear-gradient(135deg, #000000 0%, #333366 50%, #000033 100%) !important;
   border: 1px solid #ffffff !important;
+  transition: background 0.2s ease-in-out;
+}
+
+.super-dark .bg-navy-600:hover,
+.super-dark [class*="bg-navy-600"]:hover {
+  background: linear-gradient(135deg, #111111 0%, #444477 50%, #001144 100%) !important;
+  border: 1px solid #ffffff !important;
 }
 
 /* Dynamic realtime numbers and data values */
