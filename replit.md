@@ -15,7 +15,8 @@ Preferred communication style: Simple, everyday language.
   - Added ThemeToggle component with sun/moon/circle icons cycling through all three themes
   - Light theme: Clean simplified interface with white/light gray backgrounds and dark text
   - Dark theme: Existing navy industrial color scheme for professional monitoring
-  - Super Dark theme: Deep black interface matching attached device image (hsl(240, 100%, 2%))
+  - Super Dark theme: Deep black interface with white buttons and borders for maximum contrast
+  - Enhanced super dark mode with pure white text, buttons, and border lines on deep black background
   - Theme cycling: Light → Dark → Super Dark → Light for easy access to all options
   - Configured Tailwind CSS with full dark mode class support for all theme variants
   - All themes maintain consistent UI functionality while providing distinct visual experiences

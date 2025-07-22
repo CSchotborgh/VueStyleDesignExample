@@ -105,33 +105,33 @@
 
 .super-dark {
   --background: hsl(240, 100%, 2%);
-  --foreground: hsl(0, 0%, 98%);
+  --foreground: hsl(0, 0%, 100%);
   --muted: hsl(240, 100%, 4%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
+  --muted-foreground: hsl(0, 0%, 85%);
   --popover: hsl(240, 100%, 2%);
-  --popover-foreground: hsl(0, 0%, 98%);
+  --popover-foreground: hsl(0, 0%, 100%);
   --card: hsl(240, 100%, 3%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 100%, 6%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 100%);
   --input: hsl(240, 100%, 6%);
-  --primary: hsl(142, 76%, 36%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(240, 100%, 4%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 100%, 4%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
+  --primary: hsl(0, 0%, 100%);
+  --primary-foreground: hsl(240, 100%, 2%);
+  --secondary: hsl(0, 0%, 95%);
+  --secondary-foreground: hsl(240, 100%, 2%);
+  --accent: hsl(0, 0%, 90%);
+  --accent-foreground: hsl(240, 100%, 2%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(0, 0%, 100%);
   
   /* Super dark theme custom colors */
   --navy-900: hsl(240, 100%, 2%);
   --navy-800: hsl(240, 100%, 3%);
   --navy-700: hsl(240, 100%, 4%);
-  --navy-600: hsl(240, 100%, 8%);
-  --success: hsl(142, 76%, 36%);
+  --navy-600: hsl(0, 0%, 100%);
+  --success: hsl(142, 76%, 50%);
   --warning: hsl(43, 96%, 56%);
-  --info: hsl(217, 91%, 60%);
+  --info: hsl(217, 91%, 70%);
 }
 
 @layer base {
@@ -188,6 +188,27 @@
 
   .border-theme {
     border-color: var(--border);
+  }
+
+  /* Super dark theme specific overrides */
+  .super-dark .bg-navy-600 {
+    background-color: var(--navy-600);
+  }
+
+  .super-dark .border-navy-600 {
+    border-color: var(--navy-600);
+  }
+
+  .super-dark .text-white {
+    color: hsl(0, 0%, 100%);
+  }
+
+  .super-dark .text-gray-300 {
+    color: hsl(0, 0%, 90%);
+  }
+
+  .super-dark .text-gray-400 {
+    color: hsl(0, 0%, 80%);
   }
   
   .text-success {
