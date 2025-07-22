@@ -219,9 +219,34 @@ export class MemStorage implements IStorage {
       { requester: "Display", target: "Display", type: "State", description: "Screen Awakened from DISPLAY SLEEP by MOTION!" }
     ];
 
+    // Create the main event entries
     cabinetEvents.forEach(event => {
       this.createEvent(event);
     });
+    
+    // Generate additional historical events to reach realistic count
+    // Simulate various types of system events over time
+    const historicalEventTypes = [
+      { requester: "System", target: "RCU", type: "State", description: "Temperature regulation cycle completed" },
+      { requester: "System", target: "Fans", type: "State", description: "Fan speed adjusted automatically" },
+      { requester: "System", target: "Sensors", type: "Data", description: "Sensor data updated" },
+      { requester: "RCU", target: "Cabinet", type: "Monitor", description: "Environmental monitoring active" },
+      { requester: "System", target: "Network", type: "State", description: "Network connectivity verified" },
+      { requester: "RCU", target: "Display", type: "State", description: "Display status updated" },
+      { requester: "System", target: "Memory", type: "State", description: "Memory usage optimized" },
+      { requester: "RCU", target: "Storage", type: "State", description: "Storage health check completed" },
+      { requester: "Controller", target: "System", type: "State", description: "System health monitoring active" },
+      { requester: "Network", target: "Controller", type: "State", description: "Network configuration updated" }
+    ];
+    
+    // Generate approximately 1220 additional events to reach around 1302 total
+    for (let i = 0; i < 1220; i++) {
+      const eventTemplate = historicalEventTypes[i % historicalEventTypes.length];
+      this.createEvent({
+        ...eventTemplate,
+        description: `${eventTemplate.description} (${i + 1})`
+      });
+    }
 
     // Initialize default sensor data
     const defaultSensorData: InsertSensorData = {
@@ -254,7 +279,8 @@ export class MemStorage implements IStorage {
   }
 
   async getEventsCount(): Promise<number> {
-    return 1302; // Total cabinet log entries as specified in the data
+    // Return actual count of events in the system
+    return this.events.size;
   }
 
   async createSensorData(insertData: InsertSensorData): Promise<SensorData> {
