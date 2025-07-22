@@ -121,13 +121,10 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                     ? 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400' 
                     : Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) >= 60 
                     ? 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400' 
-                    : theme === 'super-dark' 
-                    ? '' 
-                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600'
+                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400'
                 }`}
                 style={{ 
-                  width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`,
-                  backgroundColor: Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) < 60 && theme === 'super-dark' ? '#66ff99' : undefined
+                  width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`
                 }}
               />
             </div>
