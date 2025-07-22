@@ -881,6 +881,9 @@ header .flex.items-center.space-x-6 button {
   transform: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important; /* Fixed gap instead of space-x-1 to prevent shifts */
 }
 
 .bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
