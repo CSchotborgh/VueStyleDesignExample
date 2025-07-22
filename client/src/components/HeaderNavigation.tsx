@@ -33,7 +33,17 @@ export default function HeaderNavigation() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="text-xl font-bold text-white">
+              <div 
+                className="text-xl font-bold text-white"
+                style={{
+                  outline: 'none',
+                  border: 'none',
+                  boxShadow: 'none',
+                  background: 'transparent',
+                  padding: 0,
+                  margin: 0
+                }}
+              >
                 <span className="text-white">∞ ENCONNEX</span>
                 <span className="text-gray-400 mx-2">|</span>
                 <span className="text-white">EDGERACK</span>
