@@ -685,14 +685,14 @@
 /* Events log table header styling in super dark mode */
 .super-dark .bg-navy-600,
 .super-dark [class*="bg-navy-600"] {
-  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transition: background 0.2s ease-in-out;
 }
 
 .super-dark .bg-navy-600:hover,
 .super-dark [class*="bg-navy-600"]:hover {
-  background: linear-gradient(135deg, #060511 0%, #444477 50%, #0c0826 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
   border: 1px solid #ffffff !important;
 }
 
