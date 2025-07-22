@@ -533,6 +533,39 @@
     border: 1px solid hsl(222, 84%, 5%);
   }
 
+  /* Light theme supply air indicator fix */
+  .light .bg-blue-500 {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light .bg-blue-500:hover {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  /* Light theme specific overrides for status indicators */
+  .light .bg-cyan-500 {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light .bg-rose-500 {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light .text-cyan-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-rose-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);
