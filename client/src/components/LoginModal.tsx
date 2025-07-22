@@ -71,7 +71,12 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-25 flex items-center justify-center z-50">
+    <div 
+      className="fixed inset-0 flex items-center justify-center z-50"
+      style={{
+        backgroundColor: 'rgba(0, 0, 0, 0.25)'
+      }}
+    >
       <div className="bg-navy-800 rounded-lg border border-navy-600 p-6 w-full max-w-md mx-4">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
