@@ -790,12 +790,12 @@
 
 /* Super dark theme Events Log grid-based table hover states */
 html.super-dark .grid.grid-cols-6:hover {
-  background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
+  background: rgba(128, 128, 128, 0.15) !important;
   transition: background 0.2s ease-in-out;
 }
 
 html.super-dark tbody tr:hover {
-  background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
+  background: rgba(128, 128, 128, 0.15) !important;
   transition: background 0.2s ease-in-out;
 }
 
