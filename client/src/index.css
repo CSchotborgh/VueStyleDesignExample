@@ -829,7 +829,7 @@ html.super-dark header {
 
 /* Remove all borders and outlines from navigation buttons */
 nav button {
-  border: none !important;
+  border: 1px solid transparent !important; /* Transparent border to maintain consistent dimensions */
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -880,10 +880,13 @@ header nav.flex button,
 header .flex.items-center.space-x-6 button {
   transform: none !important;
   box-shadow: none !important;
+  border: 1px solid transparent !important; /* Consistent transparent border */
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   display: flex !important;
   align-items: center !important;
   gap: 0.25rem !important; /* Fixed gap instead of space-x-1 to prevent shifts */
+  padding: 6px 12px !important; /* Ensure consistent padding */
+  border-radius: 4px !important;
 }
 
 .bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
