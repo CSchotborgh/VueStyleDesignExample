@@ -27,7 +27,7 @@ export default function HeaderNavigation() {
 
   return (
     <>
-      <header className="bg-navy-800 border-b border-navy-600">
+      <header className="bg-navy-800 border-b border-navy-600 light:border-b-0 super-dark:border-b-0">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">

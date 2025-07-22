@@ -821,6 +821,12 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
 }
 
+/* Remove header borders in light and super-dark themes */
+.light header,
+.super-dark header {
+  border-bottom: none !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
