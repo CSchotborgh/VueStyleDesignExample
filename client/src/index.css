@@ -210,10 +210,10 @@
   background: var(--super-dark-gradient-1);
 }
 
-/* Containers and cards */
+/* Containers and cards - exclude progress bars */
 .super-dark .rounded-lg,
 .super-dark .rounded-md,
-.super-dark .rounded {
+.super-dark .rounded:not(.h-2) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
