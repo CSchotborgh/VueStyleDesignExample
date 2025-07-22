@@ -104,34 +104,35 @@
 }
 
 .super-dark {
-  --background: hsl(240, 100%, 2%);
-  --foreground: hsl(0, 0%, 100%);
-  --muted: hsl(240, 100%, 4%);
-  --muted-foreground: hsl(0, 0%, 85%);
-  --popover: hsl(240, 100%, 2%);
-  --popover-foreground: hsl(0, 0%, 100%);
-  --card: hsl(240, 100%, 3%);
-  --card-foreground: hsl(0, 0%, 100%);
-  --border: hsl(0, 0%, 100%);
-  --input: hsl(240, 100%, 6%);
-  --primary: hsl(0, 0%, 100%);
-  --primary-foreground: hsl(240, 100%, 2%);
-  --secondary: hsl(0, 0%, 95%);
-  --secondary-foreground: hsl(240, 100%, 2%);
-  --accent: hsl(0, 0%, 90%);
-  --accent-foreground: hsl(240, 100%, 2%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(0, 0%, 100%);
-  --ring: hsl(0, 0%, 100%);
+  /* Use dark mode text colors for better readability */
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(142, 76%, 36%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
   
-  /* Super dark theme custom colors */
-  --navy-900: hsl(240, 100%, 2%);
-  --navy-800: hsl(240, 100%, 3%);
-  --navy-700: hsl(240, 100%, 4%);
-  --navy-600: hsl(0, 0%, 100%);
-  --success: hsl(142, 76%, 50%);
+  /* Super dark theme custom colors using dark mode values */
+  --navy-900: hsl(230, 35%, 7%);
+  --navy-800: hsl(230, 25%, 15%);
+  --navy-700: hsl(230, 20%, 20%);
+  --navy-600: hsl(230, 15%, 35%);
+  --success: hsl(142, 76%, 36%);
   --warning: hsl(43, 96%, 56%);
-  --info: hsl(217, 91%, 70%);
+  --info: hsl(217, 91%, 60%);
   
   /* Active text color */
   --active-text: #339966;
@@ -526,20 +527,16 @@
   border-top: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Ensure text remains visible on all gradient backgrounds */
-.super-dark * {
-  color: hsl(0, 0%, 100%);
-}
-
+/* Use theme-aware text colors for better readability */
 .super-dark .text-muted,
 .super-dark .text-gray-300,
 .super-dark .text-gray-400 {
-  color: hsl(0, 0%, 85%);
+  color: var(--muted-foreground);
 }
 
 .super-dark .text-xs,
 .super-dark .text-sm {
-  color: hsl(0, 0%, 90%);
+  color: var(--foreground);
 }
 
 /* Active text styling in super dark mode */
