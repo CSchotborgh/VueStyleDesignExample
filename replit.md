@@ -17,6 +17,11 @@ Preferred communication style: Simple, everyday language.
   - Progress bars now display as solid colors: green (#16a34a light, #4ade80 dark/super-dark) for healthy usage
   - Added comprehensive CSS exclusions (:not(.h-2)) to prevent gradient interference at all rule levels
   - All three themes now show properly contrasted, visible progress bars for memory and storage usage
+- **January 22, 2025**: Enhanced super dark mode with 2px thick white pinstripe borders for all box elements
+  - Updated all UI components to use 2px border thickness instead of 1px for more prominent visual definition
+  - Applied to buttons, inputs, cards, modals, tables, status indicators, navigation, and all container elements
+  - Maintains diagonal gradient backgrounds while providing stronger structural definition
+  - Creates more industrial, defined appearance with enhanced visual hierarchy
 - **January 22, 2025**: Enhanced super dark mode with dual-color system and hybrid theming
   - Combined dark mode text colors with super dark mode gradient backgrounds for optimal readability
   - Dual color system: Green #339966 for active states, White #ffffff for live data elements
