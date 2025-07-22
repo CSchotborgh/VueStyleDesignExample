@@ -54,7 +54,7 @@ export default function HeaderNavigation() {
               {navigationItems.map((item) => (
                 <button
                   key={item.key}
-                  className={`text-sm transition-colors flex items-center space-x-1 border-0 outline-0 focus:outline-none focus:ring-0 bg-transparent ${
+                  className={`text-sm transition-colors flex items-center space-x-1 border border-transparent outline-0 focus:outline-none focus:ring-0 bg-transparent ${
                     location === item.href
                       ? "text-success"
                       : "text-white hover:text-success"

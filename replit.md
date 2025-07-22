@@ -10,7 +10,10 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 22, 2025**: Enhanced super dark mode with dual-color system and hybrid theming
+- **January 22, 2025**: Fixed navigation button layout shift and enhanced super dark mode with dual-color system and hybrid theming
+  - Fixed padding issue that caused body movement when hovering over navigation buttons
+  - Added transparent borders to navigation buttons by default to prevent layout shift during hover
+  - Removed border lines from header navigation button hover states in super dark mode for clean borderless effect
   - Combined dark mode text colors with super dark mode gradient backgrounds for optimal readability
   - Dual color system: Green #339966 for active states, White #ffffff for live data elements
   - Active elements (green): navigation states, status indicators, success badges, enabled/running states, mode tags, gauges and progress indicators, sensor status result text (No/CLOSED/OK)
