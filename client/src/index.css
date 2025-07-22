@@ -982,21 +982,17 @@ html, body {
   padding: 0 !important;
 }
 
-/* Remove any header hover effects completely */
-header:hover,
-header *:hover:not(button):not(nav button) {
-  background: inherit !important;
-  border: inherit !important;
-  box-shadow: none !important;
-  transform: none !important;
+/* Prevent header space hover effects only */
+header > div:hover,
+header .max-w-7xl:hover {
+  background: transparent !important;
   cursor: default !important;
 }
 
-/* Disable hover effects on header container divs */
-header div:hover {
-  background: inherit !important;
-  border: inherit !important;
-  transform: none !important;
+/* Brand text area should not have hover effects */
+header .text-xl:hover {
+  background: transparent !important;
+  cursor: default !important;
 }
 
 /* Events Log Scroll Bar Styling */
