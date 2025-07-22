@@ -103,6 +103,37 @@
   --info: hsl(217, 91%, 60%);
 }
 
+.super-dark {
+  --background: hsl(240, 100%, 2%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 100%, 4%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 100%, 2%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 100%, 3%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 100%, 6%);
+  --input: hsl(240, 100%, 6%);
+  --primary: hsl(142, 76%, 36%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(240, 100%, 4%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 100%, 4%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  
+  /* Super dark theme custom colors */
+  --navy-900: hsl(240, 100%, 2%);
+  --navy-800: hsl(240, 100%, 3%);
+  --navy-700: hsl(240, 100%, 4%);
+  --navy-600: hsl(240, 100%, 8%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(43, 96%, 56%);
+  --info: hsl(217, 91%, 60%);
+}
+
 @layer base {
   * {
     @apply border-border;
