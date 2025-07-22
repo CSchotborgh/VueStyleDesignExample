@@ -1,6 +1,7 @@
 import { Monitor, Cpu, HardDrive, MemoryStick, Gauge, ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { useTheme } from "./ThemeProvider";
 import type { SystemStatus } from "@shared/schema";
 
 interface SystemMonitorProps {
@@ -9,6 +10,7 @@ interface SystemMonitorProps {
 
 export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
   const [isExpanded, setIsExpanded] = useState(true);
+  const { theme } = useTheme();
 
   const getUsageColor = (percentage: number) => {
     if (percentage >= 80) return 'text-red-400 dark:text-red-400 light:text-red-600 super-dark:text-red-400';
@@ -123,7 +125,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                 }`}
                 style={{ 
                   width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`,
-                  backgroundColor: Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) < 60 ? '#66ff99' : undefined
+                  backgroundColor: Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) < 60 && theme === 'super-dark' ? '#66ff99' : undefined
                 }}
               />
             </div>
