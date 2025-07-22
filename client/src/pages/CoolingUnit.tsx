@@ -151,7 +151,19 @@ export default function CoolingUnit() {
         <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold">Cooling Unit Readings:</h1>
+              <h1 
+                className="text-2xl font-bold"
+                style={{
+                  outline: 'none',
+                  border: 'none',
+                  boxShadow: 'none',
+                  background: 'transparent',
+                  padding: 0,
+                  margin: 0
+                }}
+              >
+                Cooling Unit Readings:
+              </h1>
               <button
                 onClick={toggleExpandAll}
                 className="w-12 h-12 bg-gray-600/40 hover:bg-gray-500/60 rounded-lg flex items-center justify-center transition-all group"
