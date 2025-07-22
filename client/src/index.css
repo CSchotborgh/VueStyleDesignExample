@@ -914,7 +914,7 @@ nav button:active {
 /* Navigation button hover states with theme-aware styling - high specificity to override universal rules */
 header nav button:hover,
 nav button:hover {
-  border: 1px solid #ffffff !important;
+  border: 1px solid transparent !important;
   background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
   box-shadow: none !important;
@@ -923,7 +923,7 @@ nav button:hover {
 /* Light theme hover */
 html.light header nav button:hover,
 html.light nav button:hover {
-  border: 1px solid #000000 !important;
+  border: 1px solid transparent !important;
   background: rgba(0, 0, 0, 0.05) !important;
   transform: none !important;
   box-shadow: none !important;
