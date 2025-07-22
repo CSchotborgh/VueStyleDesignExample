@@ -583,6 +583,33 @@
   color: var(--active-text) !important;
 }
 
+/* Sensor status values - specific result text styling */
+.super-dark .status-value,
+.super-dark .sensor-value,
+.super-dark .alarm-value,
+.super-dark .door-value,
+.super-dark .water-value,
+.super-dark .smoke-value,
+.super-dark [data-type="status-result"],
+.super-dark [data-category="sensor-result"] {
+  color: var(--active-text) !important;
+}
+
+/* Common status text patterns */
+.super-dark .text-green-500,
+.super-dark .text-green-600,
+.super-dark .text-success,
+.super-dark .ok,
+.super-dark .closed,
+.super-dark .no,
+.super-dark .yes,
+.super-dark .normal,
+.super-dark .good,
+.super-dark .safe,
+.super-dark .operational {
+  color: var(--active-text) !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
