@@ -791,6 +791,26 @@
   transition: background 0.2s ease-in-out;
 }
 
+/* Light theme Events Log table hover states */
+html.light .grid.grid-cols-6:hover {
+  background: rgba(0, 0, 0, 0.03) !important;
+  transform: translateX(2px);
+  border-left: 2px solid #333333;
+  transition: all 0.2s ease-in-out;
+}
+
+html.light tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03) !important;
+  transform: translateX(2px);
+  border-left: 2px solid #333333;
+  transition: all 0.2s ease-in-out;
+}
+
+html.light td:hover {
+  background: rgba(0, 0, 0, 0.02) !important;
+  transition: background 0.2s ease-in-out;
+}
+
 /* Modal and dialog hover states */
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
