@@ -832,14 +832,35 @@ nav button {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
+  transition: all 0.2s ease;
+  padding: 6px 12px;
+  border-radius: 4px;
 }
 
 nav button:focus,
-nav button:active,
-nav button:hover {
+nav button:active {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
+}
+
+/* Navigation button hover states with theme-aware styling */
+nav button:hover {
+  border: 1px solid #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+/* Light theme hover */
+html.light nav button:hover {
+  border: 1px solid #000000 !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Super dark theme hover with gradient */
+html.super-dark nav button:hover {
+  border: 1px solid #ffffff !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
 }
 
 /* Dynamic realtime numbers and data values */
