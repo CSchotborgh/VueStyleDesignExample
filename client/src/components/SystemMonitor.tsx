@@ -114,14 +114,14 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
+            <div className="w-full bg-navy-600 rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) >= 80 
-                    ? 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400' 
+                    ? 'bg-red-500' 
                     : Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) >= 60 
-                    ? 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400' 
-                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400'
+                    ? 'bg-yellow-500' 
+                    : 'bg-green-500'
                 }`}
                 style={{ 
                   width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`
@@ -144,14 +144,14 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
+            <div className="w-full bg-navy-600 rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100) >= 80 
-                    ? 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400' 
+                    ? 'bg-red-500' 
                     : Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100) >= 60 
-                    ? 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400' 
-                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400'
+                    ? 'bg-yellow-500' 
+                    : 'bg-green-500'
                 }`}
                 style={{ width: `${Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100)}%` }}
               />
