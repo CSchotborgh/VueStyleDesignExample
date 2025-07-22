@@ -77,8 +77,9 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
           <div className="flex items-center space-x-4">
             <button 
               onClick={() => setIs24HourFormat(!is24HourFormat)}
-              className="flex items-center space-x-1 text-sm text-gray-300 font-mono hover:text-white transition-all cursor-pointer border-0 outline-0 focus:outline-none focus:ring-0 bg-transparent px-3 py-1 rounded"
+              className="flex items-center space-x-1 text-sm text-gray-300 font-mono hover:text-white transition-colors cursor-pointer border-0 outline-0 focus:outline-none focus:ring-0 bg-transparent px-3 py-1 rounded transform-none"
               title={`Click to switch to ${is24HourFormat ? '12' : '24'}-hour format`}
+              style={{transform: 'none'}}
             >
               <Clock className="w-3 h-3" />
               <span>{formatDateTime(currentTime)}</span>

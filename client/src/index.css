@@ -872,6 +872,20 @@ nav button {
   transform: none !important;
 }
 
+/* Prevent any button transforms, especially for time toggle */
+button:hover,
+button:active,
+button:focus {
+  transform: none !important;
+}
+
+/* Specific override for time toggle button */
+.time-toggle-button,
+button[title*="hour format"] {
+  transform: none !important;
+  transition: color 0.2s ease-in-out !important;
+}
+
 nav button:focus,
 nav button:active {
   border: none !important;
