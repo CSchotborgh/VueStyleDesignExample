@@ -764,18 +764,18 @@
   transform: scale(1.05);
 }
 
-/* Accordion and collapsible hover states */
+/* Accordion and collapsible hover states - transparent */
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
-  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
-  border: 1px solid #ffffff !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
 }
 
 /* Navigation hover states - transparent */
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
   background: transparent !important;
-  border: 1px solid #ffffff !important;
+  border: 2px solid #ffffff !important;
 }
 
 /* Table row hover enhancement - transparent */
@@ -838,7 +838,7 @@ html.dark tbody tr:hover {
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
   background: transparent !important;
-  border: 1px solid #ffffff !important;
+  border: 2px solid #ffffff !important;
 }
 
 /* Icon hover states */
@@ -857,7 +857,7 @@ html.dark tbody tr:hover {
 /* Toast hover states - transparent */
 .super-dark .toast:hover {
   background: transparent !important;
-  border: 1px solid #ffffff !important;
+  border: 2px solid #ffffff !important;
   transition: border-color 0.2s ease-in-out;
 }
 
@@ -869,7 +869,7 @@ html.super-dark header {
 
 /* Remove all borders and outlines from navigation buttons */
 nav button {
-  border: 1px solid transparent !important; /* Transparent border to maintain consistent dimensions */
+  border: 2px solid transparent !important; /* Transparent border to maintain consistent dimensions */
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
