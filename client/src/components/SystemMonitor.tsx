@@ -25,9 +25,13 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
   };
 
   const getProgressBarColor = (percentage: number) => {
-    if (percentage >= 80) return 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400';
-    if (percentage >= 60) return 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400';
-    return 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400';
+    if (percentage >= 80) {
+      return theme === 'light' ? '#dc2626' : theme === 'super-dark' ? '#f87171' : '#f87171';
+    }
+    if (percentage >= 60) {
+      return theme === 'light' ? '#ca8a04' : theme === 'super-dark' ? '#facc15' : '#facc15';
+    }
+    return theme === 'light' ? '#16a34a' : theme === 'super-dark' ? '#4ade80' : '#4ade80';
   };
 
   const getLoadAverageColor = (loadAvg: number) => {
@@ -122,9 +126,10 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
             
             <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
-                className={`h-2 rounded-full transition-all duration-300 ${getProgressBarColor(Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100))}`}
+                className="h-2 rounded-full transition-all duration-300"
                 style={{ 
-                  width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`
+                  width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%`,
+                  backgroundColor: getProgressBarColor(Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100))
                 }}
               />
             </div>
@@ -146,8 +151,11 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
             
             <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
-                className={`h-2 rounded-full transition-all duration-300 ${getProgressBarColor(Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100))}`}
-                style={{ width: `${Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100)}%` }}
+                className="h-2 rounded-full transition-all duration-300"
+                style={{ 
+                  width: `${Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100)}%`,
+                  backgroundColor: getProgressBarColor(Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100))
+                }}
               />
             </div>
           </div>
