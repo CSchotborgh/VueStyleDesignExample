@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTheme } from "./ThemeProvider";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface LoginModalProps {
 }
 
 export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginModalProps) {
+  const { theme } = useTheme();
   const [showIAMRole, setShowIAMRole] = useState(false);
   const [showHiAdmin, setShowHiAdmin] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);

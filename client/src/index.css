@@ -218,8 +218,8 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Dialogs and modals */
-.super-dark .fixed.z-50 {
+/* Dialogs and modals - exclude modal backdrop */
+.super-dark .fixed.z-50:not([style*="rgba"]) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
