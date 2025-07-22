@@ -16,7 +16,8 @@ Preferred communication style: Simple, everyday language.
   - Light theme: Monochrome interface with black buttons, icons, and text on white/light backgrounds
   - Dark theme: Existing navy industrial color scheme for professional monitoring
   - Super Dark theme: Deep black interface with white buttons and borders for maximum contrast
-  - Enhanced light theme to use only black colors for all buttons, icons, and pinstripes (no color coding)
+  - Enhanced light theme to use only black colors for all buttons, icons, pinstripes, and status pills (no color coding)
+  - All cooling unit section indicators (States, Control, Temperatures, Fans/Motors, Metrics, Alarms) use monochrome styling
   - Enhanced super dark mode with pure white text, buttons, and border lines on deep black background
   - Theme cycling: Light → Dark → Super Dark → Light for easy access to all options
   - Configured Tailwind CSS with full dark mode class support for all theme variants

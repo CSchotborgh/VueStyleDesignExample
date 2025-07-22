@@ -279,6 +279,86 @@
     color: hsl(0, 0%, 100%);
   }
 
+  /* Light theme pill and status indicators - all black */
+  .light .bg-green-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-red-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-yellow-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-blue-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-purple-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-gray-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-orange-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-indigo-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-pink-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-teal-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  /* Light theme text colors for all status indicators */
+  .light .text-orange-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-indigo-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-pink-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-teal-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-gray-600 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-gray-700 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-gray-800 {
+    color: hsl(222, 84%, 5%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);
