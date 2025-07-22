@@ -873,6 +873,35 @@ html.super-dark nav button:hover {
   box-shadow: none !important;
 }
 
+/* Ultra-specific targeting for HeaderNavigation buttons to override all universal rules */
+.bg-navy-800 nav.flex.items-center.space-x-6 button,
+.bg-navy-800 nav button,
+header nav.flex button,
+header .flex.items-center.space-x-6 button {
+  transform: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
+.bg-navy-800 nav button:hover,
+header nav.flex button:hover,
+header .flex.items-center.space-x-6 button:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Super dark mode ultra-specific overrides */
+html.super-dark .bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
+html.super-dark .bg-navy-800 nav button:hover,
+html.super-dark header nav.flex button:hover,
+html.super-dark header .flex.items-center.space-x-6 button:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  border: 1px solid #ffffff !important;
+}
+
 /* Status banner date/time button hover states - more specific selector to avoid conflict with nav buttons */
 .bg-navy-700 > div > div > div button:hover {
   border: 1px solid #ffffff !important;
