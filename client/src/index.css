@@ -669,6 +669,19 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
 }
 
+/* Modify button styling in super dark mode */
+.super-dark .bg-info,
+.super-dark [class*="bg-info"] {
+  background: #6666ff !important;
+  border: 1px solid #ffffff !important;
+}
+
+.super-dark .bg-info:hover,
+.super-dark [class*="bg-info"]:hover {
+  background: #5555ee !important;
+  border: 1px solid #ffffff !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
