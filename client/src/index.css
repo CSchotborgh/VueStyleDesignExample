@@ -390,6 +390,45 @@
     border: 1px solid hsl(222, 84%, 5%);
   }
 
+  /* Light theme table styling for events log */
+  .light thead {
+    background-color: hsl(210, 40%, 96%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light th {
+    background-color: hsl(210, 40%, 96%);
+    color: hsl(222, 84%, 5%);
+    border-bottom: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light tr:hover {
+    background-color: hsl(210, 40%, 94%);
+  }
+
+  .light td {
+    color: hsl(222, 84%, 5%);
+    border-bottom: 1px solid hsl(214, 32%, 85%);
+  }
+
+  /* Light theme specific overrides for table elements */
+  .light .bg-navy-800\/50 {
+    background-color: hsl(210, 40%, 96%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-navy-100 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-navy-200 {
+    color: hsl(215, 16%, 30%);
+  }
+
+  .light .border-navy-700 {
+    border-color: hsl(214, 32%, 75%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);

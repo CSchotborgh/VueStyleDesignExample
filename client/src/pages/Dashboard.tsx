@@ -20,10 +20,17 @@ interface DashboardData {
 }
 
 export default function Dashboard() {
-  const { data: dashboardData, isLoading } = useQuery<DashboardData>({
+  const { data: dashboardData, isLoading, error } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
     refetchInterval: 5000, // Refetch every 5 seconds as fallback
+    retry: 2,
+    retryDelay: 1000,
   });
+
+  // Log any errors for debugging
+  if (error) {
+    console.error("Dashboard query error:", error);
+  }
 
   // System uptime tracking
   const { uptime } = useSystemUptime();
