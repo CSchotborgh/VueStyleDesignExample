@@ -682,6 +682,13 @@
   border: 1px solid #ffffff !important;
 }
 
+/* Events log table header styling in super dark mode */
+.super-dark .bg-navy-600,
+.super-dark [class*="bg-navy-600"] {
+  background: #333366 !important;
+  border: 1px solid #ffffff !important;
+}
+
 /* Dynamic realtime numbers and data values */
 .super-dark .text-2xl,
 .super-dark .text-3xl,
