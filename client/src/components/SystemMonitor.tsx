@@ -11,21 +11,21 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
   const [isExpanded, setIsExpanded] = useState(true);
 
   const getUsageColor = (percentage: number) => {
-    if (percentage >= 80) return 'text-red-400';
-    if (percentage >= 60) return 'text-yellow-400';
-    return 'text-green-400';
+    if (percentage >= 80) return 'text-red-400 dark:text-red-400 light:text-red-600 super-dark:text-red-400';
+    if (percentage >= 60) return 'text-yellow-400 dark:text-yellow-400 light:text-yellow-600 super-dark:text-yellow-400';
+    return 'text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400';
   };
 
   const getWearLevelColor = (level: number) => {
-    if (level <= 10) return 'text-green-400';
-    if (level <= 30) return 'text-yellow-400';
-    return 'text-red-400';
+    if (level <= 10) return 'text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400';
+    if (level <= 30) return 'text-yellow-400 dark:text-yellow-400 light:text-yellow-600 super-dark:text-yellow-400';
+    return 'text-red-400 dark:text-red-400 light:text-red-600 super-dark:text-red-400';
   };
 
   const getLoadAverageColor = (loadAvg: number) => {
-    if (loadAvg >= 2.5) return 'text-red-400';
-    if (loadAvg >= 1.5) return 'text-yellow-400';
-    return 'text-green-400';
+    if (loadAvg >= 2.5) return 'text-red-400 dark:text-red-400 light:text-red-600 super-dark:text-red-400';
+    if (loadAvg >= 1.5) return 'text-yellow-400 dark:text-yellow-400 light:text-yellow-600 super-dark:text-yellow-400';
+    return 'text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400';
   };
 
   const formatBytes = (mb: number) => {
@@ -112,14 +112,14 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 rounded-full h-2">
+            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) >= 80 
-                    ? 'bg-red-500' 
+                    ? 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400' 
                     : Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100) >= 60 
-                    ? 'bg-yellow-500' 
-                    : 'bg-green-500'
+                    ? 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400' 
+                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400'
                 }`}
                 style={{ width: `${Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100)}%` }}
               />
@@ -140,14 +140,14 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
               </div>
             </div>
             
-            <div className="w-full bg-navy-600 rounded-full h-2">
+            <div className="w-full bg-navy-600 dark:bg-gray-700 light:bg-gray-300 super-dark:bg-black rounded-full h-2">
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100) >= 80 
-                    ? 'bg-red-500' 
+                    ? 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400' 
                     : Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100) >= 60 
-                    ? 'bg-yellow-500' 
-                    : 'bg-green-500'
+                    ? 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400' 
+                    : 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400'
                 }`}
                 style={{ width: `${Math.round((systemStatus.storageUsedMB / systemStatus.storageTotalMB) * 100)}%` }}
               />
