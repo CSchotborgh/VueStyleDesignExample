@@ -13,7 +13,7 @@ Preferred communication style: Simple, everyday language.
 - **January 22, 2025**: Enhanced super dark mode with dual-color system and hybrid theming
   - Combined dark mode text colors with super dark mode gradient backgrounds for optimal readability
   - Dual color system: Green #339966 for active states, White #ffffff for live data elements
-  - Active elements (green): navigation states, status indicators, success badges, enabled/running states, mode tags
+  - Active elements (green): navigation states, status indicators, success badges, enabled/running states, mode tags, gauges and progress indicators
   - Live data (white): realtime numbers, sensor readings, measurements, system metrics including temperature, humidity, pressure, voltage, RPM, CPU usage, memory, uptime, load averages
   - Hybrid approach uses dark mode's proven text styling (hsl values) with super dark gradient backgrounds
   - Uses CSS variables --active-text: #339966 and --live-data-text: #ffffff for consistent theming

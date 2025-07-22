@@ -655,6 +655,29 @@
   color: var(--live-data-text) !important;
 }
 
+/* Gauge elements and progress indicators */
+.super-dark .gauge,
+.super-dark .gauge-container,
+.super-dark .gauge-fill,
+.super-dark .gauge-arc,
+.super-dark .gauge-track,
+.super-dark .gauge-indicator,
+.super-dark .progress-bar,
+.super-dark .progress-fill,
+.super-dark .progress-indicator,
+.super-dark .circular-progress,
+.super-dark .arc-progress,
+.super-dark [class*="gauge"],
+.super-dark [class*="progress"],
+.super-dark [data-type="gauge"],
+.super-dark [data-type="progress"] {
+  stroke: var(--active-text) !important;
+  fill: var(--active-text) !important;
+  color: var(--active-text) !important;
+  border-color: var(--active-text) !important;
+  background-color: var(--active-text) !important;
+}
+
 @layer base {
   * {
     @apply border-border;
