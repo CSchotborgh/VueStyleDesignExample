@@ -652,11 +652,11 @@
   border: 1px solid #ffffff !important;
 }
 
-/* Switch unchecked state - blue #3399ff */
+/* Switch unchecked state - dark blue #333366 */
 .super-dark [role="switch"][data-state="unchecked"],
 .super-dark .switch[data-state="unchecked"],
 .super-dark [data-component-name="Switch"][data-state="unchecked"] {
-  background: #3399ff !important;
+  background: #333366 !important;
   border: 1px solid #ffffff !important;
 }
 
