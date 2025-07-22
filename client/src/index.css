@@ -815,6 +815,17 @@ html.light td:hover {
   transition: background 0.2s ease-in-out;
 }
 
+/* Dark theme Events Log grid-based table hover states */
+html.dark .grid.grid-cols-6:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background 0.2s ease-in-out;
+}
+
+html.dark tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background 0.2s ease-in-out;
+}
+
 /* Modal and dialog hover states */
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
