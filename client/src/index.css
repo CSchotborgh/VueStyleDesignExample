@@ -359,6 +359,37 @@
     color: hsl(222, 84%, 5%);
   }
 
+  /* Light theme button styling for readability */
+  .light button {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light button:hover {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  /* Specific override for download buttons */
+  .light .bg-gray-600 {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light .bg-gray-600:hover {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  /* Override for any completely black backgrounds */
+  .light .bg-black {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);
