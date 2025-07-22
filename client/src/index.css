@@ -832,9 +832,10 @@ nav button {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   padding: 6px 12px;
   border-radius: 4px;
+  transform: none !important;
 }
 
 nav button:focus,
@@ -842,45 +843,49 @@ nav button:active {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
+  transform: none !important;
 }
 
 /* Navigation button hover states with theme-aware styling */
 nav button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
+  transform: none !important;
 }
 
 /* Light theme hover */
 html.light nav button:hover {
   border: 1px solid #000000 !important;
   background: rgba(0, 0, 0, 0.05) !important;
+  transform: none !important;
 }
 
 /* Super dark theme hover with gradient */
 html.super-dark nav button:hover {
   border: 1px solid #ffffff !important;
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  transform: none !important;
 }
 
-/* Status banner date/time button hover states */
-.bg-navy-700 button:hover,
-header button:hover {
+/* Status banner date/time button hover states - more specific selector to avoid conflict with nav buttons */
+.bg-navy-700 > div > div > div button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
+  transform: none !important;
 }
 
 /* Light theme status banner button hover */
-html.light .bg-navy-700 button:hover,
-html.light header button:hover {
+html.light .bg-navy-700 > div > div > div button:hover {
   border: 1px solid #000000 !important;
   background: rgba(0, 0, 0, 0.05) !important;
+  transform: none !important;
 }
 
 /* Super dark theme status banner button hover */
-html.super-dark .bg-navy-700 button:hover,
-html.super-dark header button:hover {
+html.super-dark .bg-navy-700 > div > div > div button:hover {
   border: 1px solid #ffffff !important;
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  transform: none !important;
 }
 
 /* Dynamic realtime numbers and data values */
