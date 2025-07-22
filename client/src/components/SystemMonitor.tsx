@@ -25,9 +25,9 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
   };
 
   const getProgressBarColor = (percentage: number) => {
-    if (percentage >= 80) return 'bg-red-500';
-    if (percentage >= 60) return 'bg-yellow-500';
-    return 'bg-green-500';
+    if (percentage >= 80) return 'bg-red-500 dark:bg-red-400 light:bg-red-600 super-dark:bg-red-400';
+    if (percentage >= 60) return 'bg-yellow-500 dark:bg-yellow-400 light:bg-yellow-600 super-dark:bg-yellow-400';
+    return 'bg-green-500 dark:bg-green-400 light:bg-green-600 super-dark:bg-green-400';
   };
 
   const getLoadAverageColor = (loadAvg: number) => {
