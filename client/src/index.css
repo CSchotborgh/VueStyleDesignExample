@@ -981,8 +981,18 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
 }
 
 /* Remove all borders and outlines from "Log Entries" text */
-span.outline-none.border-none,
-span:contains("Log Entries") {
+span.outline-none.border-none {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Additional targeting for events log count span */
+.flex.items-center.space-x-4 span,
+.text-sm.text-gray-400 span {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
