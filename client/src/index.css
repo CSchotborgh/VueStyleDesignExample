@@ -772,14 +772,14 @@
 
 /* Table row hover enhancement */
 .super-dark tr:hover {
-  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
   transform: translateX(4px);
   border-left: 2px solid #339966;
 }
 
-/* Events log table body rows hover - brightening effect */
+/* Events log table body rows hover - subtle lightening effect */
 .super-dark tbody tr:hover {
-  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
   transform: translateX(4px);
   border-left: 2px solid #339966;
   transition: all 0.2s ease-in-out;
@@ -787,7 +787,7 @@
 
 /* Events log table data cells hover brightening */
 .super-dark td:hover {
-  background: linear-gradient(135deg, #060511 0%, #222244 50%, #0c0826 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0f0f22 50%, #0c0826 100%) !important;
   transition: background 0.2s ease-in-out;
 }
 
