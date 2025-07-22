@@ -10,6 +10,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 22, 2025**: Fixed progress bar visibility issues across all themes with solid color implementation
+  - Resolved light mode progress bar invisibility by updating background containers with theme-aware styling
+  - Fixed super dark mode gradient overlays covering progress bars by excluding h-2 class elements from CSS gradient rules
+  - Implemented inline styling approach with theme-aware hex colors for maximum compatibility
+  - Progress bars now display as solid colors: green (#16a34a light, #4ade80 dark/super-dark) for healthy usage
+  - Added comprehensive CSS exclusions (:not(.h-2)) to prevent gradient interference at all rule levels
+  - All three themes now show properly contrasted, visible progress bars for memory and storage usage
 - **January 22, 2025**: Enhanced super dark mode with dual-color system and hybrid theming
   - Combined dark mode text colors with super dark mode gradient backgrounds for optimal readability
   - Dual color system: Green #339966 for active states, White #ffffff for live data elements
