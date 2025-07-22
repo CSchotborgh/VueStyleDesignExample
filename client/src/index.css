@@ -965,16 +965,19 @@ html.light .max-h-96::-webkit-scrollbar-thumb:hover {
 
 /* Super dark theme scroll bar */
 html.super-dark .max-h-96::-webkit-scrollbar-track {
-  background: linear-gradient(135deg, #060511 0%, #0c0826 100%);
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
+  border-radius: 4px;
 }
 
 html.super-dark .max-h-96::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #0c0826 0%, #060511 100%);
+  background: linear-gradient(135deg, #0c0826 0%, #060511 50%, #0c0826 100%);
   border: 1px solid #ffffff;
+  border-radius: 4px;
 }
 
 html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #060511 0%, #0c0826 100%);
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
+  border: 1px solid #ffffff;
 }
 
 /* Remove all borders and outlines from "Log Entries" text */
