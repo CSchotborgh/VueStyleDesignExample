@@ -773,16 +773,15 @@
 /* Table row hover enhancement */
 .super-dark tr:hover {
   background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
-  transform: translateX(4px);
   border-left: 2px solid #339966;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Events log table body rows hover - subtle lightening effect */
 .super-dark tbody tr:hover {
   background: linear-gradient(135deg, #060511 0%, #101128 50%, #0c0826 100%) !important;
-  transform: translateX(4px);
   border-left: 2px solid #339966;
-  transition: all 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Events log table data cells hover brightening */
@@ -794,16 +793,14 @@
 /* Light theme Events Log table hover states */
 html.light .grid.grid-cols-6:hover {
   background: rgba(0, 0, 0, 0.03) !important;
-  transform: translateX(2px);
   border-left: 2px solid #333333;
-  transition: all 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 html.light tbody tr:hover {
   background: rgba(0, 0, 0, 0.03) !important;
-  transform: translateX(2px);
   border-left: 2px solid #333333;
-  transition: all 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 html.light td:hover {
@@ -823,22 +820,21 @@ html.light td:hover {
 .super-dark [class*="icon"]:hover,
 .super-dark svg:hover {
   color: #339966 !important;
-  transform: scale(1.1);
-  transition: all 0.2s ease-in-out;
+  transition: color 0.2s ease-in-out;
 }
 
 /* Progress bar hover states */
 .super-dark .progress:hover {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
-  transform: scale(1.02);
+  transition: background 0.2s ease-in-out;
 }
 
 /* Toast hover states */
 .super-dark .toast:hover {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
-  transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  transition: all 0.2s ease-in-out;
 }
 
 /* Remove header borders in light and super-dark themes */
