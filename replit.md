@@ -19,6 +19,7 @@ Preferred communication style: Simple, everyday language.
   - Enhanced light theme to use only black colors for all buttons, icons, pinstripes, and status pills (no color coding)
   - All cooling unit section indicators (States, Control, Temperatures, Fans/Motors, Metrics, Alarms) use monochrome styling
   - Fixed light theme readability for download buttons and events log table headers with proper contrast
+  - Extended monochrome styling to Cooling Unit Control section including all status badges, timestamps, and form elements
   - Enhanced super dark mode with pure white text, buttons, and border lines on deep black background
   - Theme cycling: Light → Dark → Super Dark → Light for easy access to all options
   - Configured Tailwind CSS with full dark mode class support for all theme variants

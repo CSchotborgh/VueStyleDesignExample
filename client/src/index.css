@@ -429,6 +429,110 @@
     border-color: hsl(214, 32%, 75%);
   }
 
+  /* Light theme control section styling */
+  .light .bg-blue-600 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-blue-500\/20 {
+    background-color: hsl(210, 40%, 96%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-blue-400 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-blue-300 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-blue-600 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .border-blue-600 {
+    border-color: hsl(222, 84%, 5%);
+  }
+
+  .light .border-blue-500 {
+    border-color: hsl(222, 84%, 5%);
+  }
+
+  /* Light theme status badges and labels */
+  .light .bg-emerald-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-emerald-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .text-emerald-600 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-emerald-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .bg-amber-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-amber-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .text-amber-600 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .bg-slate-500 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .bg-slate-100 {
+    background-color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .text-slate-600 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-slate-700 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  /* Light theme timestamp and metadata text */
+  .light .text-navy-400 {
+    color: hsl(215, 16%, 47%);
+  }
+
+  .light .text-navy-300 {
+    color: hsl(215, 16%, 30%);
+  }
+
+  /* Light theme form inputs and selects */
+  .light input {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  .light select {
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
+    border: 1px solid hsl(222, 84%, 5%);
+  }
+
   /* Super dark theme specific overrides */
   .super-dark .bg-navy-600 {
     background-color: var(--navy-600);
