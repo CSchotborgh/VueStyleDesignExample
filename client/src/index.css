@@ -930,6 +930,53 @@ html.super-dark nav button:hover {
   box-shadow: none !important;
 }
 
+/* Events Log Scroll Bar Styling */
+.max-h-96::-webkit-scrollbar {
+  width: 8px;
+}
+
+.max-h-96::-webkit-scrollbar-track {
+  background: #374151; /* navy-700 equivalent */
+  border-radius: 4px;
+}
+
+.max-h-96::-webkit-scrollbar-thumb {
+  background: #6b7280; /* gray-500 equivalent */
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.max-h-96::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; /* gray-400 equivalent */
+}
+
+/* Light theme scroll bar */
+html.light .max-h-96::-webkit-scrollbar-track {
+  background: #f3f4f6; /* gray-100 equivalent */
+}
+
+html.light .max-h-96::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* gray-300 equivalent */
+}
+
+html.light .max-h-96::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; /* gray-400 equivalent */
+}
+
+/* Super dark theme scroll bar */
+html.super-dark .max-h-96::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #060511 0%, #0c0826 100%);
+}
+
+html.super-dark .max-h-96::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0c0826 0%, #060511 100%);
+  border: 1px solid #ffffff;
+}
+
+html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #060511 0%, #0c0826 100%);
+}
+
 /* Ultra-specific targeting for HeaderNavigation buttons to override all universal rules */
 .bg-navy-800 nav.flex.items-center.space-x-6 button,
 .bg-navy-800 nav button,

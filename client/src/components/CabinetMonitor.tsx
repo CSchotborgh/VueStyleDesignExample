@@ -157,18 +157,20 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
             <div className="col-span-2">EVENT</div>
           </div>
           
-          {events.map((event) => (
-            <div 
-              key={event.id} 
-              className="grid grid-cols-6 gap-4 p-3 border-b border-navy-600 last:border-b-0 text-sm transition-colors"
-            >
-              <div className="text-gray-300">{formatTimestamp(event.timestamp)}</div>
-              <div className="text-white">{event.requester}</div>
-              <div className="text-white">{event.target}</div>
-              <div className="text-white">{event.type}</div>
-              <div className="col-span-2 text-white">{event.description}</div>
-            </div>
-          ))}
+          <div className="max-h-96 overflow-y-auto">
+            {events.map((event) => (
+              <div 
+                key={event.id} 
+                className="grid grid-cols-6 gap-4 p-3 border-b border-navy-600 last:border-b-0 text-sm transition-colors"
+              >
+                <div className="text-gray-300">{formatTimestamp(event.timestamp)}</div>
+                <div className="text-white">{event.requester}</div>
+                <div className="text-white">{event.target}</div>
+                <div className="text-white">{event.type}</div>
+                <div className="col-span-2 text-white">{event.description}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
