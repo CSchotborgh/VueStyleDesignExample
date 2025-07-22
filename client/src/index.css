@@ -894,13 +894,27 @@ button[title*="hour format"] {
   transition: color 0.2s ease-in-out !important;
 }
 
-/* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
-html.dark button[title*="hour format"]:hover,
-html.super-dark button[title*="hour format"]:hover {
-  background: transparent !important;
+/* Time toggle button hover states - allow proper interactive feedback */
+button[title*="hour format"]:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
   border: none !important;
   transform: none !important;
   box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+/* Light theme time toggle hover */
+html.light button[title*="hour format"]:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #000000 !important;
+}
+
+/* Super dark theme time toggle hover with gradient */
+html.super-dark button[title*="hour format"]:hover {
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 nav button:focus,
