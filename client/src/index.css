@@ -562,6 +562,39 @@
     color: hsl(215, 16%, 47%);
   }
 
+  /* Light theme table hover states and headers */
+  .light th {
+    background-color: hsl(210, 40%, 92%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light th:hover {
+    background-color: hsl(210, 40%, 88%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light tr:hover {
+    background-color: hsl(210, 40%, 96%);
+  }
+
+  .light tr:hover td {
+    color: hsl(222, 84%, 5%);
+  }
+
+  /* Light theme table text visibility fixes */
+  .light .bg-navy-800 th {
+    background-color: hsl(210, 40%, 92%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-navy-100 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .text-navy-200 {
+    color: hsl(215, 16%, 30%);
+  }
+
   /* Light theme supply air indicator fix */
   .light .bg-blue-500 {
     background-color: hsl(0, 0%, 100%);
