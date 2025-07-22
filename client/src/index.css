@@ -411,12 +411,11 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Container and layout elements */
-.super-dark .container,
-.super-dark .grid,
-.super-dark .flex,
-.super-dark .space-y-4 > *,
-.super-dark .space-x-4 > * {
+/* Container and layout elements - exclude outer containers from borders */
+.super-dark .grid:not(:first-child),
+.super-dark .flex:not(:first-child),
+.super-dark .space-y-4 > *:not(:first-child),
+.super-dark .space-x-4 > *:not(:first-child) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -428,6 +427,21 @@
 .super-dark .flex:not([class*="bg-"]),
 .super-dark .container:not([class*="bg-"]) {
   background: none !important;
+  border: none !important;
+}
+
+/* Remove borders from outermost layout containers */
+.super-dark .min-h-screen,
+.super-dark .h-screen,
+.super-dark .w-full,
+.super-dark .max-w-7xl,
+.super-dark .mx-auto {
+  border: none !important;
+}
+
+/* Remove borders from main layout divs */
+.super-dark div:first-child,
+.super-dark section:first-child {
   border: none !important;
 }
 
@@ -518,11 +532,11 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Navigation specific styling */
+/* Navigation specific styling - remove outside border */
 .super-dark .navbar,
 .super-dark .nav {
   background: var(--super-dark-gradient-1);
-  border-bottom: 1px solid hsl(0, 0%, 100%);
+  border-bottom: none !important;
 }
 
 .super-dark .nav-item {
@@ -865,6 +879,38 @@ html.dark tbody tr:hover {
 html.light header,
 html.super-dark header {
   border-bottom: none !important;
+}
+
+/* Remove all outside borders in super dark mode */
+html.super-dark body,
+html.super-dark #root,
+html.super-dark .main-container,
+html.super-dark .app-container,
+html.super-dark main,
+html.super-dark .container {
+  border: none !important;
+  outline: none !important;
+}
+
+/* Remove viewport and window borders */
+html.super-dark {
+  border: none !important;
+  outline: none !important;
+}
+
+/* Remove outer borders from page sections */
+html.super-dark .page-section,
+html.super-dark .dashboard-section,
+html.super-dark .content-wrapper {
+  border: none !important;
+  outline: none !important;
+}
+
+/* Remove borders from top-level grid containers */
+html.super-dark .grid:first-child,
+html.super-dark .flex:first-child,
+html.super-dark .space-y-4:first-child {
+  border: none !important;
 }
 
 /* Remove all borders and outlines from navigation buttons */
