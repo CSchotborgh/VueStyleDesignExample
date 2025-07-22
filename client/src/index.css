@@ -133,6 +133,9 @@
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 70%);
   
+  /* Active text color */
+  --active-text: #339966;
+  
   /* Diagonal gradient variables for super dark mode */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -534,6 +537,50 @@
 .super-dark .text-xs,
 .super-dark .text-sm {
   color: hsl(0, 0%, 90%);
+}
+
+/* Active text styling in super dark mode */
+.super-dark .text-active,
+.super-dark .active,
+.super-dark .text-green-500,
+.super-dark .text-success,
+.super-dark .bg-green-500 .text-white,
+.super-dark .bg-success .text-white,
+.super-dark .active *,
+.super-dark [data-state="active"],
+.super-dark [data-state="active"] *,
+.super-dark .nav-link.active,
+.super-dark .nav-link.active *,
+.super-dark .btn-primary.active,
+.super-dark .btn-primary.active *,
+.super-dark .tab-active,
+.super-dark .tab-active *,
+.super-dark .selected,
+.super-dark .selected *,
+.super-dark .current,
+.super-dark .current * {
+  color: var(--active-text) !important;
+}
+
+/* Additional active states for specific UI elements */
+.super-dark .text-green-600,
+.super-dark .text-emerald-500,
+.super-dark .text-emerald-600,
+.super-dark .status-active,
+.super-dark .status-running,
+.super-dark .status-online,
+.super-dark .status-connected,
+.super-dark .state-on,
+.super-dark .state-enabled,
+.super-dark .badge-success,
+.super-dark .pill-success,
+.super-dark .indicator-active,
+.super-dark .running,
+.super-dark .online,
+.super-dark .connected,
+.super-dark .enabled,
+.super-dark .on {
+  color: var(--active-text) !important;
 }
 
 @layer base {
