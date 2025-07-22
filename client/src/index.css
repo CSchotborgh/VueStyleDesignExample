@@ -136,6 +136,9 @@
   /* Active text color */
   --active-text: #339966;
   
+  /* Live data color */
+  --live-data-text: #ccffcc;
+  
   /* Diagonal gradient variables for super dark mode */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -652,7 +655,7 @@
 .super-dark [data-category="realtime"],
 .super-dark [data-category="live"],
 .super-dark [data-category="dynamic"] {
-  color: var(--active-text) !important;
+  color: var(--live-data-text) !important;
 }
 
 @layer base {

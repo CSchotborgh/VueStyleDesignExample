@@ -10,14 +10,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 22, 2025**: Enhanced super dark mode with green #339966 active text and dynamic numbers
-  - Added comprehensive green #339966 styling for all active text elements and status indicators
-  - Implemented green color for dynamic realtime numbers including sensors, metrics, and measurements
-  - Created extensive CSS selectors covering active states, navigation, buttons, status badges, and numeric displays
-  - Enhanced visual hierarchy with consistent green color for active/live data elements
-  - Active text includes: navigation states, status indicators, success badges, enabled/running states
+- **January 22, 2025**: Enhanced super dark mode with dual green color system for active states and live data
+  - Added two-tier green color system: #339966 for active states, #ccffcc for live data
+  - Active text (#339966): navigation states, status indicators, success badges, enabled/running states
+  - Live data (#ccffcc): realtime numbers, sensor readings, measurements, system metrics
   - Dynamic numbers include: temperature, humidity, pressure, voltage, RPM, CPU usage, memory, uptime, load averages
-  - Uses CSS variable --active-text: #339966 for consistent theming across all UI elements
+  - Created extensive CSS selectors covering all interactive and data display elements
+  - Enhanced visual hierarchy with distinct colors for different UI element types
+  - Uses CSS variables --active-text: #339966 and --live-data-text: #ccffcc for consistent theming
 - **January 22, 2025**: Implemented three-theme system with day/night/super-dark modes
   - Created ThemeProvider context with localStorage persistence for Light/Dark/Super Dark themes
   - Added ThemeToggle component with sun/moon/circle icons cycling through all three themes
