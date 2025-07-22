@@ -698,7 +698,7 @@
 
 /* Universal hover states for all super dark mode UI elements */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transition: background 0.2s ease-in-out;
 }
@@ -706,7 +706,7 @@
 /* Card hover states */
 .super-dark .card:hover,
 .super-dark [class*="card"]:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
@@ -715,7 +715,7 @@
 /* Button hover states - enhanced */
 .super-dark button:hover,
 .super-dark [class*="btn"]:hover {
-  background: linear-gradient(135deg, #222222 0%, #334455 50%, #002266 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -733,7 +733,7 @@
 .super-dark input:hover,
 .super-dark select:hover,
 .super-dark textarea:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
@@ -741,38 +741,38 @@
 /* Status pill hover states */
 .super-dark .bg-success:hover,
 .super-dark .bg-green-500:hover {
-  background: linear-gradient(135deg, #111111 0%, #449955 50%, #002211 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #339966 50%, #0c0826 100%) !important;
   transform: scale(1.05);
 }
 
 .super-dark .bg-warning:hover,
 .super-dark .bg-yellow-500:hover {
-  background: linear-gradient(135deg, #111111 0%, #ccaa44 50%, #332200 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #ccaa44 50%, #0c0826 100%) !important;
   transform: scale(1.05);
 }
 
 .super-dark .bg-info:hover {
-  background: linear-gradient(135deg, #222222 0%, #7777ff 50%, #001166 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #6666ff 50%, #0c0826 100%) !important;
   transform: scale(1.05);
 }
 
 /* Accordion and collapsible hover states */
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
 }
 
 /* Navigation hover states */
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
 }
 
 /* Table row hover enhancement */
 .super-dark tr:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   transform: translateX(4px);
   border-left: 2px solid #339966;
 }
@@ -780,7 +780,7 @@
 /* Modal and dialog hover states */
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
 }
@@ -795,13 +795,13 @@
 
 /* Progress bar hover states */
 .super-dark .progress:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   transform: scale(1.02);
 }
 
 /* Toast hover states */
 .super-dark .toast:hover {
-  background: linear-gradient(135deg, #111111 0%, #223344 50%, #001155 100%) !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
