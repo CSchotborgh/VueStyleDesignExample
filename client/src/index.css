@@ -195,7 +195,7 @@
 .super-dark button:not(.bg-success):not(.bg-green-500):not(.bg-green-600),
 .super-dark .btn:not(.bg-success):not(.bg-green-500):not(.bg-green-600) {
   background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark input,
@@ -261,22 +261,22 @@
 /* Status indicators and badges - use solid green for cooling unit active buttons */
 .super-dark .bg-success {
   background: #268327 !important;
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-warning {
   background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 56%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-info {
   background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 70%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-destructive {
   background: linear-gradient(135deg, #000000 0%, hsl(0, 84%, 60%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 /* Color variants - use solid green for cooling unit active buttons, exclude progress bars from gradients */
@@ -284,41 +284,41 @@
 .super-dark .bg-green-600:not(.h-2),
 .super-dark .bg-green-100:not(.h-2) {
   background: #268327 !important;
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-red-500:not(.h-2),
 .super-dark .bg-red-100:not(.h-2) {
   background: linear-gradient(135deg, #000000 0%, hsl(0, 84%, 60%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-yellow-500:not(.h-2),
 .super-dark .bg-yellow-100:not(.h-2) {
   background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 56%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-blue-500,
 .super-dark .bg-blue-100 {
   background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 70%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-purple-500,
 .super-dark .bg-purple-100 {
   background: linear-gradient(135deg, #000000 0%, hsl(280, 91%, 70%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-orange-500 {
   background: linear-gradient(135deg, #000000 0%, hsl(25, 96%, 56%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-indigo-500 {
   background: linear-gradient(135deg, #000000 0%, hsl(240, 91%, 70%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-pink-500 {
