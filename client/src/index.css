@@ -712,9 +712,9 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* Button hover states - enhanced */
-.super-dark button:hover,
-.super-dark [class*="btn"]:hover {
+/* Button hover states - enhanced (excluding nav buttons) */
+.super-dark button:not(nav button):hover,
+.super-dark [class*="btn"]:not(nav button):hover {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   border: 1px solid #ffffff !important;
   transform: translateY(-1px);
@@ -846,25 +846,31 @@ nav button:active {
   transform: none !important;
 }
 
-/* Navigation button hover states with theme-aware styling */
+/* Navigation button hover states with theme-aware styling - high specificity to override universal rules */
+header nav button:hover,
 nav button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 
 /* Light theme hover */
+html.light header nav button:hover,
 html.light nav button:hover {
   border: 1px solid #000000 !important;
   background: rgba(0, 0, 0, 0.05) !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 
 /* Super dark theme hover with gradient */
+html.super-dark header nav button:hover,
 html.super-dark nav button:hover {
   border: 1px solid #ffffff !important;
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 
 /* Status banner date/time button hover states - more specific selector to avoid conflict with nav buttons */
