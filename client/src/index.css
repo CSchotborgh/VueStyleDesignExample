@@ -848,7 +848,6 @@ nav button:active {
 nav button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
-  transform: translateY(-1px);
 }
 
 /* Light theme hover */
@@ -868,7 +867,6 @@ html.super-dark nav button:hover {
 header button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
-  transform: translateY(-1px);
 }
 
 /* Light theme status banner button hover */
