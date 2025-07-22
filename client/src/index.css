@@ -977,6 +977,15 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #060511 0%, #0c0826 100%);
 }
 
+/* Remove all borders and outlines from "Log Entries" text */
+span.outline-none.border-none,
+span:contains("Log Entries") {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
 /* Ultra-specific targeting for HeaderNavigation buttons to override all universal rules */
 .bg-navy-800 nav.flex.items-center.space-x-6 button,
 .bg-navy-800 nav button,
