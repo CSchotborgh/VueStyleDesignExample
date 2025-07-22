@@ -938,6 +938,50 @@ html.super-dark nav button:hover {
   box-shadow: none !important;
 }
 
+/* Prevent body movement during navigation hover - lock down header structure */
+header {
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+header *,
+nav *,
+nav button * {
+  box-sizing: border-box !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* Lock navigation container dimensions */
+nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.5rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ensure consistent button sizing */
+nav button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Prevent any scrollbars or overflow that could cause movement */
+body {
+  overflow-x: hidden !important;
+}
+
+html, body {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 /* Events Log Scroll Bar Styling */
 .max-h-96::-webkit-scrollbar {
   width: 8px;
