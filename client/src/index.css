@@ -279,21 +279,21 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Color variants */
-.super-dark .bg-green-500,
-.super-dark .bg-green-100 {
+/* Color variants - exclude progress bars from gradients */
+.super-dark .bg-green-500:not(.h-2),
+.super-dark .bg-green-100:not(.h-2) {
   background: linear-gradient(135deg, #000000 0%, hsl(142, 76%, 50%) 30%, #000033 100%);
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-.super-dark .bg-red-500,
-.super-dark .bg-red-100 {
+.super-dark .bg-red-500:not(.h-2),
+.super-dark .bg-red-100:not(.h-2) {
   background: linear-gradient(135deg, #000000 0%, hsl(0, 84%, 60%) 30%, #000033 100%);
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-.super-dark .bg-yellow-500,
-.super-dark .bg-yellow-100 {
+.super-dark .bg-yellow-500:not(.h-2),
+.super-dark .bg-yellow-100:not(.h-2) {
   background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 56%) 30%, #000033 100%);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -392,8 +392,8 @@
   border-color: hsl(0, 0%, 100%);
 }
 
-/* Make sure all rounded elements get gradient backgrounds */
-.super-dark [class*="rounded"] {
+/* Make sure all rounded elements get gradient backgrounds - exclude progress bars */
+.super-dark [class*="rounded"]:not(.h-2) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -404,8 +404,8 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Apply gradients to any element with background classes */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]) {
+/* Apply gradients to any element with background classes - exclude progress bars */
+.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not(.h-2) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
