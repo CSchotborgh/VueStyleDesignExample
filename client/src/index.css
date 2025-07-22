@@ -134,11 +134,11 @@
   --info: hsl(217, 91%, 70%);
   
   /* Diagonal gradient variables for super dark mode */
-  --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 100%);
-  --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 100%);
-  --super-dark-gradient-3: linear-gradient(135deg, #000000 0%, #000033 100%);
-  --super-dark-gradient-4: linear-gradient(135deg, #000000 0%, #000033 100%);
-  --super-dark-gradient-5: linear-gradient(135deg, #000000 0%, #000033 100%);
+  --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
+  --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
+  --super-dark-gradient-3: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
+  --super-dark-gradient-4: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
+  --super-dark-gradient-5: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
 }
 
 /* Super dark theme diagonal gradients for all UI elements */
