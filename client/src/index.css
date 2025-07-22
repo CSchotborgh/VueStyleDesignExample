@@ -218,8 +218,9 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Dialogs and modals - exclude modal backdrop */
-.super-dark .fixed.z-50:not([style*="rgba"]) {
+/* Dialogs and modals - only apply to modal content, not backdrop */
+.super-dark .fixed.z-50 > div:not(.fixed),
+.super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -227,10 +228,7 @@
 /* Ensure modal backdrop transparency works in super dark mode */
 .super-dark .fixed.inset-0.z-50[style*="backgroundColor"] {
   background: none !important;
-}
-
-.super-dark .fixed.inset-0.z-50[style*="rgba(0, 0, 0"] {
-  background: none !important;
+  border: none !important;
 }
 
 /* Sidebars */
