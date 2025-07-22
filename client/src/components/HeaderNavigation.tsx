@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Lock } from "lucide-react";
 import LoginModal from "./LoginModal";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function HeaderNavigation() {
   const [location, setLocation] = useLocation();
@@ -52,6 +53,7 @@ export default function HeaderNavigation() {
                   <span>{item.label}</span>
                 </button>
               ))}
+              <ThemeToggle />
             </nav>
           </div>
         </div>

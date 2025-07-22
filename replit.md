@@ -10,6 +10,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 22, 2025**: Implemented day/night theme toggle for entire site
+  - Created ThemeProvider context with localStorage persistence
+  - Added ThemeToggle component with sun/moon icons in header navigation
+  - Configured Tailwind CSS with dark mode class support
+  - Implemented light theme with simplified colors matching attached image reference
+  - Added CSS custom properties for theme-aware styling
+  - Light mode uses white/light gray backgrounds, dark text for simplified interface
+  - Dark mode maintains existing navy color scheme for industrial interface
+  - Theme toggle positioned in header navigation for easy access
+
 - **January 21, 2025**: Created separate WEAR LEVEL DESCRIPTION display in system section
   - Split WEAR LEVEL DESCRIPTION from Flash Wear Level into dedicated section
   - Positioned side-by-side with Flash Wear Level in grid layout
