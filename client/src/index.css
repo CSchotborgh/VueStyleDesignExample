@@ -710,12 +710,12 @@
   box-sizing: border-box !important;
 }
 
-/* Universal hover states for all super dark mode UI elements - transparent borders on hover */
+/* Universal hover states for all super dark mode UI elements - keep borders static */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
-  transition: border-color 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for cards - white borders by default */
@@ -725,14 +725,14 @@
   box-sizing: border-box !important;
 }
 
-/* Card hover states - transparent borders on hover */
+/* Card hover states - keep borders static */
 .super-dark .card:hover,
 .super-dark [class*="card"]:hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: border-color 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for buttons - white borders by default */
@@ -742,14 +742,14 @@
   box-sizing: border-box !important;
 }
 
-/* Button hover states - transparent borders on hover (excluding nav buttons) */
+/* Button hover states - keep borders static (excluding nav buttons) */
 .super-dark button:not(nav button):hover,
 .super-dark [class*="btn"]:not(nav button):hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: border-color 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Toggle switch hover - transparent */
@@ -771,15 +771,15 @@
   box-sizing: border-box !important;
 }
 
-/* Input field hover states - transparent borders on hover */
+/* Input field hover states - keep borders static */
 .super-dark input:hover,
 .super-dark select:hover,
 .super-dark textarea:hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: border-color 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for status pills - white borders by default */
@@ -792,31 +792,47 @@
   box-sizing: border-box !important;
 }
 
-/* Status pill hover states - transparent borders on hover */
+/* Status pill hover states - keep borders static */
 .super-dark .bg-success:hover,
 .super-dark .bg-green-500:hover,
 .super-dark .bg-warning:hover,
 .super-dark .bg-yellow-500:hover,
 .super-dark .bg-info:hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: border-color 0.2s ease-in-out;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Accordion and collapsible hover states - transparent */
+/* Accordion and collapsible base borders */
+.super-dark [data-state="open"],
+.super-dark [data-state="closed"] {
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+}
+
+/* Accordion and collapsible hover states - keep borders static */
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
   background: transparent !important;
   border: 2px solid #ffffff !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Navigation hover states - transparent */
+/* Navigation base borders */
+.super-dark .nav-item,
+.super-dark [class*="nav"] {
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+}
+
+/* Navigation hover states - keep borders static */
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
   background: transparent !important;
   border: 2px solid #ffffff !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Table row hover enhancement - transparent */
