@@ -443,14 +443,14 @@
 /* Hover states for interactive elements */
 .super-dark button:hover,
 .super-dark .btn:hover {
-  background: var(--super-dark-gradient-3);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark input:focus,
 .super-dark select:focus,
 .super-dark textarea:focus {
-  background: var(--super-dark-gradient-4);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
   outline: none;
   box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.3);
@@ -458,20 +458,20 @@
 
 /* Table row hover states */
 .super-dark tr:hover {
-  background: var(--super-dark-gradient-3) !important;
+  background: #060511 !important;
 }
 
 /* Status pill and badge hover states */
 .super-dark .bg-success:hover {
-  background: linear-gradient(135deg, #000000 0%, hsl(142, 76%, 60%) 30%, #000033 100%);
+  background: #060511 !important;
 }
 
 .super-dark .bg-warning:hover {
-  background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 66%) 30%, #000033 100%);
+  background: #060511 !important;
 }
 
 .super-dark .bg-info:hover {
-  background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 80%) 30%, #000033 100%);
+  background: #060511 !important;
 }
 
 /* Card variants */
@@ -707,7 +707,7 @@
 
 .super-dark .bg-navy-600:hover,
 .super-dark [class*="bg-navy-600"]:hover {
-  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
+  background: #060511 !important;
   border: 1px solid #ffffff !important;
 }
 
@@ -1230,7 +1230,7 @@ html.super-dark header nav.flex button:hover,
 html.super-dark header .flex.items-center.space-x-6 button:hover {
   transform: none !important;
   box-shadow: none !important;
-  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  background: #060511 !important;
   border: 1px solid #ffffff !important;
 }
 
