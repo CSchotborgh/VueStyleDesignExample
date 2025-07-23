@@ -10,6 +10,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **January 23, 2025**: Eliminated pixel shifting in Super Dark Mode by removing all transform properties and standardizing hover states
+  - Fixed body movement during hover interactions by removing translateY(), scale(), and box-shadow effects
+  - Standardized all hover states to use transparent backgrounds with consistent 2px white borders
+  - Removed all gradient hover effects in super dark mode as requested
+  - Applied uniform border thickness (2px) across all interactive elements for layout stability
+  - Eliminated transform properties: translateY(-2px), translateY(-1px), scale(1.05) that caused pixel shifting
+  - Consistent hover system: transparent backgrounds with white border highlights only
+  - Fixed navigation button border inconsistencies that contributed to layout movement
+  - All UI elements now maintain stable dimensions during hover interactions
 - **January 22, 2025**: Fixed navigation button layout shift and enhanced super dark mode with dual-color system and hybrid theming
   - Fixed padding issue that caused body movement when hovering over navigation buttons
   - Added transparent borders to navigation buttons by default to prevent layout shift during hover
