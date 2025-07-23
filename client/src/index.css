@@ -955,14 +955,24 @@ html.super-dark button[title*="hour format"] {
   box-sizing: border-box !important;
 }
 
-/* Dark and Super Dark themes: remove all hover effects from time toggle */
-html.dark button[title*="hour format"]:hover,
-html.super-dark button[title*="hour format"]:hover {
+/* Dark theme: remove all hover effects from time toggle */
+html.dark button[title*="hour format"]:hover {
   background: inherit !important;
   border: inherit !important;
   transform: none !important;
   box-shadow: none !important;
   cursor: pointer !important;
+}
+
+/* Super Dark theme: completely static time toggle - no hover effects */
+html.super-dark button[title*="hour format"]:hover {
+  background: inherit !important;
+  border: 2px solid #ffffff !important;
+  transform: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  color: inherit !important;
+  opacity: 1 !important;
 }
 
 nav button:focus,
