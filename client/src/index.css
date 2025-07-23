@@ -405,8 +405,8 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Apply gradients to any element with background classes - exclude progress bars and green buttons */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not(.h-2):not(.bg-success):not(.bg-green-500):not(.bg-green-600) {
+/* Apply gradients to any element with background classes - exclude progress bars, green buttons, and grid columns */
+.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not(.h-2):not(.bg-success):not(.bg-green-500):not(.bg-green-600):not(.grid):not([class*="grid-cols"]) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -693,9 +693,16 @@
 /* Events log table header styling in super dark mode */
 .super-dark .bg-navy-600,
 .super-dark [class*="bg-navy-600"] {
-  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  background: #060511 !important;
   border: 1px solid #ffffff !important;
   transition: background 0.2s ease-in-out;
+}
+
+/* Grid table headers should use solid colors */
+.super-dark .grid.grid-cols-6 .bg-navy-600,
+.super-dark .grid [class*="bg-navy-600"] {
+  background: #060511 !important;
+  border: 1px solid #ffffff !important;
 }
 
 .super-dark .bg-navy-600:hover,
@@ -862,6 +869,16 @@ html.super-dark .grid.grid-cols-6:hover {
 html.super-dark tbody tr:hover {
   background: rgba(128, 128, 128, 0.15) !important;
   transition: background 0.2s ease-in-out;
+}
+
+/* Grid cells should have transparent backgrounds by default */
+.super-dark .grid.grid-cols-6 > div {
+  background: transparent !important;
+}
+
+/* Grid table rows should have transparent backgrounds */
+.super-dark .grid.grid-cols-6 .border-b {
+  background: transparent !important;
 }
 
 /* Remove borders from all H1 elements */
