@@ -1139,19 +1139,7 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
   border: inherit !important;
 }
 
-/* COMPREHENSIVE STATIC SUPER DARK MODE - NO INTERACTIVE STATES */
-html.super-dark *:hover,
-html.super-dark *:active,
-html.super-dark *:focus {
-  background: inherit !important;
-  border: inherit !important;
-  color: inherit !important;
-  transform: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-  transition: none !important;
-  opacity: inherit !important;
-}
+/* SPECIFIC STATIC RULES FOR SUPER DARK MODE - NO BROAD UNIVERSAL RULE */
 
 /* Remove all borders and outlines from "Log Entries" text */
 span.outline-none.border-none {
