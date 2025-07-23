@@ -191,10 +191,10 @@
   background: var(--super-dark-gradient-2);
 }
 
-/* Interactive elements - preserve gradients for regular buttons, but allow green overrides */
+/* Interactive elements - use solid colors for buttons */
 .super-dark button:not(.bg-success):not(.bg-green-500):not(.bg-green-600),
 .super-dark .btn:not(.bg-success):not(.bg-green-500):not(.bg-green-600) {
-  background: var(--super-dark-gradient-2);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
@@ -265,17 +265,17 @@
 }
 
 .super-dark .bg-warning {
-  background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 56%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-info {
-  background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-destructive {
-  background: linear-gradient(135deg, #000000 0%, hsl(0, 84%, 60%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
@@ -289,79 +289,79 @@
 
 .super-dark .bg-red-500:not(.h-2),
 .super-dark .bg-red-100:not(.h-2) {
-  background: linear-gradient(135deg, #000000 0%, hsl(0, 84%, 60%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-yellow-500:not(.h-2),
 .super-dark .bg-yellow-100:not(.h-2) {
-  background: linear-gradient(135deg, #000000 0%, hsl(43, 96%, 56%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-blue-500,
 .super-dark .bg-blue-100 {
-  background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-purple-500,
 .super-dark .bg-purple-100 {
-  background: linear-gradient(135deg, #000000 0%, hsl(280, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-orange-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(25, 96%, 56%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-indigo-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(240, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 2px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-pink-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(320, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-teal-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(170, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-cyan-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(190, 91%, 70%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-rose-500 {
-  background: linear-gradient(135deg, #000000 0%, hsl(350, 84%, 60%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-emerald-500,
 .super-dark .bg-emerald-100 {
-  background: linear-gradient(135deg, #000000 0%, hsl(160, 76%, 50%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-amber-500,
 .super-dark .bg-amber-100 {
-  background: linear-gradient(135deg, #000000 0%, hsl(45, 96%, 56%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-slate-500,
 .super-dark .bg-slate-100 {
-  background: linear-gradient(135deg, #000000 0%, hsl(215, 16%, 47%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
 .super-dark .bg-gray-100,
 .super-dark .bg-gray-600 {
-  background: linear-gradient(135deg, #000000 0%, hsl(220, 9%, 46%) 30%, #000033 100%);
+  background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
