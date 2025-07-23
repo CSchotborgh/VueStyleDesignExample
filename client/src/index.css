@@ -775,11 +775,11 @@
 .super-dark input:hover,
 .super-dark select:hover,
 .super-dark textarea:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
+  background: inherit !important;
+  border: inherit !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: background 0.2s ease-in-out;
+  transition: none !important;
 }
 
 /* Base borders for status pills - white borders by default */
@@ -792,17 +792,17 @@
   box-sizing: border-box !important;
 }
 
-/* Status pill hover states - keep borders static */
+/* Status pill hover states - completely static */
 .super-dark .bg-success:hover,
 .super-dark .bg-green-500:hover,
 .super-dark .bg-warning:hover,
 .super-dark .bg-yellow-500:hover,
 .super-dark .bg-info:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
+  background: inherit !important;
+  border: inherit !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: background 0.2s ease-in-out;
+  transition: none !important;
 }
 
 /* Accordion and collapsible base borders */
@@ -812,12 +812,12 @@
   box-sizing: border-box !important;
 }
 
-/* Accordion and collapsible hover states - keep borders static */
+/* Accordion and collapsible hover states - completely static */
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  border: inherit !important;
+  transition: none !important;
 }
 
 /* Navigation base borders */
@@ -827,41 +827,41 @@
   box-sizing: border-box !important;
 }
 
-/* Navigation hover states - keep borders static */
+/* Navigation hover states - completely static */
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  border: inherit !important;
+  transition: none !important;
 }
 
-/* Table row hover enhancement - transparent */
+/* Table row hover - completely static */
 .super-dark tr:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
-/* Events log table body rows hover - transparent */
+/* Events log table body rows hover - completely static */
 .super-dark tbody tr:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
-/* Events log table data cells hover - transparent */
+/* Events log table data cells hover - completely static */
 .super-dark td:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
-/* Super dark theme Events Log grid-based table hover states */
+/* Super dark theme Events Log grid-based table hover - completely static */
 html.super-dark .grid.grid-cols-6:hover {
-  background: rgba(128, 128, 128, 0.15) !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
 html.super-dark tbody tr:hover {
-  background: rgba(128, 128, 128, 0.15) !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
 /* Light theme Events Log table hover states */
@@ -891,11 +891,11 @@ html.dark tbody tr:hover {
   transition: background 0.2s ease-in-out;
 }
 
-/* Modal and dialog hover states - transparent */
+/* Modal and dialog hover states - completely static */
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
+  background: inherit !important;
+  border: inherit !important;
 }
 
 /* Icon hover states */
@@ -905,17 +905,17 @@ html.dark tbody tr:hover {
   transition: color 0.2s ease-in-out;
 }
 
-/* Progress bar hover states - transparent */
+/* Progress bar hover states - completely static */
 .super-dark .progress:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
+  background: inherit !important;
+  transition: none !important;
 }
 
-/* Toast hover states - transparent */
+/* Toast hover states - completely static */
 .super-dark .toast:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
-  transition: border-color 0.2s ease-in-out;
+  background: inherit !important;
+  border: inherit !important;
+  transition: none !important;
 }
 
 /* Remove header borders in light and super-dark themes */
@@ -1001,13 +1001,14 @@ html.light nav button:hover {
   box-shadow: none !important;
 }
 
-/* Super dark theme hover - transparent */
+/* Super dark theme hover - completely static */
 html.super-dark header nav button:hover,
 html.super-dark nav button:hover {
-  border: 2px solid transparent !important;
-  background: transparent !important;
+  border: inherit !important;
+  background: inherit !important;
   transform: none !important;
   box-shadow: none !important;
+  transition: none !important;
 }
 
 /* Prevent body movement during navigation hover - lock down header structure */
