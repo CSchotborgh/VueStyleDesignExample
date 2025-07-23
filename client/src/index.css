@@ -1139,7 +1139,86 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
   border: inherit !important;
 }
 
-/* SPECIFIC STATIC RULES FOR SUPER DARK MODE - NO BROAD UNIVERSAL RULE */
+/* COMPLETE STATIC SUPER DARK MODE - ALL ELEMENTS */
+html.super-dark button:hover,
+html.super-dark button:active,
+html.super-dark button:focus,
+html.super-dark input:hover,
+html.super-dark input:active,
+html.super-dark input:focus,
+html.super-dark select:hover,
+html.super-dark select:active,
+html.super-dark select:focus,
+html.super-dark textarea:hover,
+html.super-dark textarea:active,
+html.super-dark textarea:focus,
+html.super-dark a:hover,
+html.super-dark a:active,
+html.super-dark a:focus,
+html.super-dark div:hover,
+html.super-dark span:hover,
+html.super-dark p:hover,
+html.super-dark table:hover,
+html.super-dark tr:hover,
+html.super-dark td:hover,
+html.super-dark th:hover,
+html.super-dark nav:hover,
+html.super-dark header:hover,
+html.super-dark main:hover,
+html.super-dark section:hover,
+html.super-dark article:hover,
+html.super-dark aside:hover,
+html.super-dark footer:hover,
+html.super-dark ul:hover,
+html.super-dark li:hover,
+html.super-dark [class*="bg-"]:hover,
+html.super-dark [class*="border-"]:hover,
+html.super-dark [class*="text-"]:hover,
+html.super-dark [class*="card"]:hover,
+html.super-dark [class*="pill"]:hover,
+html.super-dark [class*="badge"]:hover,
+html.super-dark [class*="status"]:hover,
+html.super-dark [data-state]:hover,
+html.super-dark [role]:hover,
+html.super-dark svg:hover,
+html.super-dark path:hover {
+  background: inherit !important;
+  border: inherit !important;
+  color: inherit !important;
+  transform: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: none !important;
+  opacity: inherit !important;
+  cursor: inherit !important;
+}
+
+/* Additional pseudo-states for complete static behavior */
+html.super-dark *:before:hover,
+html.super-dark *:after:hover,
+html.super-dark *:first-child:hover,
+html.super-dark *:last-child:hover,
+html.super-dark *:nth-child(odd):hover,
+html.super-dark *:nth-child(even):hover {
+  background: inherit !important;
+  border: inherit !important;
+  color: inherit !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Disable all Tailwind hover variants */
+html.super-dark .hover\\:bg-\\*:hover,
+html.super-dark .hover\\:text-\\*:hover,
+html.super-dark .hover\\:border-\\*:hover,
+html.super-dark .hover\\:opacity-\\*:hover,
+html.super-dark .hover\\:shadow-\\*:hover {
+  background: inherit !important;
+  color: inherit !important;
+  border: inherit !important;
+  opacity: inherit !important;
+  box-shadow: none !important;
+}
 
 /* Remove all borders and outlines from "Log Entries" text */
 span.outline-none.border-none {
