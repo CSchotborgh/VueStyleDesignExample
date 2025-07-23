@@ -874,6 +874,24 @@ h1 {
   outline: none !important;
 }
 
+/* Remove borders from text-white elements containing edgerack */
+.text-white {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none !important;
+}
+
+/* Specific targeting for EDGERACK text elements */
+span.text-white {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
 /* Light theme Events Log grid-based table hover states */
 html.light .grid.grid-cols-6:hover {
   background: rgba(0, 0, 0, 0.03) !important;
