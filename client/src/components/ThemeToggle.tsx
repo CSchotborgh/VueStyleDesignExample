@@ -1,4 +1,4 @@
-import { Sun, Moon, Circle } from "lucide-react";
+import { Sun, Moon, Zap } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +12,7 @@ export function ThemeToggle() {
       case "dark":
         return <Moon className="h-4 w-4 text-blue-400 hover:text-blue-300 transition-colors stroke-1" />;
       case "super-dark":
-        return <Circle className="h-4 w-4 text-purple-400 hover:text-purple-300 transition-colors stroke-1" />;
+        return <Zap className="h-4 w-4 text-purple-400 hover:text-purple-300 transition-colors stroke-1" />;
       default:
         return <Moon className="h-4 w-4 text-blue-400 hover:text-blue-300 transition-colors stroke-1" />;
     }
