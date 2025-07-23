@@ -686,8 +686,8 @@
 
 .super-dark .bg-info:hover,
 .super-dark [class*="bg-info"]:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: #5555ee !important;
+  border: 1px solid #ffffff !important;
 }
 
 /* Events log table header styling in super dark mode */
@@ -700,8 +700,8 @@
 
 .super-dark .bg-navy-600:hover,
 .super-dark [class*="bg-navy-600"]:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: linear-gradient(135deg, #060511 0%, #333366 50%, #0c0826 100%) !important;
+  border: 1px solid #ffffff !important;
 }
 
 /* Base borders for all super dark mode UI elements - white borders by default */
@@ -710,12 +710,12 @@
   box-sizing: border-box !important;
 }
 
-/* Universal hover states - completely static */
+/* Universal hover states for all super dark mode UI elements - keep borders static */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
-  transition: none !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for cards - white borders by default */
@@ -725,14 +725,14 @@
   box-sizing: border-box !important;
 }
 
-/* Card hover states - completely static */
+/* Card hover states - keep borders static */
 .super-dark .card:hover,
 .super-dark [class*="card"]:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for buttons - white borders by default */
@@ -742,25 +742,25 @@
   box-sizing: border-box !important;
 }
 
-/* Button hover states - completely static (excluding nav buttons) */
+/* Button hover states - keep borders static (excluding nav buttons) */
 .super-dark button:not(nav button):hover,
 .super-dark [class*="btn"]:not(nav button):hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Toggle switch hover - completely static */
+/* Toggle switch hover - transparent */
 .super-dark [role="switch"]:hover,
 .super-dark .switch:hover,
 .super-dark [data-component-name="Switch"]:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
+  transition: border-color 0.2s ease-in-out;
 }
 
 /* Base borders for inputs - white borders by default */
@@ -775,11 +775,11 @@
 .super-dark input:hover,
 .super-dark select:hover,
 .super-dark textarea:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Base borders for status pills - white borders by default */
@@ -792,17 +792,17 @@
   box-sizing: border-box !important;
 }
 
-/* Status pill hover states - completely static */
+/* Status pill hover states - keep borders static */
 .super-dark .bg-success:hover,
 .super-dark .bg-green-500:hover,
 .super-dark .bg-warning:hover,
 .super-dark .bg-yellow-500:hover,
 .super-dark .bg-info:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Accordion and collapsible base borders */
@@ -812,12 +812,12 @@
   box-sizing: border-box !important;
 }
 
-/* Accordion and collapsible hover states - completely static */
+/* Accordion and collapsible hover states - keep borders static */
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
-  background: inherit !important;
-  border: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Navigation base borders */
@@ -827,41 +827,41 @@
   box-sizing: border-box !important;
 }
 
-/* Navigation hover states - completely static */
+/* Navigation hover states - keep borders static */
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
-  background: inherit !important;
-  border: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Table row hover - completely static */
+/* Table row hover enhancement - transparent */
 .super-dark tr:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Events log table body rows hover - completely static */
+/* Events log table body rows hover - transparent */
 .super-dark tbody tr:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Events log table data cells hover - completely static */
+/* Events log table data cells hover - transparent */
 .super-dark td:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Super dark theme Events Log grid-based table hover - completely static */
+/* Super dark theme Events Log grid-based table hover states */
 html.super-dark .grid.grid-cols-6:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: rgba(128, 128, 128, 0.15) !important;
+  transition: background 0.2s ease-in-out;
 }
 
 html.super-dark tbody tr:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: rgba(128, 128, 128, 0.15) !important;
+  transition: background 0.2s ease-in-out;
 }
 
 /* Light theme Events Log table hover states */
@@ -891,11 +891,11 @@ html.dark tbody tr:hover {
   transition: background 0.2s ease-in-out;
 }
 
-/* Modal and dialog hover states - completely static */
+/* Modal and dialog hover states - transparent */
 .super-dark .modal:hover,
 .super-dark .dialog:hover {
-  background: inherit !important;
-  border: inherit !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
 }
 
 /* Icon hover states */
@@ -905,17 +905,17 @@ html.dark tbody tr:hover {
   transition: color 0.2s ease-in-out;
 }
 
-/* Progress bar hover states - completely static */
+/* Progress bar hover states - transparent */
 .super-dark .progress:hover {
-  background: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Toast hover states - completely static */
+/* Toast hover states - transparent */
 .super-dark .toast:hover {
-  background: inherit !important;
-  border: inherit !important;
-  transition: none !important;
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
+  transition: border-color 0.2s ease-in-out;
 }
 
 /* Remove header borders in light and super-dark themes */
@@ -935,16 +935,11 @@ nav button {
   transform: none !important;
 }
 
-/* Prevent any button visual changes in super dark mode */
-html.super-dark button:hover,
-html.super-dark button:active,
-html.super-dark button:focus {
+/* Prevent any button transforms, especially for time toggle */
+button:hover,
+button:active,
+button:focus {
   transform: none !important;
-  background: inherit !important;
-  border: inherit !important;
-  box-shadow: none !important;
-  outline: none !important;
-  transition: none !important;
 }
 
 /* Specific override for time toggle button - prevent movement in dark themes */
@@ -954,48 +949,15 @@ button[title*="hour format"] {
   transition: color 0.2s ease-in-out !important;
 }
 
-/* Base borders for time toggle button in super dark mode - no border */
-html.super-dark button[title*="hour format"] {
-  border: 2px solid transparent !important;
-  box-sizing: border-box !important;
-}
-
-/* Dark theme: remove all hover effects from time toggle */
-html.dark button[title*="hour format"]:hover {
-  background: inherit !important;
-  border: inherit !important;
-  transform: none !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
-}
-
-/* Super Dark theme: completely static time toggle - no effects whatsoever */
-html.super-dark button[title*="hour format"]:hover,
-html.super-dark button[title*="hour format"]:active,
-html.super-dark button[title*="hour format"]:focus {
-  background: inherit !important;
+/* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
+html.dark button[title*="hour format"]:hover,
+html.super-dark button[title*="hour format"]:hover {
+  background: transparent !important;
   border: 2px solid transparent !important;
   transform: none !important;
   box-shadow: none !important;
-  cursor: pointer !important;
-  color: inherit !important;
-  opacity: 1 !important;
-  outline: none !important;
-  transition: none !important;
 }
 
-/* Super Dark Mode - remove all focus/active states for nav buttons */
-html.super-dark nav button:focus,
-html.super-dark nav button:active {
-  border: inherit !important;
-  outline: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-  background: inherit !important;
-  transition: none !important;
-}
-
-/* Other themes nav button focus/active */
 nav button:focus,
 nav button:active {
   border: 2px solid transparent !important;
@@ -1022,14 +984,13 @@ html.light nav button:hover {
   box-shadow: none !important;
 }
 
-/* Super dark theme hover - completely static */
+/* Super dark theme hover - transparent */
 html.super-dark header nav button:hover,
 html.super-dark nav button:hover {
-  border: inherit !important;
-  background: inherit !important;
+  border: 2px solid transparent !important;
+  background: transparent !important;
   transform: none !important;
   box-shadow: none !important;
-  transition: none !important;
 }
 
 /* Prevent body movement during navigation hover - lock down header structure */
@@ -1122,7 +1083,7 @@ html.light .max-h-96::-webkit-scrollbar-thumb:hover {
   background: #9ca3af; /* gray-400 equivalent */
 }
 
-/* Super dark theme scroll bar - static */
+/* Super dark theme scroll bar */
 html.super-dark .max-h-96::-webkit-scrollbar-track {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
   border-radius: 4px;
@@ -1135,89 +1096,8 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb {
 }
 
 html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: inherit !important;
-  border: inherit !important;
-}
-
-/* COMPLETE STATIC SUPER DARK MODE - ALL ELEMENTS */
-html.super-dark button:hover,
-html.super-dark button:active,
-html.super-dark button:focus,
-html.super-dark input:hover,
-html.super-dark input:active,
-html.super-dark input:focus,
-html.super-dark select:hover,
-html.super-dark select:active,
-html.super-dark select:focus,
-html.super-dark textarea:hover,
-html.super-dark textarea:active,
-html.super-dark textarea:focus,
-html.super-dark a:hover,
-html.super-dark a:active,
-html.super-dark a:focus,
-html.super-dark div:hover,
-html.super-dark span:hover,
-html.super-dark p:hover,
-html.super-dark table:hover,
-html.super-dark tr:hover,
-html.super-dark td:hover,
-html.super-dark th:hover,
-html.super-dark nav:hover,
-html.super-dark header:hover,
-html.super-dark main:hover,
-html.super-dark section:hover,
-html.super-dark article:hover,
-html.super-dark aside:hover,
-html.super-dark footer:hover,
-html.super-dark ul:hover,
-html.super-dark li:hover,
-html.super-dark [class*="bg-"]:hover,
-html.super-dark [class*="border-"]:hover,
-html.super-dark [class*="text-"]:hover,
-html.super-dark [class*="card"]:hover,
-html.super-dark [class*="pill"]:hover,
-html.super-dark [class*="badge"]:hover,
-html.super-dark [class*="status"]:hover,
-html.super-dark [data-state]:hover,
-html.super-dark [role]:hover,
-html.super-dark svg:hover,
-html.super-dark path:hover {
-  background: inherit !important;
-  border: inherit !important;
-  color: inherit !important;
-  transform: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-  transition: none !important;
-  opacity: inherit !important;
-  cursor: inherit !important;
-}
-
-/* Additional pseudo-states for complete static behavior */
-html.super-dark *:before:hover,
-html.super-dark *:after:hover,
-html.super-dark *:first-child:hover,
-html.super-dark *:last-child:hover,
-html.super-dark *:nth-child(odd):hover,
-html.super-dark *:nth-child(even):hover {
-  background: inherit !important;
-  border: inherit !important;
-  color: inherit !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-/* Disable all Tailwind hover variants */
-html.super-dark .hover\\:bg-\\*:hover,
-html.super-dark .hover\\:text-\\*:hover,
-html.super-dark .hover\\:border-\\*:hover,
-html.super-dark .hover\\:opacity-\\*:hover,
-html.super-dark .hover\\:shadow-\\*:hover {
-  background: inherit !important;
-  color: inherit !important;
-  border: inherit !important;
-  opacity: inherit !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
+  border: 1px solid #ffffff;
 }
 
 /* Remove all borders and outlines from "Log Entries" text */
