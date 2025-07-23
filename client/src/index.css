@@ -738,7 +738,7 @@
 /* Base borders for buttons - white borders by default */
 .super-dark button:not([class*="nav"]):not(nav button),
 .super-dark [class*="btn"]:not([class*="nav"]):not(nav button) {
-  border: 1.5px solid #ffffff !important;
+  border: 3px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -746,7 +746,7 @@
 .super-dark button:not(nav button):hover,
 .super-dark [class*="btn"]:not(nav button):hover {
   background: transparent !important;
-  border: 1.5px solid #ffffff !important;
+  border: 3px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: background 0.2s ease-in-out;
