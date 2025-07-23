@@ -891,11 +891,28 @@ html.dark tbody tr:hover {
   transition: background 0.2s ease-in-out;
 }
 
-/* Modal and dialog hover states - transparent */
-.super-dark .modal:hover,
-.super-dark .dialog:hover {
-  background: transparent !important;
+/* Modal and dialog base borders */
+.super-dark .modal,
+.super-dark .dialog,
+.super-dark [role="dialog"],
+.super-dark [data-dialog],
+.super-dark .fixed.z-50 > div:not(.fixed),
+.super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
   border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+}
+
+/* Modal and dialog hover states - opaque focus */
+.super-dark .modal:hover,
+.super-dark .dialog:hover,
+.super-dark [role="dialog"]:hover,
+.super-dark [data-dialog]:hover,
+.super-dark .fixed.z-50 > div:not(.fixed):hover,
+.super-dark .fixed.z-50 .rounded-lg:not(.fixed):hover {
+  background: var(--super-dark-gradient-2) !important;
+  border: 2px solid #ffffff !important;
+  opacity: 1 !important;
+  transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
 
 /* Icon hover states */
