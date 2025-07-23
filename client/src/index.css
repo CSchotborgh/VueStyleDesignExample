@@ -25,7 +25,7 @@
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
   --radius: 0.5rem;
-  
+
   /* Custom EDGERACK colors */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
@@ -34,7 +34,7 @@
   --success: hsl(142, 76%, 36%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
-  
+
   /* Light theme colors */
   --light-bg: hsl(210, 40%, 98%);
   --light-surface: hsl(0, 0%, 100%);
@@ -64,7 +64,7 @@
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
-  
+
   /* Dark theme custom colors */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
@@ -92,7 +92,7 @@
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(210, 40%, 98%);
   --ring: hsl(215, 20%, 65%);
-  
+
   /* Light theme custom colors */
   --navy-900: hsl(210, 40%, 98%);
   --navy-800: hsl(0, 0%, 100%);
@@ -124,7 +124,7 @@
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
-  
+
   /* Super dark theme custom colors using dark mode values */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
@@ -133,13 +133,13 @@
   --success: hsl(142, 76%, 36%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
-  
+
   /* Active text color */
   --active-text: #339966;
-  
+
   /* Live data color */
   --live-data-text: #ffffff;
-  
+
   /* Diagonal gradient variables for super dark mode */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -864,7 +864,17 @@ html.super-dark tbody tr:hover {
   transition: background 0.2s ease-in-out;
 }
 
-/* Light theme Events Log table hover states */
+/* Remove borders from all H1 elements */
+h1 {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none !important;
+}
+
+/* Light theme Events Log grid-based table hover states */
 html.light .grid.grid-cols-6:hover {
   background: rgba(0, 0, 0, 0.03) !important;
   transition: background 0.2s ease-in-out;
@@ -1327,19 +1337,19 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .bg-navy-900 {
     background-color: var(--navy-900);
   }
-  
+
   .bg-navy-800 {
     background-color: var(--navy-800);
   }
-  
+
   .bg-navy-700 {
     background-color: var(--navy-700);
   }
-  
+
   .bg-navy-600 {
     background-color: var(--navy-600);
   }
-  
+
   .border-navy-600 {
     border-color: var(--navy-600);
   }
@@ -1834,43 +1844,43 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .super-dark .text-gray-400 {
     color: hsl(0, 0%, 80%);
   }
-  
+
   .text-success {
     color: var(--success);
   }
-  
+
   .bg-success {
     background-color: var(--success);
   }
-  
+
   .text-warning {
     color: var(--warning);
   }
-  
+
   .bg-warning {
     background-color: var(--warning);
   }
-  
+
   .text-info {
     color: var(--info);
   }
-  
+
   .bg-info {
     background-color: var(--info);
   }
-  
+
   .hover\:bg-blue-600:hover {
     background-color: hsl(217, 91%, 50%);
   }
-  
+
   .focus\:ring-success:focus {
     --tw-ring-color: var(--success);
   }
-  
+
   .focus\:border-success:focus {
     border-color: var(--success);
   }
-  
+
   .font-lato {
     font-family: 'Lato', sans-serif;
   }
