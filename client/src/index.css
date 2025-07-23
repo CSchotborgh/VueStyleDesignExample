@@ -704,12 +704,25 @@
   border: 1px solid #ffffff !important;
 }
 
+/* Base borders for all super dark mode UI elements to prevent shifting */
+.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]) {
+  border: 2px solid transparent !important;
+  box-sizing: border-box !important;
+}
+
 /* Universal hover states for all super dark mode UI elements - transparent */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):hover {
   background: transparent !important;
   border: 2px solid #ffffff !important;
   transform: none !important;
   transition: border-color 0.2s ease-in-out;
+}
+
+/* Base borders for cards to prevent shifting */
+.super-dark .card,
+.super-dark [class*="card"] {
+  border: 2px solid transparent !important;
+  box-sizing: border-box !important;
 }
 
 /* Card hover states - transparent */
@@ -720,6 +733,13 @@
   transform: none !important;
   box-shadow: none !important;
   transition: border-color 0.2s ease-in-out;
+}
+
+/* Base borders for buttons to prevent shifting */
+.super-dark button:not([class*="nav"]):not(nav button),
+.super-dark [class*="btn"]:not([class*="nav"]):not(nav button) {
+  border: 2px solid transparent !important;
+  box-sizing: border-box !important;
 }
 
 /* Button hover states - transparent (excluding nav buttons) */
@@ -743,6 +763,14 @@
   transition: border-color 0.2s ease-in-out;
 }
 
+/* Base borders for inputs to prevent shifting */
+.super-dark input,
+.super-dark select,
+.super-dark textarea {
+  border: 2px solid transparent !important;
+  box-sizing: border-box !important;
+}
+
 /* Input field hover states - transparent */
 .super-dark input:hover,
 .super-dark select:hover,
@@ -752,6 +780,16 @@
   transform: none !important;
   box-shadow: none !important;
   transition: border-color 0.2s ease-in-out;
+}
+
+/* Base borders for status pills to prevent shifting */
+.super-dark .bg-success,
+.super-dark .bg-green-500,
+.super-dark .bg-warning,
+.super-dark .bg-yellow-500,
+.super-dark .bg-info {
+  border: 2px solid transparent !important;
+  box-sizing: border-box !important;
 }
 
 /* Status pill hover states - transparent */
