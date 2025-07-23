@@ -710,6 +710,19 @@
   box-sizing: border-box !important;
 }
 
+/* Text label spans and text elements in super dark mode */
+.super-dark span.text-white,
+.super-dark span.font-medium,
+.super-dark span[class*="text-"],
+.super-dark label,
+.super-dark .text-label,
+.super-dark [class*="label"] {
+  border: 1.5px solid #ffffff !important;
+  box-sizing: border-box !important;
+  padding: 2px 4px !important;
+  border-radius: 2px !important;
+}
+
 /* Universal hover states for all super dark mode UI elements - keep borders static */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not([data-replit-metadata*="StatusBanner.tsx"]):hover {
   background: transparent !important;
