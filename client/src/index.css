@@ -955,13 +955,14 @@ html.super-dark button[title*="hour format"] {
   box-sizing: border-box !important;
 }
 
-/* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
+/* Dark and Super Dark themes: remove all hover effects from time toggle */
 html.dark button[title*="hour format"]:hover,
 html.super-dark button[title*="hour format"]:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
+  background: inherit !important;
+  border: inherit !important;
   transform: none !important;
   box-shadow: none !important;
+  cursor: pointer !important;
 }
 
 nav button:focus,
