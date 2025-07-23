@@ -970,9 +970,15 @@ button[title*="hour format"] {
 html.dark button[title*="hour format"]:hover,
 html.super-dark button[title*="hour format"]:hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: none !important;
   transform: none !important;
   box-shadow: none !important;
+}
+
+/* Super dark theme timestamp button - completely remove borders */
+html.super-dark button[title*="hour format"] {
+  border: none !important;
+  background: transparent !important;
 }
 
 /* Exclude timestamp span from all hover effects in Super Dark Mode */
@@ -1197,10 +1203,15 @@ html.light .bg-navy-700 > div > div > div button:hover {
   transform: none !important;
 }
 
-/* Super dark theme status banner button hover */
+/* Super dark theme status banner button - remove border and hover effects */
+html.super-dark .bg-navy-700 > div > div > div button {
+  border: none !important;
+  background: transparent !important;
+}
+
 html.super-dark .bg-navy-700 > div > div > div button:hover {
-  border: 1px solid #ffffff !important;
-  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%) !important;
+  border: none !important;
+  background: transparent !important;
   transform: none !important;
 }
 
