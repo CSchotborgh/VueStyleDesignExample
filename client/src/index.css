@@ -711,7 +711,7 @@
 }
 
 /* Universal hover states for all super dark mode UI elements - keep borders static */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):hover {
+.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not([data-replit-metadata*="StatusBanner.tsx"]):hover {
   background: transparent !important;
   border: 2px solid #ffffff !important;
   transform: none !important;
@@ -973,6 +973,18 @@ html.super-dark button[title*="hour format"]:hover {
   border: 2px solid transparent !important;
   transform: none !important;
   box-shadow: none !important;
+}
+
+/* Exclude timestamp span from all hover effects in Super Dark Mode */
+.super-dark button[title*="hour format"] span:hover,
+.super-dark span[data-replit-metadata*="StatusBanner.tsx"]:hover {
+  background: inherit !important;
+  border: none !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 nav button:focus,

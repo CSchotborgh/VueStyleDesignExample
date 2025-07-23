@@ -10,7 +10,12 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- **January 23, 2025**: Eliminated pixel shifting in Super Dark Mode by removing all transform properties and standardizing hover states
+- **January 23, 2025**: Completed Super Dark Mode static border system with enhanced modal focus
+  - Made all white border lines permanently static in Super Dark Mode (always visible)
+  - Reversed hover behavior: borders remain white, only backgrounds become transparent on hover
+  - Added opaque modal focus on rollover for enhanced readability
+  - Removed all hover effects from StatusBanner timestamp element to maintain completely static appearance
+  - Eliminated pixel shifting by removing all transform properties and standardizing hover states
   - Fixed body movement during hover interactions by removing translateY(), scale(), and box-shadow effects
   - Standardized all hover states to use transparent backgrounds with consistent 2px white borders
   - Removed all gradient hover effects in super dark mode as requested
