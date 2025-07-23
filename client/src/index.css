@@ -949,11 +949,17 @@ button[title*="hour format"] {
   transition: color 0.2s ease-in-out !important;
 }
 
+/* Base borders for time toggle button in super dark mode */
+html.super-dark button[title*="hour format"] {
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+}
+
 /* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
 html.dark button[title*="hour format"]:hover,
 html.super-dark button[title*="hour format"]:hover {
   background: transparent !important;
-  border: 2px solid transparent !important;
+  border: 2px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
 }
