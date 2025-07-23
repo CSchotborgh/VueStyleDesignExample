@@ -706,14 +706,14 @@
 
 /* Base borders for all super dark mode UI elements - white borders by default */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]) {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
 /* Universal hover states for all super dark mode UI elements - keep borders static */
 .super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not([data-replit-metadata*="StatusBanner.tsx"]):hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   transition: background 0.2s ease-in-out;
 }
@@ -721,7 +721,7 @@
 /* Base borders for cards - white borders by default */
 .super-dark .card,
 .super-dark [class*="card"] {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -729,7 +729,7 @@
 .super-dark .card:hover,
 .super-dark [class*="card"]:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: background 0.2s ease-in-out;
@@ -738,7 +738,7 @@
 /* Base borders for buttons - white borders by default */
 .super-dark button:not([class*="nav"]):not(nav button),
 .super-dark [class*="btn"]:not([class*="nav"]):not(nav button) {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -746,7 +746,7 @@
 .super-dark button:not(nav button):hover,
 .super-dark [class*="btn"]:not(nav button):hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: background 0.2s ease-in-out;
@@ -757,7 +757,7 @@
 .super-dark .switch:hover,
 .super-dark [data-component-name="Switch"]:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: border-color 0.2s ease-in-out;
@@ -767,7 +767,7 @@
 .super-dark input,
 .super-dark select,
 .super-dark textarea {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -776,7 +776,7 @@
 .super-dark select:hover,
 .super-dark textarea:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: background 0.2s ease-in-out;
@@ -788,7 +788,7 @@
 .super-dark .bg-warning,
 .super-dark .bg-yellow-500,
 .super-dark .bg-info {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -799,7 +799,7 @@
 .super-dark .bg-yellow-500:hover,
 .super-dark .bg-info:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transform: none !important;
   box-shadow: none !important;
   transition: background 0.2s ease-in-out;
@@ -808,7 +808,7 @@
 /* Accordion and collapsible base borders */
 .super-dark [data-state="open"],
 .super-dark [data-state="closed"] {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -816,14 +816,14 @@
 .super-dark [data-state="open"]:hover,
 .super-dark [data-state="closed"]:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transition: background 0.2s ease-in-out;
 }
 
 /* Navigation base borders */
 .super-dark .nav-item,
 .super-dark [class*="nav"] {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -831,7 +831,7 @@
 .super-dark .nav-item:hover,
 .super-dark [class*="nav"]:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transition: background 0.2s ease-in-out;
 }
 
@@ -926,7 +926,7 @@ html.dark tbody tr:hover {
 .super-dark [data-dialog],
 .super-dark .fixed.z-50 > div:not(.fixed),
 .super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
 }
 
@@ -938,7 +938,7 @@ html.dark tbody tr:hover {
 .super-dark .fixed.z-50 > div:not(.fixed):hover,
 .super-dark .fixed.z-50 .rounded-lg:not(.fixed):hover {
   background: var(--super-dark-gradient-2) !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   opacity: 1 !important;
   transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
@@ -959,7 +959,7 @@ html.dark tbody tr:hover {
 /* Toast hover states - transparent */
 .super-dark .toast:hover {
   background: transparent !important;
-  border: 2px solid #ffffff !important;
+  border: 1px solid #ffffff !important;
   transition: border-color 0.2s ease-in-out;
 }
 
@@ -971,7 +971,7 @@ html.super-dark header {
 
 /* Remove all borders and outlines from navigation buttons */
 nav button {
-  border: 2px solid transparent !important; /* Transparent border to maintain consistent dimensions */
+  border: 1px solid transparent !important; /* Transparent border to maintain consistent dimensions */
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -1023,7 +1023,7 @@ html.super-dark button[title*="hour format"] {
 
 nav button:focus,
 nav button:active {
-  border: 2px solid transparent !important;
+  border: 1px solid transparent !important;
   outline: none !important;
   box-shadow: none !important;
   transform: none !important;
@@ -1032,7 +1032,7 @@ nav button:active {
 /* Navigation button hover states with theme-aware styling - high specificity to override universal rules */
 header nav button:hover,
 nav button:hover {
-  border: 2px solid transparent !important;
+  border: 1px solid transparent !important;
   background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
   box-shadow: none !important;
@@ -1041,7 +1041,7 @@ nav button:hover {
 /* Light theme hover */
 html.light header nav button:hover,
 html.light nav button:hover {
-  border: 2px solid transparent !important;
+  border: 1px solid transparent !important;
   background: rgba(0, 0, 0, 0.05) !important;
   transform: none !important;
   box-shadow: none !important;
@@ -1050,7 +1050,7 @@ html.light nav button:hover {
 /* Super dark theme hover - transparent */
 html.super-dark header nav button:hover,
 html.super-dark nav button:hover {
-  border: 2px solid transparent !important;
+  border: 1px solid transparent !important;
   background: transparent !important;
   transform: none !important;
   box-shadow: none !important;
