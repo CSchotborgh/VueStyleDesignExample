@@ -949,9 +949,9 @@ button[title*="hour format"] {
   transition: color 0.2s ease-in-out !important;
 }
 
-/* Base borders for time toggle button in super dark mode */
+/* Base borders for time toggle button in super dark mode - no border */
 html.super-dark button[title*="hour format"] {
-  border: 2px solid #ffffff !important;
+  border: 2px solid transparent !important;
   box-sizing: border-box !important;
 }
 
@@ -964,10 +964,10 @@ html.dark button[title*="hour format"]:hover {
   cursor: pointer !important;
 }
 
-/* Super Dark theme: completely static time toggle - no hover effects */
+/* Super Dark theme: completely static time toggle - no border, no hover effects */
 html.super-dark button[title*="hour format"]:hover {
   background: inherit !important;
-  border: 2px solid #ffffff !important;
+  border: 2px solid transparent !important;
   transform: none !important;
   box-shadow: none !important;
   cursor: pointer !important;
