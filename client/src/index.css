@@ -223,7 +223,7 @@
 }
 
 /* Dialogs and modals - only apply to modal content, not backdrop */
-.super-dark .fixed.z-50 > div:not(.fixed),
+.super-dark .fixed.z-50>div:not(.fixed),
 .super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
@@ -419,8 +419,8 @@
 .super-dark .container,
 .super-dark .grid,
 .super-dark .flex,
-.super-dark .space-y-4 > *,
-.super-dark .space-x-4 > * {
+.super-dark .space-y-4>*,
+.super-dark .space-x-4>* {
   background: var(--super-dark-gradient-2);
   border: 1px solid hsl(0, 0%, 100%);
 }
@@ -690,8 +690,7 @@
 
 /* Switch thumb styling */
 .super-dark [role="switch"] span,
-.super-dark .switch```text
- span,
+.super-dark .switch```text span,
 .super-dark [data-component-name="SwitchPrimitives.Thumb"] {
   background: #ffffff !important;
   border: 1px solid #000000 !important;
@@ -893,7 +892,7 @@ html.super-dark tbody tr:hover {
 }
 
 /* Grid cells should have transparent backgrounds by default */
-.super-dark .grid.grid-cols-6 > div {
+.super-dark .grid.grid-cols-6>div {
   background: transparent !important;
 }
 
@@ -962,7 +961,7 @@ html.dark tbody tr:hover {
 .super-dark .dialog,
 .super-dark [role="dialog"],
 .super-dark [data-dialog],
-.super-dark .fixed.z-50 > div:not(.fixed),
+.super-dark .fixed.z-50>div:not(.fixed),
 .super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
   border: 1px solid #ffffff !important;
   box-sizing: border-box !important;
@@ -973,7 +972,7 @@ html.dark tbody tr:hover {
 .super-dark .dialog:hover,
 .super-dark [role="dialog"]:hover,
 .super-dark [data-dialog]:hover,
-.super-dark .fixed.z-50 > div:not(.fixed):hover,
+.super-dark .fixed.z-50>div:not(.fixed):hover,
 .super-dark .fixed.z-50 .rounded-lg:not(.fixed):hover {
   background: var(--super-dark-gradient-2) !important;
   border: 1px solid #ffffff !important;
@@ -1092,7 +1091,8 @@ html.light header .text-gray-400 {
 
 /* Remove all borders and outlines from navigation buttons */
 nav button {
-  border: 1px solid transparent !important; /* Transparent border to maintain consistent dimensions */
+  border: 1px solid transparent !important;
+  /* Transparent border to maintain consistent dimensions */
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -1215,14 +1215,15 @@ body {
   overflow-x: hidden !important;
 }
 
-html, body {
+html,
+body {
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
 /* Prevent header space hover effects only */
-header > div:hover,
+header>div:hover,
 header .max-w-7xl:hover {
   background: transparent !important;
   cursor: default !important;
@@ -1240,31 +1241,37 @@ header .text-xl:hover {
 }
 
 .max-h-96::-webkit-scrollbar-track {
-  background: #374151; /* navy-700 equivalent */
+  background: #374151;
+  /* navy-700 equivalent */
   border-radius: 4px;
 }
 
 .max-h-96::-webkit-scrollbar-thumb {
-  background: #6b7280; /* gray-500 equivalent */
+  background: #6b7280;
+  /* gray-500 equivalent */
   border-radius: 4px;
   transition: background 0.2s ease;
 }
 
 .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af; /* gray-400 equivalent */
+  background: #9ca3af;
+  /* gray-400 equivalent */
 }
 
 /* Light theme scroll bar */
 html.light .max-h-96::-webkit-scrollbar-track {
-  background: #f3f4f6; /* gray-100 equivalent */
+  background: #f3f4f6;
+  /* gray-100 equivalent */
 }
 
 html.light .max-h-96::-webkit-scrollbar-thumb {
-  background: #d1d5db; /* gray-300 equivalent */
+  background: #d1d5db;
+  /* gray-300 equivalent */
 }
 
 html.light .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af; /* gray-400 equivalent */
+  background: #9ca3af;
+  /* gray-400 equivalent */
 }
 
 /* Super dark theme scroll bar */
@@ -1310,12 +1317,15 @@ header nav.flex button,
 header .flex.items-center.space-x-6 button {
   transform: none !important;
   box-shadow: none !important;
-  border: 1px solid transparent !important; /* Consistent transparent border */
+  border: 1px solid transparent !important;
+  /* Consistent transparent border */
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   display: flex !important;
   align-items: center !important;
-  gap: 0.25rem !important; /* Fixed gap instead of space-x-1 to prevent shifts */
-  padding: 6px 12px !important; /* Ensure consistent padding */
+  gap: 0.25rem !important;
+  /* Fixed gap instead of space-x-1 to prevent shifts */
+  padding: 6px 12px !important;
+  /* Ensure consistent padding */
   border-radius: 4px !important;
 }
 
@@ -1339,26 +1349,26 @@ html.super-dark header .flex.items-center.space-x-6 button:hover {
 }
 
 /* Status banner date/time button hover states - more specific selector to avoid conflict with nav buttons */
-.bg-navy-700 > div > div > div button:hover {
+.bg-navy-700>div>div>div button:hover {
   border: 1px solid #ffffff !important;
   background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
 }
 
 /* Light theme status banner button hover */
-html.light .bg-navy-700 > div > div > div button:hover {
+html.light .bg-navy-700>div>div>div button:hover {
   border: 1px solid #000000 !important;
   background: rgba(0, 0, 0, 0.05) !important;
   transform: none !important;
 }
 
 /* Super dark theme status banner button - remove border and hover effects */
-html.super-dark .bg-navy-700 > div > div > div button {
+html.super-dark .bg-navy-700>div>div>div button {
   border: none !important;
   background: transparent !important;
 }
 
-html.super-dark .bg-navy-700 > div > div > div button:hover {
+html.super-dark .bg-navy-700>div>div>div button:hover {
   border: none !important;
   background: transparent !important;
   transform: none !important;
@@ -1520,11 +1530,12 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
      =================================================================== */
 
   /* ===== HEADING ELEMENTS ===== */
-  
+
   /* H1 - Main Page Titles */
   .font-h1 {
     font-family: 'Lato', sans-serif;
-    font-size: 2.25rem; /* 36px */
+    font-size: 2.25rem;
+    /* 36px */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -1533,7 +1544,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* H2 - Section Headers */
   .font-h2 {
     font-family: 'Lato', sans-serif;
-    font-size: 1.875rem; /* 30px */
+    font-size: 1.875rem;
+    /* 30px */
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -1542,7 +1554,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* H3 - Subsection Headers */
   .font-h3 {
     font-family: 'Lato', sans-serif;
-    font-size: 1.5rem; /* 24px */
+    font-size: 1.5rem;
+    /* 24px */
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1550,7 +1563,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* H4 - Card/Component Headers */
   .font-h4 {
     font-family: 'Lato', sans-serif;
-    font-size: 1.25rem; /* 20px */
+    font-size: 1.25rem;
+    /* 20px */
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1558,7 +1572,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* H5 - Minor Headers */
   .font-h5 {
     font-family: 'Lato', sans-serif;
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
+    /* 18px */
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1566,7 +1581,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* H6 - Smallest Headers */
   .font-h6 {
     font-family: 'Lato', sans-serif;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
+    /* 16px */
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1576,7 +1592,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Body Large - Primary content */
   .font-body-lg {
     font-family: 'Lato', sans-serif;
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
+    /* 18px */
     font-weight: 400;
     line-height: 1.6;
   }
@@ -1584,7 +1601,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Body Regular - Standard content */
   .font-body {
     font-family: 'Lato', sans-serif;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
+    /* 16px */
     font-weight: 400;
     line-height: 1.5;
   }
@@ -1592,7 +1610,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Body Small - Secondary content */
   .font-body-sm {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 400;
     line-height: 1.5;
   }
@@ -1600,7 +1619,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Body Extra Small - Captions, metadata */
   .font-body-xs {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 400;
     line-height: 1.4;
   }
@@ -1610,7 +1630,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Label Large - Form labels */
   .font-label-lg {
     font-family: 'Lato', sans-serif;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
+    /* 16px */
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -1619,7 +1640,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Label Regular - Standard labels */
   .font-label {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -1628,7 +1650,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Label Small - Minor labels */
   .font-label-sm {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.02em;
@@ -1640,7 +1663,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Button Large */
   .font-button-lg {
     font-family: 'Lato', sans-serif;
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
+    /* 18px */
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0.01em;
@@ -1649,7 +1673,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Button Regular */
   .font-button {
     font-family: 'Lato', sans-serif;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
+    /* 16px */
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0.01em;
@@ -1658,7 +1683,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Button Small */
   .font-button-sm {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0.02em;
@@ -1669,7 +1695,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Display Large - Hero metrics */
   .font-display-lg {
     font-family: 'Lato', sans-serif;
-    font-size: 4rem; /* 64px */
+    font-size: 4rem;
+    /* 64px */
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -1678,7 +1705,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Display Regular - Large metrics */
   .font-display {
     font-family: 'Lato', sans-serif;
-    font-size: 3rem; /* 48px */
+    font-size: 3rem;
+    /* 48px */
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -1687,7 +1715,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Display Small - Medium metrics */
   .font-display-sm {
     font-family: 'Lato', sans-serif;
-    font-size: 2.25rem; /* 36px */
+    font-size: 2.25rem;
+    /* 36px */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -1696,7 +1725,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Metric Large - Temperature readings */
   .font-metric-lg {
     font-family: 'Lato', sans-serif;
-    font-size: 1.875rem; /* 30px */
+    font-size: 1.875rem;
+    /* 30px */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -1705,7 +1735,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Metric Regular - Standard readings */
   .font-metric {
     font-family: 'Lato', sans-serif;
-    font-size: 1.5rem; /* 24px */
+    font-size: 1.5rem;
+    /* 24px */
     font-weight: 700;
     line-height: 1.2;
   }
@@ -1713,7 +1744,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Metric Small - Minor readings */
   .font-metric-sm {
     font-family: 'Lato', sans-serif;
-    font-size: 1.25rem; /* 20px */
+    font-size: 1.25rem;
+    /* 20px */
     font-weight: 600;
     line-height: 1.2;
   }
@@ -1723,7 +1755,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Code Large */
   .font-code-lg {
     font-family: 'Courier New', 'Monaco', monospace;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
+    /* 16px */
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.02em;
@@ -1732,7 +1765,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Code Regular */
   .font-code {
     font-family: 'Courier New', 'Monaco', monospace;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.02em;
@@ -1741,7 +1775,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Code Small */
   .font-code-sm {
     font-family: 'Courier New', 'Monaco', monospace;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.03em;
@@ -1752,7 +1787,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Badge Text */
   .font-badge {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.05em;
@@ -1762,7 +1798,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Caption Text */
   .font-caption {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 400;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -1771,7 +1808,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Timestamp Text */
   .font-timestamp {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0.02em;
@@ -1780,7 +1818,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Status Text */
   .font-status {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0.02em;
@@ -1790,7 +1829,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Navigation Text */
   .font-nav {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0.01em;
@@ -1799,7 +1839,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Table Header Text */
   .font-table-header {
     font-family: 'Lato', sans-serif;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: 0.03em;
@@ -1809,7 +1850,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Table Cell Text */
   .font-table-cell {
     font-family: 'Lato', sans-serif;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
+    /* 14px */
     font-weight: 400;
     line-height: 1.4;
   }
@@ -1819,34 +1861,41 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Mobile responsive adjustments */
   @media (max-width: 768px) {
     .font-h1 {
-      font-size: 1.875rem; /* 30px */
+      font-size: 1.875rem;
+      /* 30px */
     }
-    
+
     .font-h2 {
-      font-size: 1.5rem; /* 24px */
+      font-size: 1.5rem;
+      /* 24px */
     }
-    
+
     .font-display-lg {
-      font-size: 3rem; /* 48px */
+      font-size: 3rem;
+      /* 48px */
     }
-    
+
     .font-display {
-      font-size: 2.25rem; /* 36px */
+      font-size: 2.25rem;
+      /* 36px */
     }
-    
+
     .font-metric-lg {
-      font-size: 1.5rem; /* 24px */
+      font-size: 1.5rem;
+      /* 24px */
     }
   }
 
   /* Tablet responsive adjustments */
   @media (max-width: 1024px) {
     .font-display-lg {
-      font-size: 3.5rem; /* 56px */
+      font-size: 3.5rem;
+      /* 56px */
     }
-    
+
     .font-display {
-      font-size: 2.5rem; /* 40px */
+      font-size: 2.5rem;
+      /* 40px */
     }
   }
 
@@ -2063,37 +2112,37 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 
   /* Light theme button styling for readability - using dark mode approach */
   .light button {
-    background-color: hsl(0, 0%, 100%);
+    background-color: hsl(215, 20%, 30%);
     color: hsl(222, 84%, 5%) !important;
     border: 1px solid hsl(222, 84%, 5%);
   }
 
   /* Ensure button text is always visible in light mode */
   .light button * {
-    color: hsl(222, 84%, 5%) !important;
+    color: hsl(0, 0%, 93%) !important;
   }
 
   /* Keep navigation button text white in light mode */
   .light header nav button,
   .light header nav button *,
   .light header nav button span {
-    color: hsl(0, 0%, 100%) !important;
+    color: hsl(203, 100%, 50%) !important;
   }
 
   .light button:hover {
-    background-color: hsl(210, 40%, 94%);
+    background-color: hsl(233, 17%, 10%);
     color: hsl(222, 84%, 5%);
   }
 
   /* Light theme button hover and static states - slate blue styling */
   .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]) {
     background-color: hsl(215, 20%, 30%) !important;
-    color: hsl(0, 0%, 98%) !important;
-    border: 1px solid hsl(215, 18%, 25%) !important;
+    color: hsl(213, 14%, 75%) !important;
+    border: 1px solid hsl(215, 20%, 30%) !important;
   }
 
   .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]):hover {
-    background-color: hsl(215, 18%, 25%) !important;
+    background-color: hsl(0, 0%, 100%) !important;
     color: hsl(0, 0%, 98%) !important;
     border: 1px solid hsl(215, 16%, 20%) !important;
   }
@@ -2162,7 +2211,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .dark .font-h1 {
     color: hsl(0, 0%, 85%);
   }
-  
+
   .dark .font-h2,
   .dark .font-h3,
   .dark .font-h4,
@@ -2234,7 +2283,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .light .font-h1 {
     color: hsl(215, 16%, 25%);
   }
-  
+
   .light .font-h2,
   .light .font-h3,
   .light .font-h4,
@@ -2306,7 +2355,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .super-dark .font-h1 {
     color: hsl(0, 0%, 70%);
   }
-  
+
   .super-dark .font-h2,
   .super-dark .font-h3,
   .super-dark .font-h4,
@@ -2446,78 +2495,78 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%);
   }
 
-/* Light theme modal and dialog styling - slate blue theme */
-.light .modal,
-.light .dialog,
-.light [role="dialog"],
-.light [data-dialog],
-.light .fixed.z-50 > div:not(.fixed),
-.light .fixed.z-50 .rounded-lg:not(.fixed) {
-  background-color: hsl(215, 20%, 30%) !important;
-  color: hsl(0, 0%, 98%) !important;
-  border: 1px solid hsl(215, 18%, 25%) !important;
-  box-sizing: border-box !important;
-}
+  /* Light theme modal and dialog styling - slate blue theme */
+  .light .modal,
+  .light .dialog,
+  .light [role="dialog"],
+  .light [data-dialog],
+  .light .fixed.z-50>div:not(.fixed),
+  .light .fixed.z-50 .rounded-lg:not(.fixed) {
+    background-color: hsl(215, 20%, 30%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 18%, 25%) !important;
+    box-sizing: border-box !important;
+  }
 
-/* Light theme modal headers and titles */
-.light .modal h2,
-.light .dialog h2,
-.light [role="dialog"] h2,
-.light [data-dialog] h2,
-.light .modal [data-title],
-.light .dialog [data-title],
-.light [role="dialog"] [data-title],
-.light [data-dialog] [data-title] {
-  color: hsl(0, 0%, 98%) !important;
-}
+  /* Light theme modal headers and titles */
+  .light .modal h2,
+  .light .dialog h2,
+  .light [role="dialog"] h2,
+  .light [data-dialog] h2,
+  .light .modal [data-title],
+  .light .dialog [data-title],
+  .light [role="dialog"] [data-title],
+  .light [data-dialog] [data-title] {
+    color: hsl(0, 0%, 98%) !important;
+  }
 
-/* Light theme modal text content */
-.light .modal p,
-.light .dialog p,
-.light [role="dialog"] p,
-.light [data-dialog] p,
-.light .modal .text-sm,
-.light .dialog .text-sm,
-.light [role="dialog"] .text-sm,
-.light [data-dialog] .text-sm {
-  color: hsl(0, 0%, 85%) !important;
-}
+  /* Light theme modal text content */
+  .light .modal p,
+  .light .dialog p,
+  .light [role="dialog"] p,
+  .light [data-dialog] p,
+  .light .modal .text-sm,
+  .light .dialog .text-sm,
+  .light [role="dialog"] .text-sm,
+  .light [data-dialog] .text-sm {
+    color: hsl(0, 0%, 85%) !important;
+  }
 
-/* Light theme modal form elements */
-.light .modal input,
-.light .dialog input,
-.light [role="dialog"] input,
-.light [data-dialog] input {
-  background-color: hsl(215, 18%, 25%) !important;
-  color: hsl(0, 0%, 98%) !important;
-  border: 1px solid hsl(215, 16%, 20%) !important;
-}
+  /* Light theme modal form elements */
+  .light .modal input,
+  .light .dialog input,
+  .light [role="dialog"] input,
+  .light [data-dialog] input {
+    background-color: hsl(215, 18%, 25%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 16%, 20%) !important;
+  }
 
-.light .modal label,
-.light .dialog label,
-.light [role="dialog"] label,
-.light [data-dialog] label {
-  color: hsl(0, 0%, 98%) !important;
-}
+  .light .modal label,
+  .light .dialog label,
+  .light [role="dialog"] label,
+  .light [data-dialog] label {
+    color: hsl(0, 0%, 98%) !important;
+  }
 
-/* Light theme modal buttons inherit slate blue styling */
-.light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
-.light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
-.light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
-.light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]) {
-  background-color: hsl(215, 18%, 25%) !important;
-  color: hsl(0, 0%, 98%) !important;
-  border: 1px solid hsl(215, 16%, 20%) !important;
-}
+  /* Light theme modal buttons inherit slate blue styling */
+  .light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+  .light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+  .light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+  .light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]) {
+    background-color: hsl(215, 18%, 25%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 16%, 20%) !important;
+  }
 
-.light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
-.light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
-.light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
-.light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover {
-  background-color: hsl(215, 16%, 20%) !important;
-  color: hsl(0, 0%, 98%) !important;
-  border: 1px solid hsl(215, 14%, 15%) !important;
-}
+  .light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+  .light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+  .light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+  .light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover {
+    background-color: hsl(215, 16%, 20%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 14%, 15%) !important;
+  }
 
   .light .bg-slate-100 {
     background-color: hsl(222, 84%, 5%);

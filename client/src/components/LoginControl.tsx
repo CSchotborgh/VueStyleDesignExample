@@ -48,17 +48,19 @@ export default function LoginControl({ className = "" }: LoginControlProps) {
             ) : (
               <Lock className="w-4 h-4 text-gray-400" />
             )}
-            <span className={`text-sm font-medium ${
-              isLoggedIn ? 'text-success' : 'text-gray-400'
-            }`}>
-              {isLoggedIn ? 'ENABLED' : 'DISABLED'}
+            <span
+              className={`text-sm font-medium ${
+                isLoggedIn ? "text-success" : "text-gray-400"
+              }`}
+            >
+              {isLoggedIn ? "ENABLED" : "DISABLED"}
             </span>
           </div>
         </div>
       </div>
 
-      <LoginModal 
-        isOpen={showLoginModal} 
+      <LoginModal
+        isOpen={showLoginModal}
         onClose={handleLoginClose}
         onLoginSuccess={handleLoginSuccess}
       />

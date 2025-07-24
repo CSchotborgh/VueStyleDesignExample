@@ -15,7 +15,7 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
   // Check dashboard data to get API connection status
   const { data: dashboardData } = useQuery({
     queryKey: ["/api/dashboard"],
-    refetchInterval: 5000
+    refetchInterval: 5000,
   });
 
   useEffect(() => {
@@ -28,19 +28,19 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
 
   const formatDateTime = (date: Date) => {
     const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
     if (is24HourFormat) {
-      const hours = String(date.getHours()).padStart(2, '0');
-      const minutes = String(date.getMinutes()).padStart(2, '0');
-      const seconds = String(date.getSeconds()).padStart(2, '0');
+      const hours = String(date.getHours()).padStart(2, "0");
+      const minutes = String(date.getMinutes()).padStart(2, "0");
+      const seconds = String(date.getSeconds()).padStart(2, "0");
       return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
     } else {
       const hours12 = date.getHours() % 12 || 12;
-      const ampm = date.getHours() >= 12 ? 'PM' : 'AM';
-      const minutes = String(date.getMinutes()).padStart(2, '0');
-      const seconds = String(date.getSeconds()).padStart(2, '0');
+      const ampm = date.getHours() >= 12 ? "PM" : "AM";
+      const minutes = String(date.getMinutes()).padStart(2, "0");
+      const seconds = String(date.getSeconds()).padStart(2, "0");
       return `${year}-${month}-${day} ${hours12}:${minutes}:${seconds} ${ampm}`;
     }
   };
@@ -64,29 +64,35 @@ export default function StatusBanner({ deviceId }: StatusBannerProps) {
               {isExternalApiConnected ? (
                 <>
                   <Server className="w-4 h-4 text-success" />
-                  <span className="text-xs text-success font-medium">MODBUS: Connected</span>
+                  <span className="text-xs text-success font-medium">
+                    MODBUS: Connected
+                  </span>
                 </>
               ) : (
                 <>
                   <ServerOff className="w-4 h-4 text-warning" />
-                  <span className="text-xs text-warning font-medium">LOCAL MODE</span>
+                  <span className="text-xs text-warning font-medium">
+                    LOCAL MODE
+                  </span>
                 </>
               )}
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <button 
+            <button
               onClick={() => setIs24HourFormat(!is24HourFormat)}
               className="flex items-center space-x-1 text-sm text-gray-300 font-mono hover:text-white transition-colors cursor-pointer border-0 outline-0 focus:outline-none focus:ring-0 bg-transparent px-3 py-1 rounded transform-none"
-              title={`Click to switch to ${is24HourFormat ? '12' : '24'}-hour format`}
-              style={{transform: 'none'}}
+              title={`Click to switch to ${is24HourFormat ? "12" : "24"}-hour format`}
+              style={{ transform: "none" }}
             >
               <Clock className="w-3 h-3" />
               <span>{formatDateTime(currentTime)}</span>
             </button>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
-              <span className="text-sm text-success font-medium">{formattedUptime}</span>
+              <span className="text-sm text-success font-medium">
+                {formattedUptime}
+              </span>
             </div>
           </div>
         </div>
