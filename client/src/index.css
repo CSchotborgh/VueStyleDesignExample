@@ -2041,14 +2041,33 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
-  /* Light theme bg-info override to maintain white text */
+  /* Light theme events log download buttons - slate blue styling */
   .light .bg-info {
-    background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    background-color: hsl(215, 20%, 30%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 18%, 25%) !important;
+  }
+
+  .light .bg-info:hover {
+    background-color: hsl(215, 18%, 25%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 16%, 20%) !important;
   }
 
   .light .bg-info.text-white {
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 98%) !important;
+  }
+
+  .light .bg-success {
+    background-color: hsl(215, 20%, 30%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 18%, 25%) !important;
+  }
+
+  .light .bg-success:hover {
+    background-color: hsl(215, 18%, 25%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 16%, 20%) !important;
   }
 
   /* Super dark theme specific overrides with lighter text */
