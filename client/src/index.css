@@ -15,36 +15,56 @@
  */
 :root {
   /* Background and surface colors - Dark navy tones */
-  --background: hsl(240, 10%, 3.9%);        /* Main background - very dark blue-gray */
-  --foreground: hsl(0, 0%, 98%);            /* Primary text - near white for contrast */
-  --muted: hsl(240, 3.7%, 15.9%);          /* Subdued backgrounds - dark gray-blue */
-  --muted-foreground: hsl(240, 5%, 64.9%); /* Secondary text - medium gray */
-  
+  --background: hsl(240, 10%, 3.9%);
+  /* Main background - very dark blue-gray */
+  --foreground: hsl(0, 0%, 98%);
+  /* Primary text - near white for contrast */
+  --muted: hsl(240, 3.7%, 15.9%);
+  /* Subdued backgrounds - dark gray-blue */
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  /* Secondary text - medium gray */
+
   /* Interactive element colors */
-  --popover: hsl(240, 10%, 3.9%);          /* Dropdown/modal backgrounds */
-  --popover-foreground: hsl(0, 0%, 98%);   /* Dropdown/modal text */
-  --card: hsl(240, 10%, 3.9%);             /* Card container backgrounds */
-  --card-foreground: hsl(0, 0%, 98%);      /* Card text color */
-  
+  --popover: hsl(240, 10%, 3.9%);
+  /* Dropdown/modal backgrounds */
+  --popover-foreground: hsl(0, 0%, 98%);
+  /* Dropdown/modal text */
+  --card: hsl(240, 10%, 3.9%);
+  /* Card container backgrounds */
+  --card-foreground: hsl(0, 0%, 98%);
+  /* Card text color */
+
   /* Form and border styling */
-  --border: hsl(240, 3.7%, 15.9%);         /* Element borders - subtle dark gray */
-  --input: hsl(240, 3.7%, 15.9%);          /* Input field backgrounds */
-  
+  --border: hsl(240, 3.7%, 15.9%);
+  /* Element borders - subtle dark gray */
+  --input: hsl(240, 3.7%, 15.9%);
+  /* Input field backgrounds */
+
   /* Theme color system */
-  --primary: hsl(142, 76%, 36%);           /* Primary accent - professional green */
-  --primary-foreground: hsl(0, 0%, 98%);  /* Text on primary backgrounds */
-  --secondary: hsl(240, 3.7%, 15.9%);     /* Secondary element backgrounds */
-  --secondary-foreground: hsl(0, 0%, 98%); /* Text on secondary backgrounds */
-  --accent: hsl(240, 3.7%, 15.9%);        /* Accent element backgrounds */
-  --accent-foreground: hsl(0, 0%, 98%);   /* Text on accent backgrounds */
-  
+  --primary: hsl(142, 76%, 36%);
+  /* Primary accent - professional green */
+  --primary-foreground: hsl(0, 0%, 98%);
+  /* Text on primary backgrounds */
+  --secondary: hsl(240, 3.7%, 15.9%);
+  /* Secondary element backgrounds */
+  --secondary-foreground: hsl(0, 0%, 98%);
+  /* Text on secondary backgrounds */
+  --accent: hsl(240, 3.7%, 15.9%);
+  /* Accent element backgrounds */
+  --accent-foreground: hsl(0, 0%, 98%);
+  /* Text on accent backgrounds */
+
   /* Status and feedback colors */
-  --destructive: hsl(0, 62.8%, 30.6%);    /* Error/danger state - dark red */
-  --destructive-foreground: hsl(0, 0%, 98%); /* Text on destructive backgrounds */
-  
+  --destructive: hsl(0, 62.8%, 30.6%);
+  /* Error/danger state - dark red */
+  --destructive-foreground: hsl(0, 0%, 98%);
+  /* Text on destructive backgrounds */
+
   /* Visual styling */
-  --ring: hsl(240, 4.9%, 83.9%);          /* Focus ring color - light gray */
-  --radius: 0.5rem;                        /* Border radius for rounded elements */
+  --ring: hsl(240, 4.9%, 83.9%);
+  /* Focus ring color - light gray */
+  --radius: 0.5rem;
+  /* Border radius for rounded elements */
 
   /**
    * CUSTOM EDGERACK BRAND COLORS
@@ -55,20 +75,27 @@
    * - navy-700: Medium navy for interactive elements
    * - navy-600: Lighter navy for borders and accents
    */
-  --navy-900: hsl(230, 35%, 7%);          /* Deepest navy - primary backgrounds */
-  --navy-800: hsl(230, 25%, 15%);         /* Dark navy - secondary surfaces */
-  --navy-700: hsl(230, 20%, 20%);         /* Medium navy - interactive elements */
-  --navy-600: hsl(230, 15%, 35%);         /* Light navy - borders and accents */
-  
+  --navy-900: hsl(230, 35%, 7%);
+  /* Deepest navy - primary backgrounds */
+  --navy-800: hsl(230, 25%, 15%);
+  /* Dark navy - secondary surfaces */
+  --navy-700: hsl(230, 20%, 20%);
+  /* Medium navy - interactive elements */
+  --navy-600: hsl(230, 15%, 35%);
+  /* Light navy - borders and accents */
+
   /**
    * STATUS COLOR SYSTEM (consistent across all themes):
    * - success: Professional green for positive states, active elements
    * - warning: Bright yellow for attention/caution states  
    * - info: Professional blue for informational elements
    */
-  --success: hsl(142, 76%, 36%);          /* Success green - active/positive states */
-  --warning: hsl(43, 96%, 56%);           /* Warning yellow - attention states */
-  --info: hsl(217, 91%, 60%);             /* Info blue - informational elements */
+  --success: hsl(142, 76%, 36%);
+  /* Success green - active/positive states */
+  --warning: hsl(43, 96%, 56%);
+  /* Warning yellow - attention states */
+  --info: hsl(217, 91%, 60%);
+  /* Info blue - informational elements */
 
   /**
    * LIGHT THEME SPECIFIC VARIABLES
@@ -76,12 +103,18 @@
    * Pre-defined colors for Light Mode theme implementation:
    * Clean white/light backgrounds with dark text for daylight visibility
    */
-  --light-bg: hsl(210, 40%, 98%);         /* Light mode main background - near white */
-  --light-surface: hsl(0, 0%, 100%);      /* Light mode surface - pure white */
-  --light-border: hsl(214, 32%, 91%);     /* Light mode borders - light gray */
-  --light-text: hsl(222, 84%, 5%);        /* Light mode primary text - very dark blue */
-  --light-text-muted: hsl(215, 16%, 47%); /* Light mode secondary text - medium gray */
-  --light-accent: hsl(217, 91%, 60%);     /* Light mode accent - professional blue */
+  --light-bg: hsl(210, 40%, 98%);
+  /* Light mode main background - near white */
+  --light-surface: hsl(0, 0%, 100%);
+  /* Light mode surface - pure white */
+  --light-border: hsl(214, 32%, 91%);
+  /* Light mode borders - light gray */
+  --light-text: hsl(222, 84%, 5%);
+  /* Light mode primary text - very dark blue */
+  --light-text-muted: hsl(215, 16%, 47%);
+  /* Light mode secondary text - medium gray */
+  --light-accent: hsl(217, 91%, 60%);
+  /* Light mode accent - professional blue */
 }
 
 .dark {
@@ -111,7 +144,7 @@
   --navy-700: hsl(230, 20%, 20%);
   --navy-600: hsl(230, 15%, 35%);
 }
-
+  /* Light theme custom colors*/
 .light {
   --background: hsl(210, 40%, 98%);
   --foreground: hsl(222, 84%, 5%);
@@ -1939,7 +1972,6 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
     }
   }
 
-  /* Light theme specific overrides - revert to black text on white backgrounds */
   .light .text-white {
     color: hsl(222, 84%, 5%);
   }
@@ -1952,13 +1984,15 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
     color: hsl(215, 16%, 47%);
   }
 
+  /* Light theme Menu and CTA background-colors;G colors - maintain proper color coding */
   .light .bg-navy-800 {
-    background-color: hsl(0, 0%, 100%);
+    background-color: hsl(210, 40%, 98%);
     border-bottom: 1px solid hsl(214, 32%, 75%);
   }
 
+  /* Light theme Column Blocks and icon colors - maintain proper color coding */
   .light .bg-navy-700 {
-    background-color: hsl(210, 40%, 96%);
+    background-color: hsl(215, 33%, 93%);
   }
 
   /* Light theme button and icon colors - maintain proper color coding */
@@ -2095,7 +2129,7 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   }
 
   .light .bg-pink-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(216, 18%, 30%);
     color: hsl(0, 0%, 100%);
   }
 
@@ -2133,7 +2167,7 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
-  /* Light theme text-white spans for better readability - exclude status pills */
+  /* Light theme text-white spans for better readability - exclude status pills Logo Section */
   .light span.text-white:not(.bg-green-600 span):not(.bg-gray-600 span):not(.bg-blue-600 span):not(.bg-orange-600 span):not(.bg-purple-600 span):not(.bg-cyan-600 span):not(.bg-yellow-600 span):not(.bg-red-600 span) {
     color: hsl(0, 0%, 95%) !important;
   }
@@ -2195,15 +2229,16 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   }
 
   .light .bg-gray-600:hover {
-    background-color: hsl(215, 18%, 25%);
+    background-color: hsl(215, 20%, 30%);
     color: hsl(0, 0%, 98%);
+    border: 1px solid hsl(215, 18%, 25%);
   }
 
   /* Override for any completely black backgrounds */
   .light .bg-black {
     background-color: hsl(215, 20%, 30%);
     color: hsl(0, 0%, 98%);
-    border: 1px solid hsl(215, 18%, 25%);
+    border: 1px solid hsl(215, 20%, 78%);
   }
 
   /* Light theme table styling for events log */
@@ -2215,11 +2250,11 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   .light th {
     background-color: hsl(210, 40%, 96%);
     color: hsl(222, 84%, 5%);
-    border-bottom: 1px solid hsl(222, 84%, 5%);
+    border-bottom: 1px solid hsl(0, 0%, 100%);
   }
 
   .light tr:hover {
-    background-color: hsl(210, 40%, 94%);
+    background-color: hsl(210, 40%, 96%);
   }
 
   .light td {
@@ -2316,7 +2351,7 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   }
 
   .dark .font-table-cell {
-    color: hsl(0, 0%, 95%);
+    color: hsl(217, 15%, 40%);
   }
 
   /* LIGHT THEME FONT COLORS */
@@ -2367,7 +2402,7 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   }
 
   .light .font-badge {
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 48%, 43%);
   }
 
   .light .font-caption,
