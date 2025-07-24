@@ -321,6 +321,19 @@
 }
 
 /**
+ * SUPER DARK THEME NAVIGATION BUTTON HOVER STATES
+ * Borderless navigation buttons in header
+ */
+.super-dark nav button:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  padding: 6px 12px !important;
+}
+
+/**
  * LIGHT THEME SPECIFIC STYLING
  * Header styling with slate blue background
  */
@@ -394,9 +407,7 @@ html.light nav button:hover {
   background: rgba(0, 0, 0, 0.05) !important;
 }
 
-html.super-dark nav button:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-}
+
 
 /**
  * SUPER DARK THEME TIMESTAMP BUTTON
