@@ -996,8 +996,7 @@ html.dark tbody tr:hover {
   transition: border-color 0.2s ease-in-out;
 }
 
-/* Remove header borders in light and super-dark themes */
-html.light header,
+/* Remove header borders only in super-dark themes */
 html.super-dark header {
   border-bottom: none !important;
 }
