@@ -1046,15 +1046,48 @@ html.light header nav button:hover {
   color: hsl(142, 76%, 36%) !important;
 }
 
-/* Light theme general styling - keep white backgrounds */
+/* Light theme general styling - keep white backgrounds with dark text */
 html.light {
   background: hsl(210, 40%, 98%);
-  color: hsl(222, 84%, 5%);
+  color: hsl(222, 84%, 15%);
 }
 
 html.light body {
   background: hsl(210, 40%, 98%);
-  color: hsl(222, 84%, 5%);
+  color: hsl(222, 84%, 15%);
+}
+
+/* Light theme text visibility improvements - except header */
+html.light .text-white:not(header *) {
+  color: hsl(222, 84%, 15%) !important;
+}
+
+html.light .text-gray-300:not(header *) {
+  color: hsl(215, 16%, 30%) !important;
+}
+
+html.light .text-gray-400:not(header *) {
+  color: hsl(215, 16%, 40%) !important;
+}
+
+html.light .text-navy-100,
+html.light .text-navy-200,
+html.light .text-navy-300,
+html.light .text-navy-400 {
+  color: hsl(222, 84%, 25%) !important;
+}
+
+/* Make sure header text stays white in light theme */
+html.light header .text-white {
+  color: hsl(0, 0%, 98%) !important;
+}
+
+html.light header .text-gray-300 {
+  color: hsl(0, 0%, 85%) !important;
+}
+
+html.light header .text-gray-400 {
+  color: hsl(0, 0%, 75%) !important;
 }
 
 /* Remove all borders and outlines from navigation buttons */
