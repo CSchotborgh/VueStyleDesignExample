@@ -93,14 +93,14 @@
   --destructive-foreground: hsl(210, 40%, 98%);
   --ring: hsl(215, 20%, 65%);
 
-  /* Light theme custom colors */
-  --navy-900: hsl(210, 40%, 98%);
-  --navy-800: hsl(0, 0%, 100%);
-  --navy-700: hsl(210, 40%, 96%);
-  --navy-600: hsl(222, 84%, 5%);
-  --success: hsl(222, 84%, 5%);
-  --warning: hsl(222, 84%, 5%);
-  --info: hsl(222, 84%, 5%);
+  /* Light theme custom colors - match dark mode navy colors */
+  --navy-900: hsl(230, 35%, 7%);
+  --navy-800: hsl(230, 25%, 15%);
+  --navy-700: hsl(230, 20%, 20%);
+  --navy-600: hsl(230, 15%, 35%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(43, 96%, 56%);
+  --info: hsl(217, 91%, 60%);
 }
 
 .super-dark {
