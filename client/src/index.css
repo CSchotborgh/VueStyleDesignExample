@@ -101,7 +101,7 @@
   --success: hsl(142, 76%, 36%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
-  
+
   /* Header specific colors for light theme - darker slate blue */
   --header-navy-800: hsl(215, 20%, 30%);
   --header-navy-600: hsl(215, 18%, 25%);
@@ -690,7 +690,8 @@
 
 /* Switch thumb styling */
 .super-dark [role="switch"] span,
-.super-dark .switch span,
+.super-dark .switch```text
+ span,
 .super-dark [data-component-name="SwitchPrimitives.Thumb"] {
   background: #ffffff !important;
   border: 1px solid #000000 !important;
@@ -1577,7 +1578,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%) !important;
   }
 
-  .light .bg-blue-500 {
+  .light.bg-blue-500 {
     background-color: hsl(217, 91%, 60%);
     color: hsl(0, 0%, 100%) !important;
   }
@@ -1940,6 +1941,21 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 
   .light .text-slate-700 {
     color: hsl(222, 84%, 5%);
+  }
+
+  /* Light theme control mode select text white within navy-700 cards */
+  .light .bg-navy-700 select,
+  .light .bg-navy-700 select option,
+  .light .bg-navy-700 .text-3xl,
+  .light .bg-navy-700 .text-blue-400 {
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Light theme supply air target - make text darker and more readable */
+  .light .bg-navy-700 label,
+  .light .bg-navy-700 .text-xs.font-medium.text-gray-400,
+  .light .bg-navy-700 .text-2xl.font-bold {
+    color: hsl(222, 84%, 5%) !important;
   }
 
   /* Light theme timestamp and metadata text */
