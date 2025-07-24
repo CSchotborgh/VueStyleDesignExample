@@ -73,34 +73,34 @@
 }
 
 .light {
-  --background: hsl(210, 40%, 98%);
-  --foreground: hsl(222, 84%, 5%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215, 16%, 30%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 5%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 84%, 5%);
-  --border: hsl(214, 32%, 75%);
-  --input: hsl(214, 32%, 91%);
-  --primary: hsl(217, 91%, 60%);
+  --background: hsl(215, 25%, 35%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(215, 22%, 32%);
+  --muted-foreground: hsl(0, 0%, 85%);
+  --popover: hsl(215, 20%, 30%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(215, 20%, 30%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(215, 16%, 20%);
+  --input: hsl(215, 18%, 25%);
+  --primary: hsl(142, 76%, 36%);
   --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(210, 40%, 96%);
-  --secondary-foreground: hsl(222, 84%, 5%);
-  --accent: hsl(210, 40%, 96%);
-  --accent-foreground: hsl(222, 84%, 5%);
+  --secondary: hsl(215, 18%, 25%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(215, 18%, 25%);
+  --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(210, 40%, 98%);
+  --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(215, 20%, 65%);
 
-  /* Light theme custom colors */
-  --navy-900: hsl(210, 40%, 98%);
-  --navy-800: hsl(0, 0%, 100%);
-  --navy-700: hsl(210, 40%, 96%);
-  --navy-600: hsl(222, 84%, 5%);
-  --success: hsl(222, 84%, 5%);
-  --warning: hsl(222, 84%, 5%);
-  --info: hsl(222, 84%, 5%);
+  /* Light theme custom colors - darker slate blue theme */
+  --navy-900: hsl(215, 22%, 32%);
+  --navy-800: hsl(215, 20%, 30%);
+  --navy-700: hsl(215, 18%, 25%);
+  --navy-600: hsl(215, 16%, 20%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(43, 96%, 56%);
+  --info: hsl(217, 91%, 60%);
   
   /* Header specific colors for light theme - darker slate blue */
   --header-navy-800: hsl(215, 20%, 30%);
@@ -1024,6 +1024,17 @@ html.light header .text-gray-400 {
   color: rgb(156, 163, 175) !important;
 }
 
+/* Light theme general styling - slate blue backgrounds with white text */
+html.light {
+  background: hsl(215, 25%, 35%);
+  color: hsl(0, 0%, 98%);
+}
+
+html.light body {
+  background: hsl(215, 25%, 35%);
+  color: hsl(0, 0%, 98%);
+}
+
 /* Remove all borders and outlines from navigation buttons */
 nav button {
   border: 1px solid transparent !important; /* Transparent border to maintain consistent dimensions */
@@ -1449,67 +1460,67 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     border-color: var(--border);
   }
 
-  /* Light theme specific overrides */
+  /* Light theme specific overrides - maintain text color for slate blue theme */
   .light .text-white {
-    color: hsl(222, 84%, 5%);
+    color: hsl(0, 0%, 98%);
   }
 
   .light .text-gray-300 {
-    color: hsl(215, 16%, 30%);
+    color: hsl(0, 0%, 85%);
   }
 
   .light .text-gray-400 {
-    color: hsl(215, 16%, 47%);
+    color: hsl(0, 0%, 75%);
   }
 
   .light .bg-navy-800 {
-    background-color: hsl(0, 0%, 100%);
-    border-bottom: 1px solid hsl(214, 32%, 75%);
+    background-color: hsl(215, 20%, 30%);
+    border-bottom: 1px solid hsl(215, 16%, 20%);
   }
 
   .light .bg-navy-700 {
-    background-color: hsl(210, 40%, 96%);
+    background-color: hsl(215, 18%, 25%);
   }
 
-  /* Light theme button and icon colors - all black */
+  /* Light theme button and icon colors - maintain proper color coding */
   .light .text-success {
-    color: hsl(222, 84%, 5%);
+    color: hsl(142, 76%, 36%);
   }
 
   .light .text-warning {
-    color: hsl(222, 84%, 5%);
+    color: hsl(43, 96%, 56%);
   }
 
   .light .text-info {
-    color: hsl(222, 84%, 5%);
+    color: hsl(217, 91%, 60%);
   }
 
   .light .text-green-500 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(142, 76%, 36%);
   }
 
   .light .text-green-600 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(142, 76%, 36%);
   }
 
   .light .text-red-500 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(0, 84%, 60%);
   }
 
   .light .text-yellow-500 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(43, 96%, 56%);
   }
 
   .light .text-blue-500 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(217, 91%, 60%);
   }
 
   .light .text-purple-500 {
-    color: hsl(222, 84%, 5%);
+    color: hsl(280, 84%, 60%);
   }
 
   .light .bg-success {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(142, 76%, 36%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1519,7 +1530,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-green-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(142, 76%, 36%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1528,7 +1539,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-red-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(0, 84%, 60%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1537,7 +1548,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-yellow-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(43, 96%, 56%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1546,7 +1557,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-blue-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(217, 91%, 60%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1555,7 +1566,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-purple-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(280, 84%, 60%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1563,44 +1574,44 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%) !important;
   }
 
-  /* Light theme pill and status indicators - all black */
+  /* Light theme pill and status indicators - proper color coding */
   .light .bg-green-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(142, 76%, 36%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-red-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(0, 84%, 60%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-yellow-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(43, 96%, 56%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-blue-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(217, 91%, 60%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-purple-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(280, 84%, 60%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-gray-100 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(215, 18%, 25%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-orange-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(25, 95%, 60%);
     color: hsl(0, 0%, 100%);
   }
 
   .light .bg-indigo-500 {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(238, 84%, 60%);
     color: hsl(0, 0%, 100%);
   }
 
