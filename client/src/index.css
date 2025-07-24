@@ -102,9 +102,9 @@
   --warning: hsl(222, 84%, 5%);
   --info: hsl(222, 84%, 5%);
   
-  /* Header specific colors for light theme - lighter grayish blue */
-  --header-navy-800: hsl(220, 15%, 65%);
-  --header-navy-600: hsl(220, 12%, 45%);
+  /* Header specific colors for light theme - darker slate blue */
+  --header-navy-800: hsl(215, 20%, 30%);
+  --header-navy-600: hsl(215, 18%, 25%);
 }
 
 .super-dark {
