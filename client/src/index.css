@@ -32,7 +32,7 @@
 
   /* Theme color system */
   --primary: hsl(142, 76%, 36%);
-  --primary-foreground: hsl(0, 0%, 98%);
+  --primary-foreground: hsl(130, 59%, 64%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
   --accent: hsl(240, 3.7%, 15.9%);
@@ -58,7 +58,7 @@
   /**
    * STATUS COLOR SYSTEM (consistent across all themes)
    */
-  --success: hsl(142, 76%, 36%);
+  --success: hsl(122, 61%, 62%);
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
 
@@ -253,7 +253,7 @@
 
 .super-dark .bg-green-500:not(.h-2),
 .super-dark .bg-green-600:not(.h-2) {
-  background: #268327 !important;
+  background: #028619 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
@@ -370,7 +370,7 @@ nav button {
 
 nav button:hover {
   border: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgb(29, 32, 48, 0.1) !important;
   transform: none !important;
 }
 
@@ -992,7 +992,7 @@ span.text-white {
   }
 
   .light .bg-success {
-    background-color: hsl(142, 76%, 36%);
+    background-color: hsl(102, 43%, 51%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1002,7 +1002,7 @@ span.text-white {
   }
 
   .light .bg-green-500 {
-    background-color: hsl(142, 76%, 36%);
+    background-color: hsl(130, 59%, 64%);
     color: hsl(0, 0%, 100%) !important;
   }
 
@@ -1159,7 +1159,7 @@ span.text-white {
   .light header nav button,
   .light header nav button *,
   .light header nav button span {
-    color: hsl(203, 100%, 50%) !important;
+    color: hsl(210, 100%, 67%) !important;
   }
 
   .light button:hover {
@@ -1290,7 +1290,7 @@ span.text-white {
   .dark .font-code-lg,
   .dark .font-code,
   .dark .font-code-sm {
-    color: hsl(142, 76%, 50%);
+    color: hsl(140, 56%, 54%);
   }
 
   .dark .font-badge {
@@ -1651,9 +1651,9 @@ span.text-white {
     color: hsl(222, 84%, 5%) !important;
   }
 
-  /* Light theme system uptime span text - white color */
+  /* Light theme system uptime at cooling unit readings Last updated: span text - white color */
   .light .text-white.font-semibold {
-    color: hsl(0, 0%, 100%) !important;
+    color: hsl(203, 100%, 50%) !important;
   }
 
   /* Light theme timestamp and metadata text */
