@@ -1621,9 +1621,21 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
-  /* Light theme text-white spans for better readability */
-  .light span.text-white {
+  /* Light theme text-white spans for better readability - exclude status pills */
+  .light span.text-white:not(.bg-green-600 span):not(.bg-gray-600 span):not(.bg-blue-600 span):not(.bg-orange-600 span):not(.bg-purple-600 span):not(.bg-cyan-600 span):not(.bg-yellow-600 span):not(.bg-red-600 span) {
     color: hsl(0, 0%, 95%) !important;
+  }
+
+  /* Ensure status pill text stays white in light mode */
+  .light .bg-green-600 span.text-white,
+  .light .bg-gray-600 span.text-white,
+  .light .bg-blue-600 span.text-white,
+  .light .bg-orange-600 span.text-white,
+  .light .bg-purple-600 span.text-white,
+  .light .bg-cyan-600 span.text-white,
+  .light .bg-yellow-600 span.text-white,
+  .light .bg-red-600 span.text-white {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   /* Light theme button styling for readability */
