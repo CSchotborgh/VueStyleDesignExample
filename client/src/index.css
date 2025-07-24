@@ -1638,7 +1638,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%) !important;
   }
 
-  /* Light theme button styling for readability */
+  /* Light theme button styling for readability - using dark mode approach */
   .light button {
     background-color: hsl(0, 0%, 100%);
     color: hsl(222, 84%, 5%) !important;
@@ -1653,6 +1653,19 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   .light button:hover {
     background-color: hsl(210, 40%, 94%);
     color: hsl(222, 84%, 5%);
+  }
+
+  /* Light theme button hover and static states - maintain high contrast */
+  .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]) {
+    background-color: hsl(0, 0%, 100%) !important;
+    color: hsl(222, 84%, 5%) !important;
+    border: 1px solid hsl(222, 84%, 5%) !important;
+  }
+
+  .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]):hover {
+    background-color: hsl(210, 40%, 94%) !important;
+    color: hsl(222, 84%, 5%) !important;
+    border: 1px solid hsl(222, 84%, 5%) !important;
   }
 
   /* Specific override for download buttons */
