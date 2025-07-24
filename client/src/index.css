@@ -2126,7 +2126,10 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* ===== THEME-SPECIFIC FONT COLORS ===== */
 
   /* DARK THEME FONT COLORS */
-  .dark .font-h1,
+  .dark .font-h1 {
+    color: hsl(0, 0%, 85%);
+  }
+  
   .dark .font-h2,
   .dark .font-h3,
   .dark .font-h4,
@@ -2195,7 +2198,10 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   /* LIGHT THEME FONT COLORS */
-  .light .font-h1,
+  .light .font-h1 {
+    color: hsl(215, 16%, 25%);
+  }
+  
   .light .font-h2,
   .light .font-h3,
   .light .font-h4,
@@ -2264,7 +2270,10 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   /* SUPER DARK THEME FONT COLORS */
-  .super-dark .font-h1,
+  .super-dark .font-h1 {
+    color: hsl(0, 0%, 70%);
+  }
+  
   .super-dark .font-h2,
   .super-dark .font-h3,
   .super-dark .font-h4,
