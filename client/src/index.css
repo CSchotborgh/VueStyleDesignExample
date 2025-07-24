@@ -1032,6 +1032,19 @@ html.light header .hover\:text-success:hover {
   color: hsl(142, 76%, 36%) !important;
 }
 
+/* Light theme navigation buttons - white text in default state */
+html.light header nav button {
+  color: hsl(0, 0%, 98%) !important;
+}
+
+html.light header nav button.text-success {
+  color: hsl(142, 76%, 36%) !important;
+}
+
+html.light header nav button:hover {
+  color: hsl(142, 76%, 36%) !important;
+}
+
 /* Light theme general styling - keep white backgrounds */
 html.light {
   background: hsl(210, 40%, 98%);
