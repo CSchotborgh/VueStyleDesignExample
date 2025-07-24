@@ -1442,7 +1442,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 
   .light .bg-navy-800 {
     background-color: hsl(0, 0%, 100%);
-    border-color: hsl(214, 32%, 75%);
+    border-bottom: 1px solid hsl(214, 32%, 75%);
   }
 
   .light .bg-navy-700 {
