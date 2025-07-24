@@ -1994,6 +1994,17 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%);
   }
 
+  /* Light theme control mode - keep text white within navy-700 cards */
+  .light .bg-navy-700,
+  .light .bg-navy-700 h3,
+  .light .bg-navy-700 .text-lg,
+  .light .bg-navy-700 .text-3xl,
+  .light .bg-navy-700 .text-xs,
+  .light .bg-navy-700 span,
+  .light .bg-navy-700 div {
+    color: hsl(0, 0%, 100%) !important;
+  }
+
   .light .text-slate-600 {
     color: hsl(222, 84%, 5%);
   }
