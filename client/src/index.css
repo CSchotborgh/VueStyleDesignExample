@@ -2002,21 +2002,6 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
-  /* Light theme timestamp button - keep text white within status banner */
-  .light .bg-navy-700 button[title*="hour format"],
-  .light .bg-navy-700 button[title*="hour format"] span,
-  .light .bg-navy-700 .text-gray-300 {
-    color: hsl(0, 0%, 100%) !important;
-  }
-
-  /* Light theme control mode - keep select text white within navy-700 cards */
-  .light .bg-navy-700 select,
-  .light .bg-navy-700 select option,
-  .light .bg-navy-700 .text-3xl,
-  .light .bg-navy-700 .text-blue-400 {
-    color: hsl(0, 0%, 100%) !important;
-  }
-
   /* Light theme timestamp and metadata text */
   .light .text-navy-400 {
     color: hsl(215, 16%, 47%);
