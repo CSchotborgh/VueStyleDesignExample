@@ -356,10 +356,10 @@ html.light header .text-gray-400 {
 
 /**
  * NAVIGATION BUTTON STYLING
- * Fixed layout with no movement or translation
+ * Fixed layout with no movement or translation and no outlines
  */
 nav button {
-  border: 1px solid transparent !important;
+  border: none !important;
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -375,12 +375,19 @@ nav button {
 }
 
 nav button:hover {
-  border: 1px solid transparent !important;
+  border: none !important;
+  outline: none !important;
   background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
   translate: none !important;
   scale: none !important;
   padding: 6px 12px !important;
+}
+
+nav button:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 html.light nav button:hover {
