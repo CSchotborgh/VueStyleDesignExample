@@ -1881,7 +1881,7 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   color: hsl(0, 0%, 98%) !important;
 }
 
-/* Light theme modal text content - all text white/light */
+/* Light theme modal text content */
 .light .modal p,
 .light .dialog p,
 .light [role="dialog"] p,
@@ -1889,28 +1889,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 .light .modal .text-sm,
 .light .dialog .text-sm,
 .light [role="dialog"] .text-sm,
-.light [data-dialog] .text-sm,
-.light .modal span,
-.light .dialog span,
-.light [role="dialog"] span,
-.light [data-dialog] span,
-.light .modal div,
-.light .dialog div,
-.light [role="dialog"] div,
-.light [data-dialog] div,
-.light .modal .text-white,
-.light .dialog .text-white,
-.light [role="dialog"] .text-white,
-.light [data-dialog] .text-white,
-.light .modal .text-gray-300,
-.light .dialog .text-gray-300,
-.light [role="dialog"] .text-gray-300,
-.light [data-dialog] .text-gray-300,
-.light .modal .text-gray-400,
-.light .dialog .text-gray-400,
-.light [role="dialog"] .text-gray-400,
-.light [data-dialog] .text-gray-400 {
-  color: hsl(0, 0%, 98%) !important;
+.light [data-dialog] .text-sm {
+  color: hsl(0, 0%, 85%) !important;
 }
 
 /* Light theme modal form elements */
@@ -1923,28 +1903,11 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   border: 1px solid hsl(215, 16%, 20%) !important;
 }
 
-.light .modal input::placeholder,
-.light .dialog input::placeholder,
-.light [role="dialog"] input::placeholder,
-.light [data-dialog] input::placeholder {
-  color: hsl(0, 0%, 70%) !important;
-}
-
 .light .modal label,
 .light .dialog label,
 .light [role="dialog"] label,
 .light [data-dialog] label {
   color: hsl(0, 0%, 98%) !important;
-}
-
-/* Light theme modal select elements */
-.light .modal select,
-.light .dialog select,
-.light [role="dialog"] select,
-.light [data-dialog] select {
-  background-color: hsl(215, 18%, 25%) !important;
-  color: hsl(0, 0%, 98%) !important;
-  border: 1px solid hsl(215, 16%, 20%) !important;
 }
 
 /* Light theme modal buttons inherit slate blue styling */
@@ -1964,29 +1927,6 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   background-color: hsl(215, 16%, 20%) !important;
   color: hsl(0, 0%, 98%) !important;
   border: 1px solid hsl(215, 14%, 15%) !important;
-}
-
-/* Light theme modal link colors */
-.light .modal a,
-.light .dialog a,
-.light [role="dialog"] a,
-.light [data-dialog] a,
-.light .modal button.text-blue-400,
-.light .dialog button.text-blue-400,
-.light [role="dialog"] button.text-blue-400,
-.light [data-dialog] button.text-blue-400 {
-  color: hsl(200, 100%, 70%) !important;
-}
-
-.light .modal a:hover,
-.light .dialog a:hover,
-.light [role="dialog"] a:hover,
-.light [data-dialog] a:hover,
-.light .modal button.text-blue-400:hover,
-.light .dialog button.text-blue-400:hover,
-.light [role="dialog"] button.text-blue-400:hover,
-.light [data-dialog] button.text-blue-400:hover {
-  color: hsl(200, 100%, 80%) !important;
 }
 
   .light .bg-slate-100 {
