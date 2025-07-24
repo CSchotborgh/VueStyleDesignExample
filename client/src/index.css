@@ -1688,36 +1688,36 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
-  /* Light theme button hover and static states - maintain high contrast */
+  /* Light theme button hover and static states - slate blue styling */
   .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]) {
-    background-color: hsl(0, 0%, 100%) !important;
-    color: hsl(222, 84%, 5%) !important;
-    border: 1px solid hsl(222, 84%, 5%) !important;
+    background-color: hsl(215, 20%, 30%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 18%, 25%) !important;
   }
 
   .light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-yellow"]):not([class*="bg-purple"]):not([class*="bg-orange"]):not([class*="bg-cyan"]):not([class*="bg-pink"]):not([class*="bg-gray"]):hover {
-    background-color: hsl(210, 40%, 94%) !important;
-    color: hsl(222, 84%, 5%) !important;
-    border: 1px solid hsl(222, 84%, 5%) !important;
+    background-color: hsl(215, 18%, 25%) !important;
+    color: hsl(0, 0%, 98%) !important;
+    border: 1px solid hsl(215, 16%, 20%) !important;
   }
 
   /* Specific override for download buttons */
   .light .bg-gray-600 {
-    background-color: hsl(0, 0%, 100%);
-    color: hsl(222, 84%, 5%);
-    border: 1px solid hsl(222, 84%, 5%);
+    background-color: hsl(215, 20%, 30%);
+    color: hsl(0, 0%, 98%);
+    border: 1px solid hsl(215, 18%, 25%);
   }
 
   .light .bg-gray-600:hover {
-    background-color: hsl(210, 40%, 94%);
-    color: hsl(222, 84%, 5%);
+    background-color: hsl(215, 18%, 25%);
+    color: hsl(0, 0%, 98%);
   }
 
   /* Override for any completely black backgrounds */
   .light .bg-black {
-    background-color: hsl(0, 0%, 100%);
-    color: hsl(222, 84%, 5%);
-    border: 1px solid hsl(222, 84%, 5%);
+    background-color: hsl(215, 20%, 30%);
+    color: hsl(0, 0%, 98%);
+    border: 1px solid hsl(215, 18%, 25%);
   }
 
   /* Light theme table styling for events log */
@@ -1827,6 +1827,79 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     background-color: hsl(222, 84%, 5%);
     color: hsl(0, 0%, 100%);
   }
+
+/* Light theme modal and dialog styling - slate blue theme */
+.light .modal,
+.light .dialog,
+.light [role="dialog"],
+.light [data-dialog],
+.light .fixed.z-50 > div:not(.fixed),
+.light .fixed.z-50 .rounded-lg:not(.fixed) {
+  background-color: hsl(215, 20%, 30%) !important;
+  color: hsl(0, 0%, 98%) !important;
+  border: 1px solid hsl(215, 18%, 25%) !important;
+  box-sizing: border-box !important;
+}
+
+/* Light theme modal headers and titles */
+.light .modal h2,
+.light .dialog h2,
+.light [role="dialog"] h2,
+.light [data-dialog] h2,
+.light .modal [data-title],
+.light .dialog [data-title],
+.light [role="dialog"] [data-title],
+.light [data-dialog] [data-title] {
+  color: hsl(0, 0%, 98%) !important;
+}
+
+/* Light theme modal text content */
+.light .modal p,
+.light .dialog p,
+.light [role="dialog"] p,
+.light [data-dialog] p,
+.light .modal .text-sm,
+.light .dialog .text-sm,
+.light [role="dialog"] .text-sm,
+.light [data-dialog] .text-sm {
+  color: hsl(0, 0%, 85%) !important;
+}
+
+/* Light theme modal form elements */
+.light .modal input,
+.light .dialog input,
+.light [role="dialog"] input,
+.light [data-dialog] input {
+  background-color: hsl(215, 18%, 25%) !important;
+  color: hsl(0, 0%, 98%) !important;
+  border: 1px solid hsl(215, 16%, 20%) !important;
+}
+
+.light .modal label,
+.light .dialog label,
+.light [role="dialog"] label,
+.light [data-dialog] label {
+  color: hsl(0, 0%, 98%) !important;
+}
+
+/* Light theme modal buttons inherit slate blue styling */
+.light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+.light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+.light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]),
+.light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]) {
+  background-color: hsl(215, 18%, 25%) !important;
+  color: hsl(0, 0%, 98%) !important;
+  border: 1px solid hsl(215, 16%, 20%) !important;
+}
+
+.light .modal button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+.light .dialog button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+.light [role="dialog"] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover,
+.light [data-dialog] button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]):hover {
+  background-color: hsl(215, 16%, 20%) !important;
+  color: hsl(0, 0%, 98%) !important;
+  border: 1px solid hsl(215, 14%, 15%) !important;
+}
 
   .light .bg-slate-100 {
     background-color: hsl(222, 84%, 5%);
