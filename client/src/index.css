@@ -1596,6 +1596,11 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%);
   }
 
+  /* Light theme text-white spans for better readability */
+  .light span.text-white {
+    color: hsl(0, 0%, 95%) !important;
+  }
+
   /* Light theme button styling for readability */
   .light button {
     background-color: hsl(0, 0%, 100%);
