@@ -1711,25 +1711,6 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(0, 0%, 100%) !important;
   }
 
-  /* Keep control page dropdown and status text white in light mode */
-  .light .bg-navy-700 h3,
-  .light .bg-navy-700 .text-3xl,
-  .light .bg-navy-700 .text-lg,
-  .light .bg-navy-700 .text-xs,
-  .light .bg-navy-700 span,
-  .light .bg-navy-700 div {
-    color: hsl(0, 0%, 100%) !important;
-  }
-
-  /* Keep control page status colors white in light mode */
-  .light .text-green-400,
-  .light .text-blue-400,
-  .light .text-cyan-400,
-  .light .text-purple-400,
-  .light .text-orange-400 {
-    color: hsl(0, 0%, 100%) !important;
-  }
-
   .light button:hover {
     background-color: hsl(210, 40%, 94%);
     color: hsl(222, 84%, 5%);
