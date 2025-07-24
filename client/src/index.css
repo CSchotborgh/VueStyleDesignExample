@@ -1005,23 +1005,31 @@ html.super-dark header {
   border-bottom: none !important;
 }
 
-/* Light theme header styling - use dark navy colors to match dark theme */
+/* Light theme header styling - slate blue background */
 html.light header {
-  background: var(--header-navy-800) !important;
-  border-color: var(--header-navy-600) !important;
+  background: hsl(215, 20%, 30%) !important;
+  border-color: hsl(215, 18%, 25%) !important;
 }
 
-/* Ensure header text stays white in light theme */
+/* Light theme header text - white on slate blue background */
 html.light header .text-white {
-  color: white !important;
+  color: hsl(0, 0%, 98%) !important;
 }
 
 html.light header .text-gray-300 {
-  color: rgb(209, 213, 219) !important;
+  color: hsl(0, 0%, 85%) !important;
 }
 
 html.light header .text-gray-400 {
-  color: rgb(156, 163, 175) !important;
+  color: hsl(0, 0%, 75%) !important;
+}
+
+html.light header .text-success {
+  color: hsl(142, 76%, 36%) !important;
+}
+
+html.light header .hover\:text-success:hover {
+  color: hsl(142, 76%, 36%) !important;
 }
 
 /* Light theme general styling - keep white backgrounds */
