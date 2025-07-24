@@ -101,6 +101,10 @@
   --success: hsl(222, 84%, 5%);
   --warning: hsl(222, 84%, 5%);
   --info: hsl(222, 84%, 5%);
+  
+  /* Header specific colors for light theme - match dark theme */
+  --header-navy-800: hsl(230, 25%, 15%);
+  --header-navy-600: hsl(230, 15%, 35%);
 }
 
 .super-dark {
@@ -999,6 +1003,25 @@ html.dark tbody tr:hover {
 /* Remove header borders only in super-dark themes */
 html.super-dark header {
   border-bottom: none !important;
+}
+
+/* Light theme header styling - use dark navy colors to match dark theme */
+html.light header {
+  background: var(--header-navy-800) !important;
+  border-color: var(--header-navy-600) !important;
+}
+
+/* Ensure header text stays white in light theme */
+html.light header .text-white {
+  color: white !important;
+}
+
+html.light header .text-gray-300 {
+  color: rgb(209, 213, 219) !important;
+}
+
+html.light header .text-gray-400 {
+  color: rgb(156, 163, 175) !important;
 }
 
 /* Remove all borders and outlines from navigation buttons */
