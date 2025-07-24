@@ -1488,32 +1488,57 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 
   .light .bg-success {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Ensure success button text stays white */
+  .light .bg-success * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   .light .bg-green-500 {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  .light .bg-green-500 * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   .light .bg-red-500 {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  .light .bg-red-500 * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   .light .bg-yellow-500 {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  .light .bg-yellow-500 * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   .light .bg-blue-500 {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  .light .bg-blue-500 * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   .light .bg-purple-500 {
     background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  .light .bg-purple-500 * {
+    color: hsl(0, 0%, 100%) !important;
   }
 
   /* Light theme pill and status indicators - all black */
@@ -1604,8 +1629,13 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   /* Light theme button styling for readability */
   .light button {
     background-color: hsl(0, 0%, 100%);
-    color: hsl(222, 84%, 5%);
+    color: hsl(222, 84%, 5%) !important;
     border: 1px solid hsl(222, 84%, 5%);
+  }
+
+  /* Ensure button text is always visible in light mode */
+  .light button * {
+    color: hsl(222, 84%, 5%) !important;
   }
 
   .light button:hover {
