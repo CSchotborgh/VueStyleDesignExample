@@ -1651,6 +1651,11 @@ span.text-white {
     color: hsl(222, 84%, 5%) !important;
   }
 
+  /* Light theme system uptime span text - white color */
+  .light .text-white.font-semibold {
+    color: hsl(0, 0%, 100%) !important;
+  }
+
   /* Light theme timestamp and metadata text */
   .light .text-navy-400 {
     color: hsl(215, 16%, 47%);
