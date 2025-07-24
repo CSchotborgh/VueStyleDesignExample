@@ -1704,6 +1704,13 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     color: hsl(222, 84%, 5%) !important;
   }
 
+  /* Keep navigation button text white in light mode */
+  .light header nav button,
+  .light header nav button *,
+  .light header nav button span {
+    color: hsl(0, 0%, 100%) !important;
+  }
+
   .light button:hover {
     background-color: hsl(210, 40%, 94%);
     color: hsl(222, 84%, 5%);
