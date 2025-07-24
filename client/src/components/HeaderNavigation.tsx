@@ -44,9 +44,13 @@ export default function HeaderNavigation() {
                   margin: 0
                 }}
               >
-                <svg width="28" height="28" viewBox="0 0 100 100" className="mr-2">
-                  <path d="M20 30 Q20 20 30 20 L70 20 Q80 20 80 30 L80 50 Q80 60 70 60 L50 60 L50 40 Q50 30 60 30 L70 30 Q80 30 80 40 L80 50 Q80 60 70 60 L30 60 Q20 60 20 50 L20 30 Z M50 40 L30 40 Q20 40 20 50 L20 70 Q20 80 30 80 L70 80 Q80 80 80 70 L80 50" fill="white" fillRule="evenodd"/>
-                </svg>
+                <img 
+                  src="/src/images/ecx_logo.png" 
+                  alt="ECX Logo" 
+                  width="28" 
+                  height="28" 
+                  className="mr-2"
+                />
                 <span className="text-white">∞ ENCONNEX</span>
                 <span className="text-gray-400 mx-2">|</span>
                 <span className="text-white">EDGERACK</span>
