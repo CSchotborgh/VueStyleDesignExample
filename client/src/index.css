@@ -1,47 +1,87 @@
+/* Google Fonts import for Lato font family used across all themes */
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,0,1;wght@300;400;600;700&display=swap');
 
+/* Tailwind CSS framework imports for utility classes and theming system */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * ROOT CSS VARIABLES - DEFAULT DARK MODE THEME
+ * 
+ * Base theme configuration using HSL color values for Dark Mode
+ * This serves as the default theme when no specific theme class is applied
+ * Dark Mode: Professional navy industrial color scheme for monitoring interfaces
+ */
 :root {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(142, 76%, 36%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
-  --radius: 0.5rem;
+  /* Background and surface colors - Dark navy tones */
+  --background: hsl(240, 10%, 3.9%);        /* Main background - very dark blue-gray */
+  --foreground: hsl(0, 0%, 98%);            /* Primary text - near white for contrast */
+  --muted: hsl(240, 3.7%, 15.9%);          /* Subdued backgrounds - dark gray-blue */
+  --muted-foreground: hsl(240, 5%, 64.9%); /* Secondary text - medium gray */
+  
+  /* Interactive element colors */
+  --popover: hsl(240, 10%, 3.9%);          /* Dropdown/modal backgrounds */
+  --popover-foreground: hsl(0, 0%, 98%);   /* Dropdown/modal text */
+  --card: hsl(240, 10%, 3.9%);             /* Card container backgrounds */
+  --card-foreground: hsl(0, 0%, 98%);      /* Card text color */
+  
+  /* Form and border styling */
+  --border: hsl(240, 3.7%, 15.9%);         /* Element borders - subtle dark gray */
+  --input: hsl(240, 3.7%, 15.9%);          /* Input field backgrounds */
+  
+  /* Theme color system */
+  --primary: hsl(142, 76%, 36%);           /* Primary accent - professional green */
+  --primary-foreground: hsl(0, 0%, 98%);  /* Text on primary backgrounds */
+  --secondary: hsl(240, 3.7%, 15.9%);     /* Secondary element backgrounds */
+  --secondary-foreground: hsl(0, 0%, 98%); /* Text on secondary backgrounds */
+  --accent: hsl(240, 3.7%, 15.9%);        /* Accent element backgrounds */
+  --accent-foreground: hsl(0, 0%, 98%);   /* Text on accent backgrounds */
+  
+  /* Status and feedback colors */
+  --destructive: hsl(0, 62.8%, 30.6%);    /* Error/danger state - dark red */
+  --destructive-foreground: hsl(0, 0%, 98%); /* Text on destructive backgrounds */
+  
+  /* Visual styling */
+  --ring: hsl(240, 4.9%, 83.9%);          /* Focus ring color - light gray */
+  --radius: 0.5rem;                        /* Border radius for rounded elements */
 
-  /* Custom EDGERACK colors */
-  --navy-900: hsl(230, 35%, 7%);
-  --navy-800: hsl(230, 25%, 15%);
-  --navy-700: hsl(230, 20%, 20%);
-  --navy-600: hsl(230, 15%, 35%);
-  --success: hsl(142, 76%, 36%);
-  --warning: hsl(43, 96%, 56%);
-  --info: hsl(217, 91%, 60%);
+  /**
+   * CUSTOM EDGERACK BRAND COLORS
+   * 
+   * Navy color scale for industrial monitoring interface:
+   * - navy-900: Deepest navy for primary backgrounds
+   * - navy-800: Medium-dark navy for secondary surfaces  
+   * - navy-700: Medium navy for interactive elements
+   * - navy-600: Lighter navy for borders and accents
+   */
+  --navy-900: hsl(230, 35%, 7%);          /* Deepest navy - primary backgrounds */
+  --navy-800: hsl(230, 25%, 15%);         /* Dark navy - secondary surfaces */
+  --navy-700: hsl(230, 20%, 20%);         /* Medium navy - interactive elements */
+  --navy-600: hsl(230, 15%, 35%);         /* Light navy - borders and accents */
+  
+  /**
+   * STATUS COLOR SYSTEM (consistent across all themes):
+   * - success: Professional green for positive states, active elements
+   * - warning: Bright yellow for attention/caution states  
+   * - info: Professional blue for informational elements
+   */
+  --success: hsl(142, 76%, 36%);          /* Success green - active/positive states */
+  --warning: hsl(43, 96%, 56%);           /* Warning yellow - attention states */
+  --info: hsl(217, 91%, 60%);             /* Info blue - informational elements */
 
-  /* Light theme colors */
-  --light-bg: hsl(210, 40%, 98%);
-  --light-surface: hsl(0, 0%, 100%);
-  --light-border: hsl(214, 32%, 91%);
-  --light-text: hsl(222, 84%, 5%);
-  --light-text-muted: hsl(215, 16%, 47%);
-  --light-accent: hsl(217, 91%, 60%);
+  /**
+   * LIGHT THEME SPECIFIC VARIABLES
+   * 
+   * Pre-defined colors for Light Mode theme implementation:
+   * Clean white/light backgrounds with dark text for daylight visibility
+   */
+  --light-bg: hsl(210, 40%, 98%);         /* Light mode main background - near white */
+  --light-surface: hsl(0, 0%, 100%);      /* Light mode surface - pure white */
+  --light-border: hsl(214, 32%, 91%);     /* Light mode borders - light gray */
+  --light-text: hsl(222, 84%, 5%);        /* Light mode primary text - very dark blue */
+  --light-text-muted: hsl(215, 16%, 47%); /* Light mode secondary text - medium gray */
+  --light-accent: hsl(217, 91%, 60%);     /* Light mode accent - professional blue */
 }
 
 .dark {
