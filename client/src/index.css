@@ -389,6 +389,30 @@ html.light nav button:hover {
 
 html.super-dark nav button:hover {
   background: rgba(255, 255, 255, 0.05) !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  position: relative !important;
+}
+
+/* Additional super dark mode navigation button stabilization */
+html.super-dark nav button {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+html.super-dark nav button:active,
+html.super-dark nav button:focus {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  box-shadow: none !important;
 }
 
 /**
