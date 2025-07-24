@@ -355,42 +355,11 @@ html.light header .text-gray-400 {
 }
 
 /**
- * NAVIGATION BUTTON STYLING
- * Fixed layout with no movement or translation
+ * SUPER DARK MODE NAVIGATION BUTTON HOVER
+ * Simple hover state without layout changes
  */
-nav button {
-  border: 2px solid transparent !important;
-  outline: none !important;
-  box-shadow: none !important;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  padding: 6px 12px !important;
-  border-radius: 4px;
-  transform: none !important;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  white-space: nowrap;
-}
-
-nav button:hover {
-  border: 2px solid transparent !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  transform: none !important;
-  translate: none !important;
-  scale: none !important;
-  padding: 6px 12px !important;
-}
-
-html.light nav button:hover {
-  background: rgba(0, 0, 0, 0.05) !important;
-  border: 2px solid transparent !important;
-}
-
 html.super-dark nav button:hover {
-  background: transparent !important;
-  border: 2px solid #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
 }
 
 /**
