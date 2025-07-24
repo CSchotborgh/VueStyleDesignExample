@@ -1635,6 +1635,11 @@ span.text-white {
     color: hsl(222, 84%, 5%) !important;
   }
 
+  /* Light theme real-time data text - dark blue-gray color */
+  .light .text-3xl.font-bold.text-white {
+    color: hsl(215, 25%, 35%) !important;
+  }
+
   /* Light theme system uptime and version info - very dark for better visibility */
   .light .text-xs.text-gray-400,
   .light .text-sm.text-gray-400 {
