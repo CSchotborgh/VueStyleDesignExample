@@ -104,28 +104,28 @@
 }
 
 .super-dark {
-  /* Use lighter font colors for better readability in super dark mode */
+  /* Use light silver font colors for better readability in super dark mode */
   --background: hsl(0, 0%, 0%);
-  --foreground: hsl(0, 0%, 95%);
+  --foreground: hsl(0, 0%, 75%);
   --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(0, 0%, 85%);
+  --muted-foreground: hsl(0, 0%, 70%);
   --popover: hsl(0, 0%, 0%);
-  --popover-foreground: hsl(0, 0%, 95%);
+  --popover-foreground: hsl(0, 0%, 75%);
   --card: hsl(0, 0%, 0%);
-  --card-foreground: hsl(0, 0%, 95%);
+  --card-foreground: hsl(0, 0%, 75%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
   --primary: hsl(142, 76%, 36%);
-  --primary-foreground: hsl(0, 0%, 95%);
+  --primary-foreground: hsl(0, 0%, 75%);
   --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 95%);
+  --secondary-foreground: hsl(0, 0%, 75%);
   --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 95%);
+  --accent-foreground: hsl(0, 0%, 75%);
   --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 95%);
+  --destructive-foreground: hsl(0, 0%, 75%);
   --ring: hsl(240, 4.9%, 83.9%);
 
-  /* Super dark theme custom colors using lighter text values */
+  /* Super dark theme custom colors using light silver text values */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
   --navy-700: hsl(230, 20%, 20%);
@@ -137,8 +137,8 @@
   /* Active text color - brighter green */
   --active-text: #66cc99;
 
-  /* Live data color - bright white */
-  --live-data-text: #ffffff;
+  /* Live data color - light silver */
+  --live-data-text: #c0c0c0;
 
   /* Diagonal gradient variables for super dark mode */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -535,19 +535,19 @@
   border-top: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Use lighter text colors for better readability in super dark mode */
+/* Use light silver text colors for better readability in super dark mode */
 .super-dark .text-muted,
 .super-dark .text-gray-300,
 .super-dark .text-gray-400 {
-  color: hsl(0, 0%, 85%) !important;
+  color: hsl(0, 0%, 75%) !important;
 }
 
 .super-dark .text-xs,
 .super-dark .text-sm {
-  color: hsl(0, 0%, 90%) !important;
+  color: hsl(0, 0%, 75%) !important;
 }
 
-/* Make all general text lighter in super dark mode */
+/* Make all general text light silver in super dark mode */
 .super-dark p,
 .super-dark span,
 .super-dark div,
@@ -560,7 +560,7 @@
 .super-dark label,
 .super-dark td,
 .super-dark th {
-  color: hsl(0, 0%, 90%) !important;
+  color: hsl(0, 0%, 75%) !important;
 }
 
 /* Active text styling in super dark mode */
@@ -1885,30 +1885,30 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .super-dark .text-white {
-    color: hsl(0, 0%, 95%) !important;
+    color: hsl(0, 0%, 75%) !important;
   }
 
   .super-dark .text-gray-300 {
-    color: hsl(0, 0%, 85%) !important;
+    color: hsl(0, 0%, 75%) !important;
   }
 
   .super-dark .text-gray-400 {
-    color: hsl(0, 0%, 80%) !important;
+    color: hsl(0, 0%, 75%) !important;
   }
 
-  /* Additional light text overrides for super dark mode */
+  /* Additional light silver text overrides for super dark mode */
   .super-dark .text-navy-100,
   .super-dark .text-navy-200,
   .super-dark .text-navy-300,
   .super-dark .text-navy-400 {
-    color: hsl(0, 0%, 85%) !important;
+    color: hsl(0, 0%, 75%) !important;
   }
 
   .super-dark .text-lg,
   .super-dark .text-xl,
   .super-dark .text-2xl,
   .super-dark .text-3xl {
-    color: hsl(0, 0%, 92%) !important;
+    color: hsl(0, 0%, 75%) !important;
   }
 
   .text-success {
