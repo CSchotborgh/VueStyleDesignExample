@@ -16,107 +16,67 @@
 :root {
   /* Background and surface colors - Dark navy tones */
   --background: hsl(240, 10%, 3.9%);
-  /* Main background - very dark blue-gray */
   --foreground: hsl(0, 0%, 98%);
-  /* Primary text - near white for contrast */
   --muted: hsl(240, 3.7%, 15.9%);
-  /* Subdued backgrounds - dark gray-blue */
   --muted-foreground: hsl(240, 5%, 64.9%);
-  /* Secondary text - medium gray */
 
   /* Interactive element colors */
   --popover: hsl(240, 10%, 3.9%);
-  /* Dropdown/modal backgrounds */
   --popover-foreground: hsl(0, 0%, 98%);
-  /* Dropdown/modal text */
   --card: hsl(240, 10%, 3.9%);
-  /* Card container backgrounds */
   --card-foreground: hsl(0, 0%, 98%);
-  /* Card text color */
 
   /* Form and border styling */
   --border: hsl(240, 3.7%, 15.9%);
-  /* Element borders - subtle dark gray */
   --input: hsl(240, 3.7%, 15.9%);
-  /* Input field backgrounds */
 
   /* Theme color system */
   --primary: hsl(142, 76%, 36%);
-  /* Primary accent - professional green */
   --primary-foreground: hsl(0, 0%, 98%);
-  /* Text on primary backgrounds */
   --secondary: hsl(240, 3.7%, 15.9%);
-  /* Secondary element backgrounds */
   --secondary-foreground: hsl(0, 0%, 98%);
-  /* Text on secondary backgrounds */
   --accent: hsl(240, 3.7%, 15.9%);
-  /* Accent element backgrounds */
   --accent-foreground: hsl(0, 0%, 98%);
-  /* Text on accent backgrounds */
 
   /* Status and feedback colors */
   --destructive: hsl(0, 62.8%, 30.6%);
-  /* Error/danger state - dark red */
   --destructive-foreground: hsl(0, 0%, 98%);
-  /* Text on destructive backgrounds */
 
   /* Visual styling */
   --ring: hsl(240, 4.9%, 83.9%);
-  /* Focus ring color - light gray */
   --radius: 0.5rem;
-  /* Border radius for rounded elements */
 
   /**
    * CUSTOM EDGERACK BRAND COLORS
-   * 
-   * Navy color scale for industrial monitoring interface:
-   * - navy-900: Deepest navy for primary backgrounds
-   * - navy-800: Medium-dark navy for secondary surfaces  
-   * - navy-700: Medium navy for interactive elements
-   * - navy-600: Lighter navy for borders and accents
+   * Navy color scale for industrial monitoring interface
    */
   --navy-900: hsl(230, 35%, 7%);
-  /* Deepest navy - primary backgrounds */
   --navy-800: hsl(230, 25%, 15%);
-  /* Dark navy - secondary surfaces */
   --navy-700: hsl(230, 20%, 20%);
-  /* Medium navy - interactive elements */
   --navy-600: hsl(230, 15%, 35%);
-  /* Light navy - borders and accents */
 
   /**
-   * STATUS COLOR SYSTEM (consistent across all themes):
-   * - success: Professional green for positive states, active elements
-   * - warning: Bright yellow for attention/caution states  
-   * - info: Professional blue for informational elements
+   * STATUS COLOR SYSTEM (consistent across all themes)
    */
   --success: hsl(142, 76%, 36%);
-  /* Success green - active/positive states */
   --warning: hsl(43, 96%, 56%);
-  /* Warning yellow - attention states */
   --info: hsl(217, 91%, 60%);
-  /* Info blue - informational elements */
 
   /**
    * LIGHT THEME SPECIFIC VARIABLES
-   * 
-   * Pre-defined colors for Light Mode theme implementation:
-   * Clean white/light backgrounds with dark text for daylight visibility
    */
   --light-bg: hsl(210, 40%, 98%);
-  /* Light mode main background - near white */
   --light-surface: hsl(0, 0%, 100%);
-  /* Light mode surface - pure white */
   --light-border: hsl(214, 32%, 91%);
-  /* Light mode borders - light gray */
   --light-text: hsl(222, 84%, 5%);
-  /* Light mode primary text - very dark blue */
   --light-text-muted: hsl(215, 16%, 47%);
-  /* Light mode secondary text - medium gray */
   --light-accent: hsl(217, 91%, 60%);
-  /* Light mode accent - professional blue */
 }
 
+/**
+ * DARK THEME CSS VARIABLES
+ * Explicit dark theme styling matching default root values
+ */
 .dark {
   --background: hsl(240, 10%, 3.9%);
   --foreground: hsl(0, 0%, 98%);
@@ -138,13 +98,16 @@
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
 
-  /* Dark theme custom colors */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
   --navy-700: hsl(230, 20%, 20%);
   --navy-600: hsl(230, 15%, 35%);
 }
-  /* Light theme custom colors*/
+
+/**
+ * LIGHT THEME CSS VARIABLES
+ * Clean white/light backgrounds with dark text for daylight visibility
+ */
 .light {
   --background: hsl(210, 40%, 98%);
   --foreground: hsl(222, 84%, 5%);
@@ -166,7 +129,6 @@
   --destructive-foreground: hsl(210, 40%, 98%);
   --ring: hsl(215, 20%, 65%);
 
-  /* Light theme custom colors - keep backgrounds white but buttons slate blue */
   --navy-900: hsl(210, 40%, 98%);
   --navy-800: hsl(0, 0%, 100%);
   --navy-700: hsl(210, 40%, 96%);
@@ -175,13 +137,16 @@
   --warning: hsl(43, 96%, 56%);
   --info: hsl(217, 91%, 60%);
 
-  /* Header specific colors for light theme - darker slate blue */
+  /* Header specific colors for light theme */
   --header-navy-800: hsl(215, 20%, 30%);
   --header-navy-600: hsl(215, 18%, 25%);
 }
 
+/**
+ * SUPER DARK THEME CSS VARIABLES
+ * Deep black gradients with white text for maximum contrast
+ */
 .super-dark {
-  /* Use whiter font colors for better readability in super dark mode */
   --background: hsl(0, 0%, 0%);
   --foreground: hsl(0, 0%, 85%);
   --muted: hsl(240, 3.7%, 15.9%);
@@ -202,7 +167,6 @@
   --destructive-foreground: hsl(0, 0%, 85%);
   --ring: hsl(240, 4.9%, 83.9%);
 
-  /* Super dark theme custom colors using whiter text values */
   --navy-900: hsl(230, 35%, 7%);
   --navy-800: hsl(230, 25%, 15%);
   --navy-700: hsl(230, 20%, 20%);
@@ -211,13 +175,11 @@
   --warning: hsl(43, 96%, 70%);
   --info: hsl(217, 91%, 75%);
 
-  /* Active text color - brighter green */
+  /* Super dark mode specific colors */
   --active-text: #66cc99;
-
-  /* Live data color - light silver */
   --live-data-text: #c0c0c0;
 
-  /* Diagonal gradient variables for super dark mode */
+  /* Diagonal gradient variables */
   --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-3: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -225,7 +187,10 @@
   --super-dark-gradient-5: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
 }
 
-/* Super dark theme diagonal gradients for all UI elements */
+/**
+ * SUPER DARK THEME DIAGONAL GRADIENTS
+ * Applied to all UI elements for consistent theming
+ */
 .super-dark body {
   background: var(--super-dark-gradient-1);
   min-height: 100vh;
@@ -235,7 +200,6 @@
   background: var(--super-dark-gradient-1);
 }
 
-/* Background elements */
 .super-dark .bg-navy-900,
 .super-dark .bg-background {
   background: var(--super-dark-gradient-1);
@@ -255,20 +219,10 @@
   background: var(--super-dark-gradient-4);
 }
 
-/* Primary UI elements */
-.super-dark .bg-primary {
-  background: var(--super-dark-gradient-4);
-}
-
-.super-dark .bg-secondary {
-  background: var(--super-dark-gradient-3);
-}
-
-.super-dark .bg-accent {
-  background: var(--super-dark-gradient-2);
-}
-
-/* Interactive elements - use solid colors for buttons */
+/**
+ * SUPER DARK THEME INTERACTIVE ELEMENTS
+ * Static white borders with transparent hover states
+ */
 .super-dark button:not(.bg-success):not(.bg-green-500):not(.bg-green-600),
 .super-dark .btn:not(.bg-success):not(.bg-green-500):not(.bg-green-600) {
   background: #060511 !important;
@@ -281,13 +235,6 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Headers and navigation */
-.super-dark header,
-.super-dark nav {
-  background: var(--super-dark-gradient-1);
-}
-
-/* Containers and cards - exclude progress bars */
 .super-dark .rounded-lg,
 .super-dark .rounded-md,
 .super-dark .rounded:not(.h-2) {
@@ -295,336 +242,31 @@
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-/* Dialogs and modals - only apply to modal content, not backdrop */
-.super-dark .fixed.z-50>div:not(.fixed),
-.super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Ensure modal backdrop transparency works in super dark mode */
-.super-dark .fixed.inset-0.z-50[style*="backgroundColor"] {
-  background: none !important;
-  border: none !important;
-}
-
-/* Sidebars */
-.super-dark .sidebar,
-.super-dark [data-sidebar] {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Tables */
-.super-dark table,
-.super-dark thead,
-.super-dark tbody,
-.super-dark tr {
-  background: var(--super-dark-gradient-2);
-}
-
-.super-dark th,
-.super-dark td {
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Form elements */
-.super-dark select,
-.super-dark textarea {
-  background: var(--super-dark-gradient-5);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Status indicators and badges - use solid green for cooling unit active buttons */
+/**
+ * SUPER DARK THEME STATUS INDICATORS
+ * Green for active states, standard colors for others
+ */
 .super-dark .bg-success {
   background: #268327 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-.super-dark .bg-warning {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-info {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-destructive {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Color variants - use solid green for cooling unit active buttons, exclude progress bars from gradients */
 .super-dark .bg-green-500:not(.h-2),
-.super-dark .bg-green-600:not(.h-2),
-.super-dark .bg-green-100:not(.h-2) {
+.super-dark .bg-green-600:not(.h-2) {
   background: #268327 !important;
   border: 1px solid hsl(0, 0%, 100%);
 }
 
-.super-dark .bg-red-500:not(.h-2),
-.super-dark .bg-red-100:not(.h-2) {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-yellow-500:not(.h-2),
-.super-dark .bg-yellow-100:not(.h-2) {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-blue-500,
-.super-dark .bg-blue-100 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-purple-500,
-.super-dark .bg-purple-100 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-orange-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-indigo-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-pink-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-teal-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-cyan-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-rose-500 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-emerald-500,
-.super-dark .bg-emerald-100 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-amber-500,
-.super-dark .bg-amber-100 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-slate-500,
-.super-dark .bg-slate-100 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-gray-100,
-.super-dark .bg-gray-600 {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Additional utility backgrounds */
-.super-dark .bg-blue-600 {
-  background: linear-gradient(135deg, #000000 0%, hsl(217, 91%, 60%) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-blue-500\/20 {
-  background: linear-gradient(135deg, #000000 0%, hsla(217, 91%, 70%, 0.2) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .bg-navy-800\/50 {
-  background: linear-gradient(135deg, #000000 0%, hsla(240, 100%, 3%, 0.5) 30%, #000033 100%);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Override default borders to be thinner white pinstripes */
-.super-dark .border,
-.super-dark .border-l,
-.super-dark .border-r,
-.super-dark .border-t,
-.super-dark .border-b,
-.super-dark .border-x,
-.super-dark .border-y {
-  border-width: 1px;
-  border-color: hsl(0, 0%, 100%);
-}
-
-/* Make sure all rounded elements get gradient backgrounds - exclude progress bars */
-.super-dark [class*="rounded"]:not(.h-2) {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Specific overrides for dashboard elements */
-.super-dark .bg-black {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Apply gradients to any element with background classes - exclude progress bars, green buttons, and grid columns */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not(.h-2):not(.bg-success):not(.bg-green-500):not(.bg-green-600):not(.grid):not([class*="grid-cols"]) {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Container and layout elements */
-.super-dark .container,
-.super-dark .grid,
-.super-dark .flex,
-.super-dark .space-y-4>*,
-.super-dark .space-x-4>* {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Override for specific elements that shouldn't have backgrounds */
-.super-dark .space-y-4,
-.super-dark .space-x-4,
-.super-dark .grid,
-.super-dark .flex:not([class*="bg-"]),
-.super-dark .container:not([class*="bg-"]) {
-  background: none !important;
-  border: none !important;
-}
-
-/* Specific dashboard component styling */
-.super-dark .cabinet-monitor,
-.super-dark .cooling-unit,
-.super-dark .network-monitor,
-.super-dark .system-monitor {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Hover states for interactive elements */
-.super-dark button:hover,
-.super-dark .btn:hover {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark input:focus,
-.super-dark select:focus,
-.super-dark textarea:focus {
-  background: #060511 !important;
-  border: 1px solid hsl(0, 0%, 100%);
-  outline: none;
-  box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.3);
-}
-
-/* Table row hover states */
-.super-dark tr:hover {
-  background: #060511 !important;
-}
-
-/* Status pill and badge hover states */
-.super-dark .bg-success:hover {
-  background: #060511 !important;
-}
-
-.super-dark .bg-warning:hover {
-  background: #060511 !important;
-}
-
-.super-dark .bg-info:hover {
-  background: #060511 !important;
-}
-
-/* Card variants */
-.super-dark .card-header {
-  background: var(--super-dark-gradient-1);
-  border-bottom: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .card-content {
-  background: var(--super-dark-gradient-2);
-}
-
-.super-dark .card-footer {
-  background: var(--super-dark-gradient-3);
-  border-top: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Progress and loading elements */
-.super-dark .progress {
-  background: var(--super-dark-gradient-3);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .progress-bar {
-  background: linear-gradient(135deg, #000000 0%, hsl(142, 76%, 50%) 50%, #000033 100%);
-}
-
-/* Tooltip and dropdown styling */
-.super-dark .tooltip,
-.super-dark .dropdown-menu {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-}
-
-/* Alert and notification styling */
-.super-dark .alert {
-  background: var(--super-dark-gradient-2);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .notification {
-  background: var(--super-dark-gradient-3);
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Navigation specific styling */
-.super-dark .navbar,
-.super-dark .nav {
-  background: var(--super-dark-gradient-1);
-  border-bottom: 1px solid hsl(0, 0%, 100%);
-}
-
-.super-dark .nav-item {
-  border: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Footer styling */
-.super-dark footer {
-  background: var(--super-dark-gradient-1);
-  border-top: 1px solid hsl(0, 0%, 100%);
-}
-
-/* Use whiter text colors for better readability in super dark mode */
+/**
+ * SUPER DARK THEME TEXT COLORS
+ * Whiter text for better readability
+ */
 .super-dark .text-muted,
 .super-dark .text-gray-300,
 .super-dark .text-gray-400 {
   color: hsl(0, 0%, 85%) !important;
 }
 
-.super-dark .text-xs,
-.super-dark .text-sm {
-  color: hsl(0, 0%, 85%) !important;
-}
-
-/* Make all general text whiter in super dark mode */
 .super-dark p,
 .super-dark span,
 .super-dark div,
@@ -640,532 +282,84 @@
   color: hsl(0, 0%, 85%) !important;
 }
 
-/* Active text styling in super dark mode */
-.super-dark .text-active,
-.super-dark .active,
-.super-dark .text-green-500,
+/**
+ * SUPER DARK THEME ACTIVE TEXT STYLING
+ * Green color for active states and status indicators
+ */
 .super-dark .text-success,
-.super-dark .bg-green-500 .text-white,
-.super-dark .bg-success .text-white,
-.super-dark .active *,
-.super-dark [data-state="active"],
-.super-dark [data-state="active"] *,
-.super-dark .nav-link.active,
-.super-dark .nav-link.active *,
-.super-dark .btn-primary.active,
-.super-dark .btn-primary.active *,
-.super-dark .tab-active,
-.super-dark .tab-active *,
-.super-dark .selected,
-.super-dark .selected *,
-.super-dark .current,
-.super-dark .current * {
-  color: var(--active-text) !important;
-}
-
-/* Additional active states for specific UI elements */
-.super-dark .text-green-600,
-.super-dark .text-emerald-500,
-.super-dark .text-emerald-600,
-.super-dark .status-active,
-.super-dark .status-running,
-.super-dark .status-online,
-.super-dark .status-connected,
-.super-dark .state-on,
-.super-dark .state-enabled,
-.super-dark .badge-success,
-.super-dark .pill-success,
-.super-dark .indicator-active,
-.super-dark .running,
-.super-dark .online,
-.super-dark .connected,
-.super-dark .enabled,
-.super-dark .on {
-  color: var(--active-text) !important;
-}
-
-/* Sensor status values - specific result text styling */
-.super-dark .status-value,
-.super-dark .sensor-value,
-.super-dark .alarm-value,
-.super-dark .door-value,
-.super-dark .water-value,
-.super-dark .smoke-value,
-.super-dark [data-type="status-result"],
-.super-dark [data-category="sensor-result"] {
-  color: var(--active-text) !important;
-}
-
-/* Common status text patterns */
 .super-dark .text-green-500,
-.super-dark .text-green-600,
-.super-dark .text-success,
-.super-dark .ok,
-.super-dark .closed,
-.super-dark .no,
-.super-dark .yes,
-.super-dark .normal,
-.super-dark .good,
-.super-dark .safe,
-.super-dark .operational {
+.super-dark .text-green-600 {
   color: var(--active-text) !important;
 }
 
-/* Toast background in super dark mode */
-.super-dark [data-radix-toast-root],
-.super-dark .toast,
-.super-dark [data-state="open"],
-.super-dark [data-sonner-toast],
-.super-dark [role="status"],
-.super-dark [role="alert"],
-.super-dark .group.pointer-events-auto {
-  background: linear-gradient(135deg, #000000 0%, #000033 100%) !important;
-  border: 1px solid #ffffff !important;
-  backdrop-filter: none !important;
-  opacity: 1 !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8) !important;
+/**
+ * SUPER DARK THEME LIVE DATA STYLING
+ * Silver color for dynamic numeric values
+ */
+.super-dark .text-2xl,
+.super-dark .text-3xl,
+.super-dark .text-4xl,
+.super-dark .text-5xl,
+.super-dark .text-6xl,
+.super-dark .text-xl,
+.super-dark .text-lg {
+  color: var(--live-data-text) !important;
 }
 
-/* Toast description background in super dark mode */
-.super-dark [data-description],
-.super-dark .toast-description,
-.super-dark [data-radix-toast-description] {
-  background: rgba(0, 0, 51, 0.3) !important;
-  padding: 0.5rem !important;
-  border-radius: 0.375rem !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  margin-top: 0.25rem !important;
-}
-
-/* Toggle switch styling in super dark mode */
-.super-dark [role="switch"],
-.super-dark .switch,
-.super-dark [data-component-name="Switch"] {
-  background: linear-gradient(135deg, #000000 0%, #000033 100%) !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Switch checked state - green #339966 */
-.super-dark [role="switch"][data-state="checked"],
-.super-dark .switch[data-state="checked"],
-.super-dark [data-component-name="Switch"][data-state="checked"] {
-  background: #339966 !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Switch unchecked state - dark blue #333366 */
-.super-dark [role="switch"][data-state="unchecked"],
-.super-dark .switch[data-state="unchecked"],
-.super-dark [data-component-name="Switch"][data-state="unchecked"] {
-  background: #333366 !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Switch thumb styling */
-.super-dark [role="switch"] span,
-.super-dark .switch```text span,
-.super-dark [data-component-name="SwitchPrimitives.Thumb"] {
-  background: #ffffff !important;
-  border: 1px solid #000000 !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Modify button styling in super dark mode */
-.super-dark .bg-info,
-.super-dark [class*="bg-info"] {
-  background: #6666ff !important;
-  border: 1px solid #ffffff !important;
-}
-
-.super-dark .bg-info:hover,
-.super-dark [class*="bg-info"]:hover {
-  background: #5555ee !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Events log table header styling in super dark mode */
-.super-dark .bg-navy-600,
-.super-dark [class*="bg-navy-600"] {
-  background: #060511 !important;
-  border: 1px solid #ffffff !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Grid table headers should use solid colors */
-.super-dark .grid.grid-cols-6 .bg-navy-600,
-.super-dark .grid [class*="bg-navy-600"] {
-  background: #060511 !important;
-  border: 1px solid #ffffff !important;
-}
-
-.super-dark .bg-navy-600:hover,
-.super-dark [class*="bg-navy-600"]:hover {
-  background: #060511 !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Base borders for all super dark mode UI elements - white borders by default */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]) {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Universal hover states for all super dark mode UI elements - keep borders static */
-.super-dark [class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-none"]):not([data-replit-metadata*="StatusBanner.tsx"]):hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transform: none !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Base borders for cards - white borders by default */
-.super-dark .card,
-.super-dark [class*="card"] {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Card hover states - keep borders static */
-.super-dark .card:hover,
-.super-dark [class*="card"]:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transform: none !important;
-  box-shadow: none !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Base borders for buttons - white borders by default */
-.super-dark button:not([class*="nav"]):not(nav button),
-.super-dark [class*="btn"]:not([class*="nav"]):not(nav button) {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Button hover states - keep borders static (excluding nav buttons) */
-.super-dark button:not(nav button):hover,
-.super-dark [class*="btn"]:not(nav button):hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transform: none !important;
-  box-shadow: none !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Toggle switch hover - transparent */
-.super-dark [role="switch"]:hover,
-.super-dark .switch:hover,
-.super-dark [data-component-name="Switch"]:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transform: none !important;
-  box-shadow: none !important;
-  transition: border-color 0.2s ease-in-out;
-}
-
-/* Base borders for inputs - white borders by default */
-.super-dark input,
-.super-dark select,
-.super-dark textarea {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Input field hover states - keep borders static */
+/**
+ * SUPER DARK THEME HOVER STATES
+ * Static borders with transparent backgrounds on hover
+ */
+.super-dark button:hover,
 .super-dark input:hover,
-.super-dark select:hover,
-.super-dark textarea:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transform: none !important;
-  box-shadow: none !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Base borders for status pills - white borders by default */
-.super-dark .bg-success,
-.super-dark .bg-green-500,
-.super-dark .bg-warning,
-.super-dark .bg-yellow-500,
-.super-dark .bg-info {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Status pill hover states - keep borders static */
 .super-dark .bg-success:hover,
-.super-dark .bg-green-500:hover,
-.super-dark .bg-warning:hover,
-.super-dark .bg-yellow-500:hover,
-.super-dark .bg-info:hover {
+.super-dark .bg-green-500:hover {
   background: transparent !important;
-  border: 1px solid #ffffff !important;
+  border: 1px solid hsl(0, 0%, 100%) !important;
   transform: none !important;
-  box-shadow: none !important;
   transition: background 0.2s ease-in-out;
 }
 
-/* Accordion and collapsible base borders */
-.super-dark [data-state="open"],
-.super-dark [data-state="closed"] {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Accordion and collapsible hover states - keep borders static */
-.super-dark [data-state="open"]:hover,
-.super-dark [data-state="closed"]:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Navigation base borders */
-.super-dark .nav-item,
-.super-dark [class*="nav"] {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Navigation hover states - keep borders static */
-.super-dark .nav-item:hover,
-.super-dark [class*="nav"]:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Table row hover enhancement - transparent */
-.super-dark tr:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Events log table body rows hover - transparent */
-.super-dark tbody tr:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Events log table data cells hover - transparent */
-.super-dark td:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Super dark theme Events Log grid-based table hover states */
-html.super-dark .grid.grid-cols-6:hover {
-  background: rgba(128, 128, 128, 0.15) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-html.super-dark tbody tr:hover {
-  background: rgba(128, 128, 128, 0.15) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Grid cells should have transparent backgrounds by default */
-.super-dark .grid.grid-cols-6>div {
-  background: transparent !important;
-}
-
-/* Grid table rows should have transparent backgrounds */
-.super-dark .grid.grid-cols-6 .border-b {
-  background: transparent !important;
-}
-
-/* Remove borders from all H1 elements */
-h1 {
-  border: none !important;
-  border-top: none !important;
-  border-bottom: none !important;
-  border-left: none !important;
-  border-right: none !important;
-  outline: none !important;
-}
-
-/* Remove borders from text-white elements containing edgerack */
-.text-white {
-  border: none !important;
-  border-top: none !important;
-  border-bottom: none !important;
-  border-left: none !important;
-  border-right: none !important;
-  outline: none !important;
-}
-
-/* Specific targeting for EDGERACK text elements */
-span.text-white {
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-
-/* Light theme Events Log grid-based table hover states */
-html.light .grid.grid-cols-6:hover {
-  background: rgba(0, 0, 0, 0.03) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-html.light tbody tr:hover {
-  background: rgba(0, 0, 0, 0.03) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-html.light td:hover {
-  background: rgba(0, 0, 0, 0.02) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Dark theme Events Log grid-based table hover states */
-html.dark .grid.grid-cols-6:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-html.dark tbody tr:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Modal and dialog base borders */
-.super-dark .modal,
-.super-dark .dialog,
-.super-dark [role="dialog"],
-.super-dark [data-dialog],
-.super-dark .fixed.z-50>div:not(.fixed),
-.super-dark .fixed.z-50 .rounded-lg:not(.fixed) {
-  border: 1px solid #ffffff !important;
-  box-sizing: border-box !important;
-}
-
-/* Modal and dialog hover states - opaque focus */
-.super-dark .modal:hover,
-.super-dark .dialog:hover,
-.super-dark [role="dialog"]:hover,
-.super-dark [data-dialog]:hover,
-.super-dark .fixed.z-50>div:not(.fixed):hover,
-.super-dark .fixed.z-50 .rounded-lg:not(.fixed):hover {
-  background: var(--super-dark-gradient-2) !important;
-  border: 1px solid #ffffff !important;
-  opacity: 1 !important;
-  transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
-}
-
-/* Icon hover states */
-.super-dark [class*="icon"]:hover,
-.super-dark svg:hover {
-  color: #339966 !important;
-  transition: color 0.2s ease-in-out;
-}
-
-/* Progress bar hover states - transparent */
-.super-dark .progress:hover {
-  background: transparent !important;
-  transition: background 0.2s ease-in-out;
-}
-
-/* Toast hover states - transparent */
-.super-dark .toast:hover {
-  background: transparent !important;
-  border: 1px solid #ffffff !important;
-  transition: border-color 0.2s ease-in-out;
-}
-
-/* Remove header borders only in super-dark themes */
-html.super-dark header {
-  border-bottom: none !important;
-}
-
-/* Light theme header styling - slate blue background */
+/**
+ * LIGHT THEME SPECIFIC STYLING
+ * Header styling with slate blue background
+ */
 html.light header {
   background: hsl(215, 20%, 30%) !important;
   border-color: hsl(215, 18%, 25%) !important;
 }
 
-/* Light theme header text - white on slate blue background */
 html.light header .text-white {
   color: hsl(0, 0%, 98%) !important;
 }
 
-html.light header .text-gray-300 {
+html.light header .text-gray-300,
+html.light header .text-gray-400 {
   color: hsl(0, 0%, 85%) !important;
 }
 
-html.light header .text-gray-400 {
-  color: hsl(0, 0%, 75%) !important;
+/**
+ * LIGHT THEME BUTTON STYLING
+ * Slate blue buttons with white text
+ */
+.light button:not([class*="bg-green"]):not([class*="bg-success"]):not([class*="bg-red"]) {
+  background-color: hsl(215, 20%, 30%) !important;
+  color: hsl(213, 14%, 75%) !important;
+  border: 1px solid hsl(215, 20%, 30%) !important;
 }
 
-html.light header .text-success {
-  color: hsl(142, 76%, 36%) !important;
-}
-
-html.light header .hover\:text-success:hover {
-  color: hsl(142, 76%, 36%) !important;
-}
-
-/* Light theme navigation buttons - white text in default state */
-html.light header nav button {
+.light button:hover {
+  background-color: hsl(0, 0%, 100%) !important;
   color: hsl(0, 0%, 98%) !important;
+  border: 1px solid hsl(215, 16%, 20%) !important;
 }
 
-html.light header nav button.text-success {
-  color: hsl(142, 76%, 36%) !important;
-}
-
-html.light header nav button:hover {
-  color: hsl(142, 76%, 36%) !important;
-}
-
-/* Light theme general styling - keep white backgrounds with dark text */
-html.light {
-  background: hsl(210, 40%, 98%);
-  color: hsl(222, 84%, 15%);
-}
-
-html.light body {
-  background: hsl(210, 40%, 98%);
-  color: hsl(222, 84%, 15%);
-}
-
-/* Light theme text visibility improvements - except header */
-html.light .text-white:not(header *) {
-  color: hsl(222, 84%, 15%) !important;
-}
-
-html.light .text-gray-300:not(header *) {
-  color: hsl(215, 16%, 30%) !important;
-}
-
-html.light .text-gray-400:not(header *) {
-  color: hsl(215, 16%, 40%) !important;
-}
-
-html.light .text-navy-100,
-html.light .text-navy-200,
-html.light .text-navy-300,
-html.light .text-navy-400 {
-  color: hsl(222, 84%, 25%) !important;
-}
-
-/* Make sure header text stays white in light theme */
-html.light header .text-white {
-  color: hsl(0, 0%, 98%) !important;
-}
-
-html.light header .text-gray-300 {
-  color: hsl(0, 0%, 85%) !important;
-}
-
-html.light header .text-gray-400 {
-  color: hsl(0, 0%, 75%) !important;
-}
-
-/* Remove all borders and outlines from navigation buttons */
+/**
+ * NAVIGATION BUTTON STYLING
+ * Borderless navigation with smooth transitions
+ */
 nav button {
   border: 1px solid transparent !important;
-  /* Transparent border to maintain consistent dimensions */
   outline: none !important;
   box-shadow: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -1174,180 +368,61 @@ nav button {
   transform: none !important;
 }
 
-/* Prevent any button transforms, especially for time toggle */
-button:hover,
-button:active,
-button:focus {
+nav button:hover {
+  border: 1px solid transparent !important;
+  background: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
 }
 
-/* Specific override for time toggle button - prevent movement in dark themes */
-.time-toggle-button,
-button[title*="hour format"] {
-  transform: none !important;
-  transition: color 0.2s ease-in-out !important;
+html.light nav button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Dark and Super Dark themes: override navigation button hover to exclude time toggle */
-html.dark button[title*="hour format"]:hover,
-html.super-dark button[title*="hour format"]:hover {
+html.super-dark nav button:hover {
   background: transparent !important;
-  border: none !important;
-  transform: none !important;
-  box-shadow: none !important;
 }
 
-/* Super dark theme timestamp button - completely remove borders */
+/**
+ * SUPER DARK THEME TIMESTAMP BUTTON
+ * Completely borderless for StatusBanner component
+ */
 html.super-dark button[title*="hour format"] {
   border: none !important;
   background: transparent !important;
 }
 
-/* Exclude timestamp span from all hover effects in Super Dark Mode */
-.super-dark button[title*="hour format"] span:hover,
-.super-dark span[data-replit-metadata*="StatusBanner.tsx"]:hover {
-  background: inherit !important;
+html.super-dark button[title*="hour format"]:hover {
+  background: transparent !important;
   border: none !important;
-  color: inherit !important;
-  text-decoration: none !important;
-  transform: none !important;
-  box-shadow: none !important;
-  outline: none !important;
 }
 
-nav button:focus,
-nav button:active {
-  border: 1px solid transparent !important;
-  outline: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-/* Navigation button hover states with theme-aware styling - high specificity to override universal rules */
-header nav button:hover,
-nav button:hover {
-  border: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Light theme hover */
-html.light header nav button:hover,
-html.light nav button:hover {
-  border: 1px solid transparent !important;
-  background: rgba(0, 0, 0, 0.05) !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Super dark theme hover - transparent */
-html.super-dark header nav button:hover,
-html.super-dark nav button:hover {
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Prevent body movement during navigation hover - lock down header structure */
-header {
-  position: relative !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-header *,
-nav *,
-nav button * {
-  box-sizing: border-box !important;
-  transform: none !important;
-  margin: 0 !important;
-}
-
-/* Lock navigation container dimensions */
-nav {
-  display: flex !important;
-  align-items: center !important;
-  gap: 1.5rem !important;
-  flex-shrink: 0 !important;
-}
-
-/* Ensure consistent button sizing */
-nav button {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.25rem !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  box-sizing: border-box !important;
-}
-
-/* Prevent any scrollbars or overflow that could cause movement */
-body {
-  overflow-x: hidden !important;
-}
-
-html,
-body {
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* Prevent header space hover effects only */
-header>div:hover,
-header .max-w-7xl:hover {
-  background: transparent !important;
-  cursor: default !important;
-}
-
-/* Brand text area should not have hover effects */
-header .text-xl:hover {
-  background: transparent !important;
-  cursor: default !important;
-}
-
-/* Events Log Scroll Bar Styling */
+/**
+ * SCROLL BAR STYLING
+ * Theme-aware scroll bars for Events Log
+ */
 .max-h-96::-webkit-scrollbar {
   width: 8px;
 }
 
 .max-h-96::-webkit-scrollbar-track {
   background: #374151;
-  /* navy-700 equivalent */
   border-radius: 4px;
 }
 
 .max-h-96::-webkit-scrollbar-thumb {
   background: #6b7280;
-  /* gray-500 equivalent */
   border-radius: 4px;
   transition: background 0.2s ease;
 }
 
-.max-h-96::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-  /* gray-400 equivalent */
-}
-
-/* Light theme scroll bar */
 html.light .max-h-96::-webkit-scrollbar-track {
   background: #f3f4f6;
-  /* gray-100 equivalent */
 }
 
 html.light .max-h-96::-webkit-scrollbar-thumb {
   background: #d1d5db;
-  /* gray-300 equivalent */
 }
 
-html.light .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-  /* gray-400 equivalent */
-}
-
-/* Super dark theme scroll bar */
 html.super-dark .max-h-96::-webkit-scrollbar-track {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
   border-radius: 4px;
@@ -1359,189 +434,43 @@ html.super-dark .max-h-96::-webkit-scrollbar-thumb {
   border-radius: 4px;
 }
 
-html.super-dark .max-h-96::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
-  border: 1px solid #ffffff;
+/**
+ * TABLE HOVER STATES
+ * Theme-aware table row hover effects
+ */
+html.light .grid.grid-cols-6:hover,
+html.light tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03) !important;
+  transition: background 0.2s ease-in-out;
 }
 
-/* Remove all borders and outlines from "Log Entries" text */
-span.outline-none.border-none {
+html.dark .grid.grid-cols-6:hover,
+html.dark tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background 0.2s ease-in-out;
+}
+
+html.super-dark .grid.grid-cols-6:hover,
+html.super-dark tbody tr:hover {
+  background: rgba(128, 128, 128, 0.15) !important;
+  transition: background 0.2s ease-in-out;
+}
+
+/**
+ * REMOVE BORDERS FROM SPECIFIC ELEMENTS
+ * Clean appearance for headers and brand text
+ */
+h1,
+.text-white,
+span.text-white {
+  border: none !important;
   outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 0 !important;
 }
 
-/* Additional targeting for events log count span */
-.flex.items-center.space-x-4 span,
-.text-sm.text-gray-400 span {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-
-/* Ultra-specific targeting for HeaderNavigation buttons to override all universal rules */
-.bg-navy-800 nav.flex.items-center.space-x-6 button,
-.bg-navy-800 nav button,
-header nav.flex button,
-header .flex.items-center.space-x-6 button {
-  transform: none !important;
-  box-shadow: none !important;
-  border: 1px solid transparent !important;
-  /* Consistent transparent border */
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.25rem !important;
-  /* Fixed gap instead of space-x-1 to prevent shifts */
-  padding: 6px 12px !important;
-  /* Ensure consistent padding */
-  border-radius: 4px !important;
-}
-
-.bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
-.bg-navy-800 nav button:hover,
-header nav.flex button:hover,
-header .flex.items-center.space-x-6 button:hover {
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Super dark mode ultra-specific overrides */
-html.super-dark .bg-navy-800 nav.flex.items-center.space-x-6 button:hover,
-html.super-dark .bg-navy-800 nav button:hover,
-html.super-dark header nav.flex button:hover,
-html.super-dark header .flex.items-center.space-x-6 button:hover {
-  transform: none !important;
-  box-shadow: none !important;
-  background: #060511 !important;
-  border: 1px solid #ffffff !important;
-}
-
-/* Status banner date/time button hover states - more specific selector to avoid conflict with nav buttons */
-.bg-navy-700>div>div>div button:hover {
-  border: 1px solid #ffffff !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  transform: none !important;
-}
-
-/* Light theme status banner button hover */
-html.light .bg-navy-700>div>div>div button:hover {
-  border: 1px solid #000000 !important;
-  background: rgba(0, 0, 0, 0.05) !important;
-  transform: none !important;
-}
-
-/* Super dark theme status banner button - remove border and hover effects */
-html.super-dark .bg-navy-700>div>div>div button {
-  border: none !important;
-  background: transparent !important;
-}
-
-html.super-dark .bg-navy-700>div>div>div button:hover {
-  border: none !important;
-  background: transparent !important;
-  transform: none !important;
-}
-
-/* Dynamic realtime numbers and data values */
-.super-dark .text-2xl,
-.super-dark .text-3xl,
-.super-dark .text-4xl,
-.super-dark .text-5xl,
-.super-dark .text-6xl,
-.super-dark .text-xl,
-.super-dark .text-lg,
-.super-dark .metric-value,
-.super-dark .data-value,
-.super-dark .sensor-reading,
-.super-dark .numeric-display,
-.super-dark .realtime-value,
-.super-dark .live-data,
-.super-dark .measurement,
-.super-dark .reading,
-.super-dark .counter,
-.super-dark .gauge-value,
-.super-dark .progress-value,
-.super-dark .temperature,
-.super-dark .humidity,
-.super-dark .pressure,
-.super-dark .voltage,
-.super-dark .current,
-.super-dark .rpm,
-.super-dark .frequency,
-.super-dark .percentage,
-.super-dark .uptime,
-.super-dark .load-average,
-.super-dark .memory-usage,
-.super-dark .cpu-usage,
-.super-dark .disk-usage,
-.super-dark .network-speed,
-.super-dark .bandwidth,
-.super-dark .latency,
-.super-dark .throughput,
-.super-dark .rate,
-.super-dark .speed,
-.super-dark .flow,
-.super-dark .level,
-.super-dark .capacity,
-.super-dark .consumption,
-.super-dark .output,
-.super-dark .input,
-.super-dark .signal-strength,
-.super-dark .db-level,
-.super-dark .amplitude,
-.super-dark .power,
-.super-dark .energy,
-.super-dark .efficiency,
-.super-dark .performance,
-.super-dark .status-value,
-.super-dark .monitor-value,
-.super-dark .system-value,
-.super-dark [class*="value"],
-.super-dark [class*="reading"],
-.super-dark [class*="metric"],
-.super-dark [class*="data-"],
-.super-dark [class*="live-"],
-.super-dark [class*="realtime"],
-.super-dark [id*="value"],
-.super-dark [id*="reading"],
-.super-dark [id*="metric"],
-.super-dark [data-type="numeric"],
-.super-dark [data-type="measurement"],
-.super-dark [data-type="sensor"],
-.super-dark [data-category="realtime"],
-.super-dark [data-category="live"],
-.super-dark [data-category="dynamic"] {
-  color: var(--live-data-text) !important;
-}
-
-/* Gauge elements and progress indicators */
-.super-dark .gauge,
-.super-dark .gauge-container,
-.super-dark .gauge-fill,
-.super-dark .gauge-arc,
-.super-dark .gauge-track,
-.super-dark .gauge-indicator,
-.super-dark .progress-bar,
-.super-dark .progress-fill,
-.super-dark .progress-indicator,
-.super-dark .circular-progress,
-.super-dark .arc-progress,
-.super-dark [class*="gauge"],
-.super-dark [class*="progress"],
-.super-dark [data-type="gauge"],
-.super-dark [data-type="progress"] {
-  stroke: var(--active-text) !important;
-  fill: var(--active-text) !important;
-  color: var(--active-text) !important;
-  border-color: var(--active-text) !important;
-  background-color: var(--active-text) !important;
-}
-
+/**
+ * TAILWIND BASE LAYER
+ * Apply base styling with border colors and font family
+ */
 @layer base {
   * {
     @apply border-border;
@@ -1555,6 +484,10 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
   }
 }
 
+/**
+ * TAILWIND UTILITIES LAYER
+ * Custom utility classes for navy colors and theme-aware styling
+ */
 @layer utilities {
   .bg-navy-900 {
     background-color: var(--navy-900);
@@ -1576,7 +509,6 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
     border-color: var(--navy-600);
   }
 
-  /* Theme-aware text colors */
   .text-theme {
     color: var(--foreground);
   }
@@ -1585,7 +517,6 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
     color: var(--muted-foreground);
   }
 
-  /* Theme-aware backgrounds */
   .bg-theme {
     background-color: var(--background);
   }
@@ -1596,6 +527,34 @@ html.super-dark .bg-navy-700>div>div>div button:hover {
 
   .border-theme {
     border-color: var(--border);
+  }
+
+  .text-success {
+    color: var(--success);
+  }
+
+  .bg-success {
+    background-color: var(--success);
+  }
+
+  .text-warning {
+    color: var(--warning);
+  }
+
+  .bg-warning {
+    background-color: var(--warning);
+  }
+
+  .text-info {
+    color: var(--info);
+  }
+
+  .bg-info {
+    background-color: var(--info);
+  }
+
+  .font-lato {
+    font-family: 'Lato', sans-serif;
   }
 
   /* =================================================================== 
