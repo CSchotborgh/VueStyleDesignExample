@@ -187,7 +187,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                     </div>
                   ) : (
                     <>
-                      <span className="text-2xl font-bold text-white">
+                      <span className="text-2xl font-bold" style={{ color: '#5A6C7D' }}>
                         {coolingConfig?.targetTemp?.toFixed(1) || '60.1'}
                       </span>
                       <Button
