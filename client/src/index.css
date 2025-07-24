@@ -1482,6 +1482,341 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
     border-color: var(--border);
   }
 
+  /* =================================================================== 
+     COMPREHENSIVE FONT ELEMENT STYLING SYSTEM
+     =================================================================== */
+
+  /* ===== HEADING ELEMENTS ===== */
+  
+  /* H1 - Main Page Titles */
+  .font-h1 {
+    font-family: 'Lato', sans-serif;
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* H2 - Section Headers */
+  .font-h2 {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.875rem; /* 30px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  /* H3 - Subsection Headers */
+  .font-h3 {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* H4 - Card/Component Headers */
+  .font-h4 {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* H5 - Minor Headers */
+  .font-h5 {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* H6 - Smallest Headers */
+  .font-h6 {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ===== BODY TEXT ELEMENTS ===== */
+
+  /* Body Large - Primary content */
+  .font-body-lg {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Body Regular - Standard content */
+  .font-body {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem; /* 16px */
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* Body Small - Secondary content */
+  .font-body-sm {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* Body Extra Small - Captions, metadata */
+  .font-body-xs {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ===== LABEL AND UI TEXT ELEMENTS ===== */
+
+  /* Label Large - Form labels */
+  .font-label-lg {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  /* Label Regular - Standard labels */
+  .font-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  /* Label Small - Minor labels */
+  .font-label-sm {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* ===== BUTTON TEXT ELEMENTS ===== */
+
+  /* Button Large */
+  .font-button-lg {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  /* Button Regular */
+  .font-button {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem; /* 16px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  /* Button Small */
+  .font-button-sm {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== METRIC AND DATA ELEMENTS ===== */
+
+  /* Display Large - Hero metrics */
+  .font-display-lg {
+    font-family: 'Lato', sans-serif;
+    font-size: 4rem; /* 64px */
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Display Regular - Large metrics */
+  .font-display {
+    font-family: 'Lato', sans-serif;
+    font-size: 3rem; /* 48px */
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Display Small - Medium metrics */
+  .font-display-sm {
+    font-family: 'Lato', sans-serif;
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Metric Large - Temperature readings */
+  .font-metric-lg {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.875rem; /* 30px */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Metric Regular - Standard readings */
+  .font-metric {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Metric Small - Minor readings */
+  .font-metric-sm {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* ===== MONOSPACE AND CODE ELEMENTS ===== */
+
+  /* Code Large */
+  .font-code-lg {
+    font-family: 'Courier New', 'Monaco', monospace;
+    font-size: 1rem; /* 16px */
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  /* Code Regular */
+  .font-code {
+    font-family: 'Courier New', 'Monaco', monospace;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  /* Code Small */
+  .font-code-sm {
+    font-family: 'Courier New', 'Monaco', monospace;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+
+  /* ===== SPECIAL PURPOSE ELEMENTS ===== */
+
+  /* Badge Text */
+  .font-badge {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Caption Text */
+  .font-caption {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  /* Timestamp Text */
+  .font-timestamp {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  /* Status Text */
+  .font-status {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Navigation Text */
+  .font-nav {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  /* Table Header Text */
+  .font-table-header {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Table Cell Text */
+  .font-table-cell {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ===== RESPONSIVE FONT SIZES ===== */
+
+  /* Mobile responsive adjustments */
+  @media (max-width: 768px) {
+    .font-h1 {
+      font-size: 1.875rem; /* 30px */
+    }
+    
+    .font-h2 {
+      font-size: 1.5rem; /* 24px */
+    }
+    
+    .font-display-lg {
+      font-size: 3rem; /* 48px */
+    }
+    
+    .font-display {
+      font-size: 2.25rem; /* 36px */
+    }
+    
+    .font-metric-lg {
+      font-size: 1.5rem; /* 24px */
+    }
+  }
+
+  /* Tablet responsive adjustments */
+  @media (max-width: 1024px) {
+    .font-display-lg {
+      font-size: 3.5rem; /* 56px */
+    }
+    
+    .font-display {
+      font-size: 2.5rem; /* 40px */
+    }
+  }
+
   /* Light theme specific overrides - revert to black text on white backgrounds */
   .light .text-white {
     color: hsl(222, 84%, 5%);
@@ -1786,6 +2121,218 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
 
   .light .border-navy-700 {
     border-color: hsl(214, 32%, 75%);
+  }
+
+  /* ===== THEME-SPECIFIC FONT COLORS ===== */
+
+  /* DARK THEME FONT COLORS */
+  .dark .font-h1,
+  .dark .font-h2,
+  .dark .font-h3,
+  .dark .font-h4,
+  .dark .font-h5,
+  .dark .font-h6 {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .dark .font-body-lg,
+  .dark .font-body,
+  .dark .font-body-sm,
+  .dark .font-body-xs {
+    color: hsl(0, 0%, 95%);
+  }
+
+  .dark .font-label-lg,
+  .dark .font-label,
+  .dark .font-label-sm {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .dark .font-button-lg,
+  .dark .font-button,
+  .dark .font-button-sm {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .dark .font-display-lg,
+  .dark .font-display,
+  .dark .font-display-sm,
+  .dark .font-metric-lg,
+  .dark .font-metric,
+  .dark .font-metric-sm {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .dark .font-code-lg,
+  .dark .font-code,
+  .dark .font-code-sm {
+    color: hsl(142, 76%, 50%);
+  }
+
+  .dark .font-badge {
+    color: hsl(0, 0%, 100%);
+  }
+
+  .dark .font-caption,
+  .dark .font-timestamp {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .dark .font-status {
+    color: hsl(142, 76%, 50%);
+  }
+
+  .dark .font-nav {
+    color: hsl(0, 0%, 95%);
+  }
+
+  .dark .font-table-header {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .dark .font-table-cell {
+    color: hsl(0, 0%, 95%);
+  }
+
+  /* LIGHT THEME FONT COLORS */
+  .light .font-h1,
+  .light .font-h2,
+  .light .font-h3,
+  .light .font-h4,
+  .light .font-h5,
+  .light .font-h6 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .font-body-lg,
+  .light .font-body,
+  .light .font-body-sm,
+  .light .font-body-xs {
+    color: hsl(215, 16%, 25%);
+  }
+
+  .light .font-label-lg,
+  .light .font-label,
+  .light .font-label-sm {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .font-button-lg,
+  .light .font-button,
+  .light .font-button-sm {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .light .font-display-lg,
+  .light .font-display,
+  .light .font-display-sm,
+  .light .font-metric-lg,
+  .light .font-metric,
+  .light .font-metric-sm {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .font-code-lg,
+  .light .font-code,
+  .light .font-code-sm {
+    color: hsl(215, 20%, 30%);
+  }
+
+  .light .font-badge {
+    color: hsl(0, 0%, 100%);
+  }
+
+  .light .font-caption,
+  .light .font-timestamp {
+    color: hsl(215, 16%, 47%);
+  }
+
+  .light .font-status {
+    color: hsl(142, 76%, 36%);
+  }
+
+  .light .font-nav {
+    color: hsl(0, 0%, 98%);
+  }
+
+  .light .font-table-header {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .font-table-cell {
+    color: hsl(215, 16%, 25%);
+  }
+
+  /* SUPER DARK THEME FONT COLORS */
+  .super-dark .font-h1,
+  .super-dark .font-h2,
+  .super-dark .font-h3,
+  .super-dark .font-h4,
+  .super-dark .font-h5,
+  .super-dark .font-h6 {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-body-lg,
+  .super-dark .font-body,
+  .super-dark .font-body-sm,
+  .super-dark .font-body-xs {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-label-lg,
+  .super-dark .font-label,
+  .super-dark .font-label-sm {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-button-lg,
+  .super-dark .font-button,
+  .super-dark .font-button-sm {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-display-lg,
+  .super-dark .font-display,
+  .super-dark .font-display-sm {
+    color: var(--live-data-text);
+  }
+
+  .super-dark .font-metric-lg,
+  .super-dark .font-metric,
+  .super-dark .font-metric-sm {
+    color: var(--live-data-text);
+  }
+
+  .super-dark .font-code-lg,
+  .super-dark .font-code,
+  .super-dark .font-code-sm {
+    color: var(--active-text);
+  }
+
+  .super-dark .font-badge {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-caption,
+  .super-dark .font-timestamp {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-status {
+    color: var(--active-text);
+  }
+
+  .super-dark .font-nav {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-table-header {
+    color: hsl(0, 0%, 85%);
+  }
+
+  .super-dark .font-table-cell {
+    color: hsl(0, 0%, 85%);
   }
 
   /* Light theme control section styling */
