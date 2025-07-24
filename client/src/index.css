@@ -1604,8 +1604,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light button:hover {
-    background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    background-color: hsl(210, 40%, 94%);
+    color: hsl(222, 84%, 5%);
   }
 
   /* Specific override for download buttons */
@@ -1616,8 +1616,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-gray-600:hover {
-    background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    background-color: hsl(210, 40%, 94%);
+    color: hsl(222, 84%, 5%);
   }
 
   /* Override for any completely black backgrounds */
@@ -1806,16 +1806,16 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light th:hover {
-    background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    background-color: hsl(210, 40%, 88%);
+    color: hsl(222, 84%, 5%);
   }
 
   .light tr:hover {
-    background-color: hsl(222, 84%, 5%);
+    background-color: hsl(210, 40%, 96%);
   }
 
   .light tr:hover td {
-    color: hsl(0, 0%, 100%);
+    color: hsl(222, 84%, 5%);
   }
 
   /* Light theme table text visibility fixes */
@@ -1840,8 +1840,8 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .bg-blue-500:hover {
-    background-color: hsl(222, 84%, 5%);
-    color: hsl(0, 0%, 100%);
+    background-color: hsl(210, 40%, 94%);
+    color: hsl(222, 84%, 5%);
   }
 
   /* Light theme specific overrides for status indicators */
@@ -1862,6 +1862,16 @@ html.super-dark .bg-navy-700 > div > div > div button:hover {
   }
 
   .light .text-rose-500 {
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .bg-cyan-500:hover {
+    background-color: hsl(210, 40%, 94%);
+    color: hsl(222, 84%, 5%);
+  }
+
+  .light .bg-rose-500:hover {
+    background-color: hsl(210, 40%, 94%);
     color: hsl(222, 84%, 5%);
   }
 
