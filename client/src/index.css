@@ -180,8 +180,8 @@
   --live-data-text: #c0c0c0;
 
   /* Diagonal gradient variables */
-  --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
-  --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
+  --super-dark-gradient-1: linear-gradient(135deg, #000000 0%, #141339 80%, #000033 90%);
+  --super-dark-gradient-2: linear-gradient(135deg, #000000 0%, #1a191f 80%, #000033 100%);
   --super-dark-gradient-3: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-4: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
   --super-dark-gradient-5: linear-gradient(135deg, #000000 0%, #000033 80%, #000033 100%);
@@ -287,7 +287,11 @@
  * Green color for active states and status indicators
  */
 .super-dark .text-success,
-.super-dark .text-green-500,
+.super-dark .text-green-500 {
+  color: hsl(80, 66%, 70%) !important;
+}
+
+,
 .super-dark .text-green-600 {
   color: var(--active-text) !important;
 }
@@ -450,6 +454,9 @@ html.light .max-h-96::-webkit-scrollbar-thumb {
   background: #d1d5db;
 }
 
+/**
+ * SUPER DARK THEME 
+ */
 html.super-dark .max-h-96::-webkit-scrollbar-track {
   background: linear-gradient(135deg, #060511 0%, #0c0826 50%, #060511 100%);
   border-radius: 4px;
@@ -1330,7 +1337,7 @@ span.text-white {
   }
 
   .dark .font-status {
-    color: hsl(142, 76%, 50%);
+    color: hsl(130, 59%, 64%);
   }
 
   .dark .font-nav {
@@ -1410,7 +1417,7 @@ span.text-white {
   }
 
   .light .font-table-header {
-    color: hsl(222, 84%, 5%);
+    color: hsl(80, 52%, 65%);
   }
 
   .light .font-table-cell {
