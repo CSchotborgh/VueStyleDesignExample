@@ -223,10 +223,22 @@
  * SUPER DARK THEME INTERACTIVE ELEMENTS
  * Static white borders with transparent hover states
  */
-.super-dark button:not(.bg-success):not(.bg-green-500):not(.bg-green-600),
+.super-dark button:not(.bg-success):not(.bg-green-500):not(.bg-green-600):not([role="switch"]),
 .super-dark .btn:not(.bg-success):not(.bg-green-500):not(.bg-green-600) {
   background: #060511 !important;
   border: 1px solid hsl(0, 0%, 100%);
+}
+
+/**
+ * SUPER DARK THEME SWITCH COMPONENT OVERRIDE
+ * Prevent gradients from affecting switch elements
+ */
+.super-dark [role="switch"],
+.super-dark [role="switch"] *,
+.super-dark button[role="switch"],
+.super-dark button[role="switch"] * {
+  background: unset !important;
+  border: unset !important;
 }
 
 .super-dark input,
@@ -315,22 +327,22 @@
  * Enhanced visibility with bright green on state and white off state
  */
 .super-dark [data-state="checked"] {
-  background-color: #00ff00 !important;
+  background: #00ff00 !important;
   border: 2px solid hsl(0, 0%, 100%) !important;
 }
 
 .super-dark [data-state="unchecked"] {
-  background-color: #333333 !important;
+  background: #333333 !important;
   border: 2px solid hsl(0, 0%, 100%) !important;
 }
 
 .super-dark [data-state="checked"] .pointer-events-none {
-  background-color: hsl(0, 0%, 100%) !important;
+  background: hsl(0, 0%, 100%) !important;
   border: 1px solid #00ff00 !important;
 }
 
 .super-dark [data-state="unchecked"] .pointer-events-none {
-  background-color: hsl(0, 0%, 100%) !important;
+  background: hsl(0, 0%, 100%) !important;
   border: 1px solid #333333 !important;
 }
 
