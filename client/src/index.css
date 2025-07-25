@@ -311,6 +311,30 @@
 }
 
 /**
+ * SUPER DARK THEME SWITCH TOGGLE STYLING
+ * Enhanced visibility with bright green on state and white off state
+ */
+.super-dark [data-state="checked"] {
+  background-color: #00ff00 !important;
+  border: 2px solid hsl(0, 0%, 100%) !important;
+}
+
+.super-dark [data-state="unchecked"] {
+  background-color: #333333 !important;
+  border: 2px solid hsl(0, 0%, 100%) !important;
+}
+
+.super-dark [data-state="checked"] .pointer-events-none {
+  background-color: hsl(0, 0%, 100%) !important;
+  border: 1px solid #00ff00 !important;
+}
+
+.super-dark [data-state="unchecked"] .pointer-events-none {
+  background-color: hsl(0, 0%, 100%) !important;
+  border: 1px solid #333333 !important;
+}
+
+/**
  * SUPER DARK THEME HOVER STATES
  * Static borders with transparent backgrounds on hover
  */
