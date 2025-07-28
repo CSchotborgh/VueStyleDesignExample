@@ -95,11 +95,11 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
               </div>
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">GATEWAY:</div>
-                <div className="text-sm text-[#414a58] font-extralight">{networkConfig.secondaryGateway}</div>
+                <div className="text-sm font-extralight text-[#77d96a]">{networkConfig.secondaryGateway}</div>
               </div>
               <div className="md:col-span-2">
                 <div className="text-xs font-medium text-gray-400 mb-1">NETMASK:</div>
-                <div className="text-sm font-bold text-white">{networkConfig.secondaryNetmask}</div>
+                <div className="text-sm text-[#77d96a] font-extralight">{networkConfig.secondaryNetmask}</div>
               </div>
             </div>
           </div>
