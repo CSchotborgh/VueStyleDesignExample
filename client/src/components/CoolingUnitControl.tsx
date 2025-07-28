@@ -105,7 +105,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
             <div className="text-sm text-gray-400 mb-1">
               LAST UPDATED: <span>{coolingConfig?.lastUpdated ? formatTimestamp(coolingConfig.lastUpdated) : 'Never'}</span>
             </div>
-            <div className="text-sm text-success font-medium">MODBUS: Connected</div>
+            <div className="text-sm font-medium text-[#85eb91]">MODBUS: Connected</div>
           </div>
 
           {/* Controls */}
