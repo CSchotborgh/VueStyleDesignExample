@@ -64,7 +64,6 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
           {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
         </Button>
       </div>
-      
       {isExpanded && systemStatus && (
         <div className="space-y-6">
           {/* CPU and Load Averages in a grid */}
@@ -185,7 +184,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                   <span>Wear Level Description</span>
                 </h3>
                 <div className="flex items-center space-x-2">
-                  <span className={`text-lg font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
+                  <span className="text-lg text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400 font-extralight">
                     {systemStatus.wearLevelDescription}
                   </span>
                 </div>
