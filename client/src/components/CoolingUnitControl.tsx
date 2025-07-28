@@ -235,7 +235,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                 <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   LOGIN STATUS:
                 </div>
-                <div className="text-lg font-bold text-gray-400">
+                <div className="text-lg text-[#d53d2f] font-extralight">
                   DISABLED
                 </div>
               </div>
