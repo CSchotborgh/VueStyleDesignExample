@@ -92,7 +92,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                 </h3>
                 <div className="flex items-center space-x-2">
                   <span className="text-lg font-bold">
-                    <span className={getLoadAverageColor(systemStatus.loadAverage1)}>
+                    <span className="text-yellow-400 dark:text-yellow-400 light:text-yellow-600 super-dark:text-yellow-400 font-extralight">
                       {systemStatus.loadAverage1.toFixed(2)}
                     </span>
                     {" "}

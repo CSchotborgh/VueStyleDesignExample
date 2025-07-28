@@ -121,7 +121,7 @@ export class MemStorage implements IStorage {
     const defaultSystemStatus: SystemStatus = {
       id: this.currentSystemStatusId++,
       cpuUsage: 71,
-      loadAverage1: 2.06,
+      loadAverage1: 1.94,
       loadAverage5: 1.37,
       loadAverage15: 1.88,
       memoryUsedMB: 163,
