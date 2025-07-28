@@ -91,7 +91,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">IPv4 ADDRESS:</div>
-                <div className="text-sm font-bold text-white">{networkConfig.secondaryIpv4Address}</div>
+                <div className="text-sm font-bold text-[#77d96a]">{networkConfig.secondaryIpv4Address}</div>
               </div>
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">GATEWAY:</div>
