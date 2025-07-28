@@ -98,7 +98,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-center">
               <div className="bg-navy-700 rounded-lg px-4 py-2 border border-navy-600">
                 <span className="text-sm font-mono text-gray-300">
-                  System Uptime: <span className="font-semibold text-[#20d43a] bg-[transparent]">0 hours, 9 minutes, 43 seconds</span>
+                  System Uptime: <span className="text-[#20d43a] bg-[transparent] font-extralight">0 hours, 9 minutes, 43 seconds</span>
                 </span>
               </div>
             </div>
