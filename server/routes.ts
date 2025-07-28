@@ -387,7 +387,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             loadAverage5: Math.max(0.1, Math.min(3.5, currentStatus.loadAverage5 + loadVariation())),
             loadAverage15: Math.max(0.1, Math.min(3.5, currentStatus.loadAverage15 + loadVariation())),
             memoryUsedMB: Math.max(100, Math.min(900, currentStatus.memoryUsedMB + Math.floor((Math.random() - 0.5) * 20))),
-            storageUsedMB: Math.max(20, Math.min(100, currentStatus.storageUsedMB + Math.floor((Math.random() - 0.5) * 5))),
+            storageUsedMB: 23,
           };
           await storage.updateSystemStatus(newStatus);
         }
