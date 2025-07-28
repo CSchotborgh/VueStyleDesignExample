@@ -159,7 +159,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
           <div className="grid grid-cols-6 gap-4 p-3 bg-navy-600 text-xs font-semibold text-gray-300 uppercase tracking-wide">
             <div className="text-[#f8fafc]">TIMESTAMP</div>
             <div className="text-[#f8fafc]">REQUESTER</div>
-            <div>TARGET</div>
+            <div className="text-[#f8fafc]">TARGET</div>
             <div>TYPE</div>
             <div className="col-span-2">EVENT</div>
           </div>
