@@ -71,7 +71,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   ];
 
   const additionalMetrics = [
-    { label: "EXTERNAL FAN (RPM)", value: sensorData?.externalFanRPM?.toString() || "0" },
+    { label: "EXTERNAL FAN (RPM)", value: sensorData?.externalFanRPM?.toString() || "1217" },
     { label: "CONDENSER MOTOR (RPM)", value: sensorData?.condenserMotorRPM?.toString() || "0" },
   ];
 
@@ -282,7 +282,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl font-bold text-white">
+                  <div className="text-3xl text-[#6cd977] font-extralight">
                     {metric.value}
                   </div>
                 </div>
