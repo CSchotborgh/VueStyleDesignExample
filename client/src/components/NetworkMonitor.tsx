@@ -69,7 +69,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
               </div>
               <div className="md:col-span-2">
                 <div className="text-xs font-medium text-gray-400 mb-1">NETMASK:</div>
-                <div className="text-sm font-bold text-[#43829f]">{networkConfig.primaryNetmask}</div>
+                <div className="text-sm text-[#61afc7] font-extralight">{networkConfig.primaryNetmask}</div>
               </div>
             </div>
           </div>
