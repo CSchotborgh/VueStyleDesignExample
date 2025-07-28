@@ -109,7 +109,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
                 <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   {sensorLabels[key as keyof typeof sensorLabels]}
                 </div>
-                <div className="text-lg text-[#85eb91] font-normal">
+                <div className="text-lg font-normal text-[#85eb91]">
                   {formatSensorValue(key, value)}
                 </div>
               </div>
