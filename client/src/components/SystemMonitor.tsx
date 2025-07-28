@@ -96,7 +96,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                       {systemStatus.loadAverage1.toFixed(2)}
                     </span>
                     {" "}
-                    <span className={getLoadAverageColor(systemStatus.loadAverage5)}>
+                    <span className="text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400 font-extralight">
                       {systemStatus.loadAverage5.toFixed(2)}
                     </span>
                     {" "}

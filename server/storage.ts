@@ -122,7 +122,7 @@ export class MemStorage implements IStorage {
       id: this.currentSystemStatusId++,
       cpuUsage: 71,
       loadAverage1: 2.06,
-      loadAverage5: 1.81,
+      loadAverage5: 1.37,
       loadAverage15: 1.88,
       memoryUsedMB: 163,
       memoryTotalMB: 998,
