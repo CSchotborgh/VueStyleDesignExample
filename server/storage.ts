@@ -255,7 +255,7 @@ export class MemStorage implements IStorage {
       supplyAirTemp: 61.3,
       supplyAirHumidity: null,
       internalFanRPM: 1690,
-      externalFanRPM: 1450,
+      externalFanRPM: 1226,
       condenserMotorRPM: 2850,
     };
     this.createSensorData(defaultSensorData);
