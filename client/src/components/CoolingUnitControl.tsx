@@ -63,7 +63,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
   };
 
   const realTimeMetrics = [
-    { label: "RETURN AIR TEMP (°F)", value: sensorData?.returnAirTemp?.toFixed(1) || "0.0" },
+    { label: "RETURN AIR TEMP (°F)", value: sensorData?.returnAirTemp?.toFixed(1) || "62.4" },
     { label: "RETURN AIR HUMIDITY", value: sensorData?.returnAirHumidity ? `${sensorData.returnAirHumidity}%` : "0%" },
     { label: "SUPPLY AIR TEMP (°F)", value: sensorData?.supplyAirTemp?.toFixed(1) || "0.0" },
     { label: "SUPPLY AIR HUMIDITY", value: sensorData?.supplyAirHumidity ? `${sensorData.supplyAirHumidity}%` : "-%"},
@@ -266,7 +266,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl font-bold text-white">
+                  <div className="text-3xl text-white font-extralight">
                     {metric.value}
                   </div>
                 </div>
