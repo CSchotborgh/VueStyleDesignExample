@@ -371,7 +371,7 @@ export default function CoolingUnit() {
                     <div className="flex items-center rounded-full px-4 py-2 bg-orange-600">
                       <span className="text-white text-sm font-medium mr-2">RETURN AIR TEMP:</span>
                       <span className="text-white text-sm font-bold">
-                        {sensorData?.returnAirTemp?.toFixed(1) || "62.4"}°F
+                        {sensorData?.returnAirTemp?.toFixed(1) || "62.7"}°F
                       </span>
                     </div>
 
