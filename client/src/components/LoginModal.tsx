@@ -238,7 +238,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
           /* Hi Admin User Setup Page */
           (<div className="space-y-4">
             <div className="mb-4">
-              <h3 className="text-lg font-semibold text-white mb-2">
+              <h3 className="text-white mb-2 text-[16px] font-semibold">
                 Hi Admin - User Credential Setup
               </h3>
               <p className="text-sm text-gray-300 mb-4">
