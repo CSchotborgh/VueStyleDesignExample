@@ -42,7 +42,6 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
           {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
         </Button>
       </div>
-      
       {isExpanded && networkConfig && (
         <div className="space-y-6">
           {/* Primary Network */}
@@ -96,7 +95,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
               </div>
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">GATEWAY:</div>
-                <div className="text-sm font-bold text-white">{networkConfig.secondaryGateway}</div>
+                <div className="text-sm text-[#414a58] font-extralight">{networkConfig.secondaryGateway}</div>
               </div>
               <div className="md:col-span-2">
                 <div className="text-xs font-medium text-gray-400 mb-1">NETMASK:</div>
