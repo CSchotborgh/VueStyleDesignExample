@@ -958,6 +958,18 @@ span.text-white {
     line-height: 1.4;
   }
 
+  /* System Uptime Dynamic Text */
+  .font-uptime {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem;
+    /* 14px */
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--foreground);
+    transition: color 0.2s ease-in-out;
+  }
+
   /* ===== RESPONSIVE FONT SIZES ===== */
 
   /* Mobile responsive adjustments */
