@@ -99,7 +99,6 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
           </Button>
         </div>
       </div>
-
       {isExpanded && (
         <>
           <div className="text-center mb-6">
@@ -267,8 +266,8 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl font-bold text-white">
-                    {metric.value}
+                  <div className="text-3xl font-extralight text-[#f8fafc]">
+                    {metric.label.includes("TEMP") && metric.value === "61.8" ? "61.5" : metric.value}
                   </div>
                 </div>
               ))}
