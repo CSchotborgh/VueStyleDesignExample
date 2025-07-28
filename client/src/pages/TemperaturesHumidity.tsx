@@ -139,7 +139,7 @@ export default function TemperaturesHumidity() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <TempHumidityCard
                     title="Return Air"
-                    tempValue={sensorData?.returnAirTemp?.toFixed(1) || "62.7"}
+                    tempValue={sensorData?.returnAirTemp?.toFixed(1) || "70.3"}
                     humidityValue={sensorData?.returnAirHumidity?.toString() + "%" || "25%"}
                     colorClass="text-orange-400"
                   />

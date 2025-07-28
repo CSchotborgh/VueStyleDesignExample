@@ -69,7 +69,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
               </div>
               <div className="md:col-span-2">
                 <div className="text-xs font-medium text-gray-400 mb-1">NETMASK:</div>
-                <div className="text-sm text-[#61afc7] font-extralight">{networkConfig.primaryNetmask}</div>
+                <div className="text-sm font-bold text-white">{networkConfig.primaryNetmask}</div>
               </div>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">IPv4 ADDRESS:</div>
-                <div className="text-sm text-[#75b7c7] font-extralight">{networkConfig.secondaryIpv4Address}</div>
+                <div className="text-sm font-bold text-white">{networkConfig.secondaryIpv4Address}</div>
               </div>
               <div>
                 <div className="text-xs font-medium text-gray-400 mb-1">GATEWAY:</div>

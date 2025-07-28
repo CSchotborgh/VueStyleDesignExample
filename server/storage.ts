@@ -250,12 +250,12 @@ export class MemStorage implements IStorage {
 
     // Initialize default sensor data
     const defaultSensorData: InsertSensorData = {
-      returnAirTemp: 62.7,
+      returnAirTemp: 62.4,
       returnAirHumidity: 35,
-      supplyAirTemp: 61.3,
+      supplyAirTemp: 63.1,
       supplyAirHumidity: null,
       internalFanRPM: 1690,
-      externalFanRPM: 1226,
+      externalFanRPM: 1450,
       condenserMotorRPM: 2850,
     };
     this.createSensorData(defaultSensorData);

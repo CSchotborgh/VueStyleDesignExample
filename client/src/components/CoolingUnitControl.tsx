@@ -99,13 +99,14 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
           </Button>
         </div>
       </div>
+
       {isExpanded && (
         <>
           <div className="text-center mb-6">
             <div className="text-sm text-gray-400 mb-1">
               LAST UPDATED: <span>{coolingConfig?.lastUpdated ? formatTimestamp(coolingConfig.lastUpdated) : 'Never'}</span>
             </div>
-            <div className="text-sm font-medium text-[#85eb91]">MODBUS: Connected</div>
+            <div className="text-sm text-success font-medium">MODBUS: Connected</div>
           </div>
 
           {/* Controls */}
@@ -266,7 +267,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl font-light text-[#6cd977]">
+                  <div className="text-3xl font-bold text-white">
                     {metric.value}
                   </div>
                 </div>
@@ -282,7 +283,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl text-[#85eb91] font-extralight">
+                  <div className="text-3xl font-bold text-white">
                     {metric.value}
                   </div>
                 </div>
