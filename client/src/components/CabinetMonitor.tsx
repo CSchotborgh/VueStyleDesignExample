@@ -161,7 +161,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
             <div className="text-[#f8fafc]">REQUESTER</div>
             <div className="text-[#f8fafc]">TARGET</div>
             <div className="text-[#f8fafc]">TYPE</div>
-            <div className="col-span-2">EVENT</div>
+            <div className="col-span-2 text-[#f8fafc]">EVENT</div>
           </div>
           
           <div className="max-h-96 overflow-y-auto">
