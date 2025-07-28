@@ -95,7 +95,6 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
   return (
     <div className="bg-navy-800 rounded-lg border border-navy-600 p-6">
       <h2 className="text-xl font-bold mb-6">Cabinet</h2>
-      
       {/* Signals from Cooling Unit */}
       <div className="mb-8">
         <h3 className="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wide">
@@ -118,7 +117,6 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
           })}
         </div>
       </div>
-
       {/* Events Log */}
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -159,7 +157,7 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
         
         <div className="bg-navy-700 rounded-lg overflow-hidden border border-navy-600">
           <div className="grid grid-cols-6 gap-4 p-3 bg-navy-600 text-xs font-semibold text-gray-300 uppercase tracking-wide">
-            <div>TIMESTAMP</div>
+            <div className="text-[#f8fafc]">TIMESTAMP</div>
             <div>REQUESTER</div>
             <div>TARGET</div>
             <div>TYPE</div>
