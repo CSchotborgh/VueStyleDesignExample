@@ -107,7 +107,7 @@ export default function Dashboard() {
                 <span className="text-sm font-mono text-gray-300">
                   Version: <span className="text-[#20d43a] font-extralight">1.0.1</span> - 
                   Build: <span className="text-[#20d43a] font-extralight">20250528-184708</span> - 
-                  Release: <span className="text-green-400 font-semibold">stable</span>
+                  Release: <span className="text-[#20d43a] font-extralight">stable</span>
                 </span>
               </div>
             </div>
