@@ -125,7 +125,7 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
             
             <div>
               <div className="text-xs font-medium text-gray-400 mb-1">NTP SERVER:</div>
-              <div className="text-sm font-bold text-[#77d96a]">{networkConfig.ntpServer}</div>
+              <div className="text-sm text-[#77d96a] font-extralight">{networkConfig.ntpServer}</div>
             </div>
           </div>
         </div>
