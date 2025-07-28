@@ -99,7 +99,6 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
           </Button>
         </div>
       </div>
-
       {isExpanded && (
         <>
           <div className="text-center mb-6">
@@ -216,7 +215,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                 <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   MACHINE:
                 </div>
-                <div className={`text-lg font-bold ${machineControlEnabled ? 'text-success' : 'text-gray-400'}`}>
+                <div className="text-lg text-[#4ecb82] font-extralight">
                   {machineControlEnabled ? 'ON' : 'OFF'}
                 </div>
               </div>
