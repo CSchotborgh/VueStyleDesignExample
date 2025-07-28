@@ -106,7 +106,7 @@ export default function Dashboard() {
               <div className="bg-navy-700 rounded-lg px-4 py-2 border border-navy-600">
                 <span className="text-sm font-mono text-gray-300">
                   Version: <span className="text-white font-semibold">1.0.1</span> - 
-                  Build: <span className="text-white font-semibold">20250528-184708</span> - 
+                  Build: <span className="font-semibold text-[#20d43a]">20250528-184708</span> - 
                   Release: <span className="text-green-400 font-semibold">stable</span>
                 </span>
               </div>
