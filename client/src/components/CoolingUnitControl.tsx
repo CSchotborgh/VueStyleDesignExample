@@ -267,7 +267,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                     {metric.label}
                   </div>
                   <div className="text-3xl font-light text-[#6fd96c]">
-                    {metric.label.includes("TEMP") && metric.value === "61.4" ? "61.3" : metric.value}
+                    {metric.value}
                   </div>
                 </div>
               ))}
