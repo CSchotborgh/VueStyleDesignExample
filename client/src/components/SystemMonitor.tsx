@@ -169,7 +169,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                   <span>Flash Wear Level</span>
                 </h3>
                 <div className="flex items-center space-x-2">
-                  <span className={`text-lg font-bold ${getWearLevelColor(systemStatus.flashWearLevel)}`}>
+                  <span className="text-lg text-green-400 dark:text-green-400 light:text-green-600 super-dark:text-green-400 font-extralight">
                     {systemStatus.flashWearLevel}
                   </span>
                 </div>
