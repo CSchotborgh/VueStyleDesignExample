@@ -64,7 +64,6 @@ export default function Dashboard() {
       <StatusBanner 
         deviceId="WES2-92-3#14#2-FMT" 
       />
-      
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Login Control */}
         <div className="mb-6">
@@ -99,7 +98,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-center">
               <div className="bg-navy-700 rounded-lg px-4 py-2 border border-navy-600">
                 <span className="text-sm font-mono text-gray-300">
-                  System Uptime: <span className="text-white font-semibold">{uptime}</span>
+                  System Uptime: <span className="font-semibold text-[#20d43a] bg-[#d1d4e0]">0 hours, 9 minutes, 43 seconds</span>
                 </span>
               </div>
             </div>
