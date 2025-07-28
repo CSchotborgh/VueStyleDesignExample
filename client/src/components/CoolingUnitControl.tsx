@@ -225,7 +225,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                 <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   POWER:
                 </div>
-                <div className="text-lg font-bold text-[#63d967]">
+                <div className="text-lg text-[#63d967] font-extralight">
                   {powerControlEnabled ? 'ON' : 'OFF'}
                 </div>
               </div>
