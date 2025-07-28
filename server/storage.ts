@@ -124,7 +124,7 @@ export class MemStorage implements IStorage {
       loadAverage1: 2.06,
       loadAverage5: 1.81,
       loadAverage15: 1.88,
-      memoryUsedMB: 166,
+      memoryUsedMB: 163,
       memoryTotalMB: 998,
       storageUsedMB: 23,
       storageTotalMB: 4975,

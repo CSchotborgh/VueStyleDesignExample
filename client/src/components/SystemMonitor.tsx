@@ -117,7 +117,7 @@ export default function SystemMonitor({ systemStatus }: SystemMonitorProps) {
                 <span>Memory Usage</span>
               </h3>
               <div className="flex items-center space-x-2">
-                <span className={`text-lg font-bold ${getUsageColor(Math.round((systemStatus.memoryUsedMB / systemStatus.memoryTotalMB) * 100))}`}>
+                <span className="text-lg dark:text-green-400 light:text-green-600 super-dark:text-green-400 text-[#77d96a] font-extralight">
                   {formatBytes(systemStatus.memoryUsedMB)} / {formatBytes(systemStatus.memoryTotalMB)}
                 </span>
               </div>
