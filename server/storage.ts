@@ -250,7 +250,7 @@ export class MemStorage implements IStorage {
 
     // Initialize default sensor data
     const defaultSensorData: InsertSensorData = {
-      returnAirTemp: 62.4,
+      returnAirTemp: 62.7,
       returnAirHumidity: 35,
       supplyAirTemp: 61.3,
       supplyAirHumidity: null,

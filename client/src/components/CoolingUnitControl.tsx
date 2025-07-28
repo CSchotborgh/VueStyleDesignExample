@@ -266,7 +266,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                   <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                     {metric.label}
                   </div>
-                  <div className="text-3xl font-light text-[#6fd96c]">
+                  <div className="text-3xl font-light text-[#6cd977]">
                     {metric.value}
                   </div>
                 </div>
