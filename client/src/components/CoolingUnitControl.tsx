@@ -245,7 +245,7 @@ export default function CoolingUnitControl({ coolingConfig, sensorData }: Coolin
                 <div className="text-xs font-medium text-gray-400 mb-1 uppercase">
                   CONTROL MODE:
                 </div>
-                <div className="text-lg font-bold text-info">
+                <div className="text-lg text-info font-extralight">
                   {coolingConfig?.controlMode?.toUpperCase().replace('-', ' ') || 'SUPPLY AIR'}
                 </div>
               </div>
