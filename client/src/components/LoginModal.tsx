@@ -84,7 +84,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-2">
             <Lock className="w-5 h-5 text-blue-400" />
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-white font-normal text-[16px]">
               Hi admin EdgeRack™ Access - Sign In
             </h2>
           </div>
@@ -100,7 +100,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
 
         {!showIAMRole && !showHiAdmin && !showForgotPassword ? (
           /* Login Form */
-          <div className="space-y-4">
+          (<div className="space-y-4">
             {/* Username Field */}
             <div className="space-y-2">
               <Label htmlFor="username" className="text-gray-300">
@@ -115,7 +115,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 className="bg-navy-700 border-navy-600 text-white placeholder-gray-400"
               />
             </div>
-
             {/* Password Field */}
             <div className="space-y-2">
               <Label htmlFor="password" className="text-gray-300">
@@ -130,7 +129,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 className="bg-navy-700 border-navy-600 text-white placeholder-gray-400"
               />
             </div>
-
             {/* Remember Me */}
             <div className="flex items-center space-x-2">
               <Checkbox
@@ -143,7 +141,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Remember me
               </Label>
             </div>
-
             {/* Lost User ID Link */}
             <div className="text-right">
               <button 
@@ -153,7 +150,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Lost User ID?
               </button>
             </div>
-
             {/* Login Button */}
             <Button
               onClick={handleLogin}
@@ -161,7 +157,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
             >
               Login to control dashboard
             </Button>
-
             {/* Registration Links */}
             <div className="text-center text-sm text-gray-400">
               Not registered?{" "}
@@ -179,10 +174,10 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Create IAM Enconnex Role
               </button>
             </div>
-          </div>
+          </div>)
         ) : showForgotPassword ? (
           /* Forgot Password Form */
-          <div className="space-y-4">
+          (<div className="space-y-4">
             <div className="mb-4">
               <h3 className="text-lg font-semibold text-white mb-2">
                 Forgot Password
@@ -194,7 +189,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Example: if your MAC address is 01:63:42:AD:45:00, type in "016342ad4500"
               </p>
             </div>
-
             {/* Username Field */}
             <div className="space-y-2">
               <Label htmlFor="forgotUsername" className="text-gray-300">
@@ -209,7 +203,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 className="bg-navy-700 border-navy-600 text-white placeholder-gray-400"
               />
             </div>
-
             {/* MAC Address Field */}
             <div className="space-y-2">
               <Label htmlFor="macAddress" className="text-gray-300">
@@ -225,7 +218,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 maxLength={12}
               />
             </div>
-
             {/* Verify MAC Button */}
             <Button
               onClick={handleVerifyMAC}
@@ -233,7 +225,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
             >
               Verify MAC
             </Button>
-
             {/* Back to Login Button */}
             <Button
               onClick={handleBackToLogin}
@@ -242,10 +233,10 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
             >
               Back to Sign In
             </Button>
-          </div>
+          </div>)
         ) : showHiAdmin ? (
           /* Hi Admin User Setup Page */
-          <div className="space-y-4">
+          (<div className="space-y-4">
             <div className="mb-4">
               <h3 className="text-lg font-semibold text-white mb-2">
                 Hi Admin - User Credential Setup
@@ -254,7 +245,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Welcome Admin! Here are the credentials you need to set up for normal sign-in to the control dashboard.
               </p>
             </div>
-
             {/* Default Admin Credentials */}
             <div className="bg-navy-700 rounded-lg p-4 space-y-3">
               <div>
@@ -278,7 +268,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 </div>
               </div>
             </div>
-
             {/* Instructions */}
             <div className="bg-blue-900/30 rounded-lg p-4">
               <h4 className="text-white font-medium mb-2">Setup Instructions:</h4>
@@ -289,7 +278,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 <li>Enable two-factor authentication for enhanced security</li>
               </ul>
             </div>
-
             {/* Back to Login Button */}
             <Button
               onClick={handleBackToLogin}
@@ -297,10 +285,10 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
             >
               Back to Sign In
             </Button>
-          </div>
+          </div>)
         ) : (
           /* IAM Role Creation Form */
-          <div className="space-y-4">
+          (<div className="space-y-4">
             <div className="mb-4">
               <h3 className="text-lg font-semibold text-white mb-2">
                 Create IAM Enconnex Role
@@ -309,7 +297,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 To give Enconnex read access, please create an IAM Role following trust relationship and inline policy.
               </p>
             </div>
-
             {/* Enconnex Account ID */}
             <div className="space-y-2">
               <Label htmlFor="accountId" className="text-gray-300">
@@ -329,7 +316,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 </SelectContent>
               </Select>
             </div>
-
             {/* API Key */}
             <div className="space-y-2">
               <Label htmlFor="apiKey" className="text-gray-300">
@@ -343,7 +329,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 className="bg-navy-700 border-navy-600 text-white font-mono"
               />
             </div>
-
             {/* Role ARN */}
             <div className="space-y-2">
               <Label htmlFor="roleArn" className="text-gray-300">
@@ -358,7 +343,6 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 className="bg-navy-700 border-navy-600 text-white placeholder-gray-400"
               />
             </div>
-
             {/* Action Buttons */}
             <div className="flex space-x-3 pt-4">
               <Button
@@ -375,7 +359,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
                 Create Role
               </Button>
             </div>
-          </div>
+          </div>)
         )}
       </div>
     </div>
