@@ -9,11 +9,44 @@ interface CabinetMonitorProps {
 }
 
 export default function CabinetMonitor({ sensorSignals, events, eventsCount }: CabinetMonitorProps) {
+  /**
+   * Timestamp formatting utility for consistent date-time display
+   * 
+   * Converts Date objects or ISO strings to standardized format for the dashboard.
+   * Uses ISO string parsing with space separator for improved readability.
+   * 
+   * Format: YYYY-MM-DD HH:MM:SS (24-hour format)
+   * Example: "2025-01-29 21:45:32"
+   * 
+   * Critical for maintaining consistent time display across events log,
+   * system status updates, and configuration timestamps.
+   * 
+   * @param timestamp - Date object or ISO string to format
+   * @returns Formatted timestamp string in YYYY-MM-DD HH:MM:SS format
+   */
   const formatTimestamp = (timestamp: Date | string) => {
     const date = new Date(timestamp);
     return date.toISOString().slice(0, 19).replace('T', ' ');
   };
 
+  /**
+   * Text file export function for events log data
+   * 
+   * Creates a professionally formatted plain text file with:
+   * - System branding header (ENCONNEX EDGERACK)
+   * - Export timestamp for audit trail
+   * - Visual separators for readability
+   * - Structured event data with consistent formatting
+   * - Automatic filename with current date
+   * 
+   * Uses Blob API and programmatic download for client-side file generation.
+   * No server interaction required, ensuring fast export capability.
+   * 
+   * File format includes:
+   * - 80-character separator lines
+   * - 40-character event dividers
+   * - Complete event metadata (timestamp, requester, target, type, description)
+   */
   const downloadAsText = () => {
     const header = "ENCONNEX EDGERACK - Events Log Export\n";
     const exportTime = `Export Time: ${formatTimestamp(new Date())}\n`;
@@ -41,6 +74,24 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
     URL.revokeObjectURL(url);
   };
 
+  /**
+   * CSV file export function for events log data
+   * 
+   * Generates comma-separated values file compatible with Excel, Google Sheets,
+   * and other data analysis tools. Includes proper CSV formatting:
+   * - Header row with column names
+   * - Quoted field values to handle commas in content
+   * - Standardized timestamp formatting
+   * - Automatic filename with current date
+   * 
+   * Ideal for:
+   * - Data analysis and reporting
+   * - Import into spreadsheet applications
+   * - Long-term archival storage
+   * - Integration with external monitoring systems
+   * 
+   * Uses proper MIME type (text/csv) for browser compatibility.
+   */
   const downloadAsCSV = () => {
     const headers = ['Timestamp', 'Requester', 'Target', 'Type', 'Event'];
     const csvContent = [
@@ -65,6 +116,28 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
     URL.revokeObjectURL(url);
   };
 
+  /**
+   * Sensor status color classification for safety monitoring
+   * 
+   * Determines appropriate warning level colors for sensor readings.
+   * Industrial safety systems use inverted logic where sensors typically
+   * show "OK" or "CLOSED" for normal states.
+   * 
+   * Color Logic:
+   * - Success (Green): Normal operational state - sensors showing safe values
+   * - Warning (Yellow/Orange): Alert condition - sensors detecting potential issues
+   * 
+   * Boolean Sensor Logic:
+   * - true: Sensor activated (potential alarm condition) → Warning color
+   * - false: Sensor normal (safe condition) → Success color
+   * 
+   * String Sensor Logic:
+   * - "OK" or "CLOSED": Normal operational state → Success color
+   * - Any other value: Potential issue detected → Warning color
+   * 
+   * @param value - Sensor reading as boolean or string
+   * @returns CSS class string for appropriate status color
+   */
   const getSensorStatus = (value: string | boolean) => {
     if (typeof value === 'boolean') {
       return value ? 'text-warning' : 'text-success';
@@ -72,6 +145,24 @@ export default function CabinetMonitor({ sensorSignals, events, eventsCount }: C
     return value === 'OK' || value === 'CLOSED' ? 'text-success' : 'text-warning';
   };
 
+  /**
+   * Sensor value formatting for consistent display across sensor types
+   * 
+   * Standardizes sensor value presentation based on sensor type and data format.
+   * Handles different sensor data types with appropriate human-readable formats.
+   * 
+   * Formatting Rules:
+   * - alarmActivated: Boolean → "Yes"/"No" for clear alarm status indication
+   * - doorSensor/waterSensor/smokeSensor: Pass-through for status strings ("OK", "CLOSED", etc.)
+   * - Default: Pass-through for any unspecified sensor types
+   * 
+   * Ensures consistent user experience across all sensor displays while
+   * maintaining flexibility for future sensor types.
+   * 
+   * @param key - Sensor identifier string
+   * @param value - Raw sensor value (boolean, string, or other)
+   * @returns Formatted display value appropriate for the sensor type
+   */
   const formatSensorValue = (key: string, value: any) => {
     switch (key) {
       case 'alarmActivated':

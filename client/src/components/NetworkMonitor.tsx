@@ -10,6 +10,19 @@ interface NetworkMonitorProps {
 export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
   const [isExpanded, setIsExpanded] = useState(true);
 
+  /**
+   * Network status icon selector for visual connectivity indicators
+   * 
+   * Returns appropriate Lucide React icons based on network link status:
+   * - CheckCircle (green): Network link is operational and healthy
+   * - XCircle (red): Network link is down or experiencing connectivity issues
+   * 
+   * Icons use consistent 20px size (w-5 h-5) and theme-appropriate colors.
+   * Critical for quickly identifying network connectivity problems in industrial environments.
+   * 
+   * @param status - Network link status string ("up" or "down")
+   * @returns JSX icon element with appropriate color and state
+   */
   const getStatusIcon = (status: string) => {
     return status === "up" ? (
       <CheckCircle className="w-5 h-5 text-green-400" />
@@ -18,6 +31,19 @@ export default function NetworkMonitor({ networkConfig }: NetworkMonitorProps) {
     );
   };
 
+  /**
+   * Dynamic color class generator for network status text display
+   * 
+   * Provides consistent color coding for network status across different data types:
+   * - Green (text-green-400): Operational/Connected/Up status
+   * - Red (text-red-400): Down/Disconnected/Error status
+   * 
+   * Supports both string status values ("up"/"down") and boolean connectivity states.
+   * Essential for immediate visual assessment of network health in monitoring dashboards.
+   * 
+   * @param status - Network status as string or boolean value
+   * @returns CSS class string for appropriate status color
+   */
   const getStatusColor = (status: string | boolean) => {
     if (typeof status === 'boolean') {
       return status ? 'text-green-400' : 'text-red-400';
