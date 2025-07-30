@@ -51,7 +51,7 @@ export default function HeaderNavigation() {
                   height="28" 
                   className="mr-2"
                 />
-                <span className="text-white">∞ ENCONNEX</span>
+                <span className="text-white">ENCONNEX</span>
                 <span className="text-gray-400 mx-2">|</span>
                 <span className="text-white">EDGERACK</span>
               </div>
