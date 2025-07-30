@@ -325,7 +325,7 @@ export default function CoolingUnit() {
                     </div>
 
                     {/* Target Temperature */}
-                    <div className="flex items-center rounded-full px-4 py-2 bg-cyan-600">
+                    <div className="flex items-center rounded-full px-4 py-2 bg-[transparent]">
                       <span className="text-white text-sm font-medium mr-2">TARGET TEMP:</span>
                       <span className="text-white text-sm font-bold">
                         {coolingConfig?.targetTemp?.toFixed(1) || "60.1"}°F
